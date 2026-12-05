@@ -7,8 +7,8 @@
 | Title | Rudrabha Mukherjee's Organic Visibility Audit |
 | Purpose | End-to-end, evidence-based organic visibility audit (SEO, AEO, GEO) of any website from a catalogue of 433 factors and 41 field checks, for Claude, ChatGPT and Gemini |
 | Document ID | organic-visibility-audit-rudrabha-mukherjee |
-| Current version | 1.11.4 |
-| Status | v1.11.4 (5 December 2026): install by link works when the signed-build-record check cannot run (checksum-only install, said plainly; a real rejection still stops), and one clear note on which way to install. See AUDIT-LOG.md |
+| Current version | 1.11.5 |
+| Status | v1.11.5 (5 December 2026): fewer false alarms (Cloudflare e-mail protection link; headings with language versions in separate lang elements). See AUDIT-LOG.md |
 | Created | 1 December 2026 |
 | Last updated | 5 December 2026 |
 | Conceived, designed and owned by | Rudrabha Mukherjee |
@@ -21,6 +21,7 @@
 
 | Version | Date (IST) | Summary |
 |---|---|---|
+| 1.11.5 | 5 Dec 2026 | Fewer false alarms: Cloudflare e-mail protection link not fetched or called broken; language versions in separate lang elements kept apart and explained in F039; blind-spot register B20 names both |
 | 1.11.4 | 5 Dec 2026 | Install by link: a build-record check that cannot run is not a rejection (checksum-only install, said plainly); README note on coding tools vs chat apps; tested status from the owner's tests |
 | 1.11.3 | 5 Dec 2026 | Readiness corrections: exact-origin scope for crawl and site files; one monotonic time budget; unreadable start addresses refused safely; saved YouTube answers validated; precise time-limit, licence and tested-status wording |
 | 1.11.2 | 5 Dec 2026 | Review corrections: scope checked before every request and redirect; freshness check stays on official https hosts; DNS inside the time limit; safer YouTube input; clearer licence, install and retention wording |
@@ -30,6 +31,17 @@
 Versions 1.0.0 to 1.10.13 (1 to 4 December 2026) are the development history before the first public edition. It is kept privately; its user-facing changes are summarised at the end of the changelog below.
 
 ## Changelog
+
+### 1.11.5 (5 December 2026)
+
+Fewer false alarms.
+
+- **Two patterns are no longer mistaken for faults** (found in an Antigravity audit of 5 December 2026, checked on the live site):
+  - **Cloudflare's e-mail protection link** (`/cdn-cgi/l/email-protection`) answers 404 to tools without JavaScript by design. The crawl no longer fetches it, and the scan says it is not a broken link.
+  - **A heading or link with several language versions** in separate `lang` elements (a language switch shown with CSS). The scanner now keeps a space between the versions instead of gluing them together, lists the languages in F039, and says it is not hidden-text spam or a High finding on its own.
+- **Method:** the blind-spot register (B20) names both patterns, so the model review does not over-rate them.
+- **Tested status:** 1.11.4 installed from the link in Antigravity (checksum-only) and ran a full audit, and installed in Grok Build with every check passed.
+- **5 new regression tests,** synthetic data only.
 
 ### 1.11.4 (5 December 2026)
 

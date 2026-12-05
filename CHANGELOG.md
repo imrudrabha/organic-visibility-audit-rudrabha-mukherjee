@@ -4,6 +4,17 @@
 
 All notable changes to Rudrabha Mukherjee's Organic Visibility Audit. The detailed record, with update rules, learnings and the audit log, is in [shared/records/](shared/records/CHANGELOG.md).
 
+## 1.11.5 (5 December 2026)
+
+Fewer false alarms.
+
+- **Two patterns are no longer mistaken for faults** (found in an Antigravity audit of 5 December 2026, checked on the live site):
+  - **Cloudflare's e-mail protection link** (`/cdn-cgi/l/email-protection`) answers 404 to tools without JavaScript by design. The crawl no longer fetches it, and the scan says it is not a broken link.
+  - **A heading or link with several language versions** in separate `lang` elements (a language switch shown with CSS). The scanner now keeps a space between the versions instead of gluing them together, lists the languages in F039, and says it is not hidden-text spam or a High finding on its own.
+- **Method:** the blind-spot register (B20) names both patterns, so the model review does not over-rate them.
+- **Tested status:** 1.11.4 installed from the link in Antigravity (checksum-only) and ran a full audit, and installed in Grok Build with every check passed.
+- **5 new regression tests,** synthetic data only.
+
 ## 1.11.4 (5 December 2026)
 
 Install by link: clearer rule and routes.

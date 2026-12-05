@@ -32,7 +32,7 @@ import xml.parsers.expat as expat
 from html.parser import HTMLParser
 
 VERSION = "1.1.0"
-UA = "organic-visibility-audit-rudrabha-mukherjee/1.11.4 (polite; GET/HEAD only)"
+UA = "organic-visibility-audit-rudrabha-mukherjee/1.11.5 (polite; GET/HEAD only)"
 MAX_BYTES = 5 * 1024 * 1024
 TIMEOUT = 15          # seconds for each connect or read
 TOTAL_TIMEOUT = 30    # seconds for a whole request, including the body
@@ -653,6 +653,7 @@ class PageParser(HTMLParser):
         self.videos, self.audios, self.tabindex_pos, self.click_divs = 0, 0, 0, 0
         self.md_types, self.rdfa_types = set(), set()
         self.iframe_srcs, self.hidden_blocks, self._hidden, self._body_started = [], 0, [], False
+        self.h1_langs = []   # lang values of elements inside the first h1 (a language switch, not joined text)
 
     def handle_starttag(self, tag, attrs):
         a = {k.lower(): (v or "") for k, v in attrs}
@@ -677,6 +678,15 @@ class PageParser(HTMLParser):
             self._hidden.append([tag, 0, 0])
         if self._cur_heading is not None and tag == self._cur_heading[2]:
             self._cur_heading[3] += 1
+        if a.get("lang") and tag not in _VOID_TAGS and tag != "html":
+            # Text in another lang-marked element is a separate language version (for example a language switch
+            # shown with CSS). Keep a space between versions so the extracted text is not glued together.
+            if self._cur_heading is not None:
+                self._cur_heading[1] += " "
+                if self._cur_heading[0] == "h1" and not any(h == "h1" for h, _ in self.headings):
+                    self.h1_langs.append(a["lang"].lower())
+            if self._cur_anchor is not None:
+                self._cur_anchor["text"] += " "
         if tag == "html":
             self.html_lang = a.get("lang")
         elif tag == "body":
@@ -1114,8 +1124,14 @@ def analyse_html(html, base_url, headers, headers_available=None):
     # --- on-page basics
     R.append(result("F038", "PASS" if p.title else "FAIL", {"title": mask(p.title, 120), "length_chars": len(p.title or "")},
                     "Length is informational only; no fixed limit is a ranking rule (see F406)."))
-    R.append(result("F039", "PASS" if h1 else "WARN", {"h1_count": len(h1), "h1": [mask(t, 80) for t in h1[:3]]},
-                    "" if h1 else heuristic_heading + " Elements with role=heading and aria-level=1 are counted."))
+    f039_ev = {"h1_count": len(h1), "h1": [mask(t, 80) for t in h1[:3]]}
+    f039_note = "" if h1 else heuristic_heading + " Elements with role=heading and aria-level=1 are counted."
+    if len(set(p.h1_langs)) > 1:
+        f039_ev["h1_language_versions"] = sorted(set(p.h1_langs))
+        f039_note = ("The h1 holds several language versions, each in its own element with a lang attribute "
+                     "(usually a language switch shown with CSS). This is not hidden-text spam and not a High finding "
+                     "on its own; check the rendered page before reporting more than a Low accessibility note.")
+    R.append(result("F039", "PASS" if h1 else "WARN", f039_ev, f039_note))
     levels = [int(h[1]) for h, _ in p.headings]
     skips = sum(1 for a, b in zip(levels, levels[1:]) if b - a > 1)
     per_level = {f"h{n}": levels.count(n) for n in range(1, 7) if levels.count(n)}
@@ -1801,6 +1817,11 @@ def soft_404_probe(origin):
 
 
 # ---------------------------------------------------------------- bounded crawl
+CF_EMAIL_PATH = "/cdn-cgi/l/email-protection"
+CF_EMAIL_NOTE = ("Links to /cdn-cgi/l/email-protection are Cloudflare's e-mail address obfuscation. That address answers "
+                 "404 to tools that do not run JavaScript, by design; browsers show the e-mail address. They were not "
+                 "fetched and are not broken links. At most, offer a plain contact page link as a Low note.")
+
 def crawl(start_url, internal_urls, limit, groups=None, state=None):
     """Bounded same-site sample. Only the start page's own host (with or without www.) is fetched.
     If robots.txt is unreachable, nothing is crawled (RFC 9309: treat as disallow).
@@ -1821,7 +1842,7 @@ def crawl(start_url, internal_urls, limit, groups=None, state=None):
     in_origin = same_origin_scope(start_url)   # the robots.txt rules belong to this exact origin
     def allow(u):          # checked before the first request and before every redirect hop
         return in_origin(u) or (None if robots_allows(groups, UA, path_and_query(u)) else "robots.txt disallows it for this tool")
-    seen, pages, titles, skipped_other_host = {norm(start_url)}, [], {}, 0
+    seen, pages, titles, skipped_other_host, cf_email = {norm(start_url)}, [], {}, 0, 0
     seen_final = {norm(start_url)}
     queue = list(dict.fromkeys(internal_urls))
     for u in queue:
@@ -1835,6 +1856,9 @@ def crawl(start_url, internal_urls, limit, groups=None, state=None):
             continue
         if in_origin(u):
             skipped_other_host += 1
+            continue
+        if s.path.startswith(CF_EMAIL_PATH):
+            cf_email += 1      # Cloudflare e-mail obfuscation: answers 404 to tools without JavaScript, by design
             continue
         if norm(u) in seen or re.search(r"\.(pdf|jpe?g|png|gif|webp|svg|zip|mp4|mp3|docx?|xlsx?)$", s.path, re.I):
             continue
@@ -1862,7 +1886,9 @@ def crawl(start_url, internal_urls, limit, groups=None, state=None):
     return [result("F032", "WARN" if dup_titles else "PASS", {"duplicate_titles_in_sample": dup_titles},
                    "Duplicate titles in a sample can signal competing pages; confirm intent in MODEL-REVIEW."),
             result("F029", "INFO", {"sampled_pages": len(pages)}, "Sample only: link depth needs a full crawl."),
-            result("F162", "INFO", {"sample": pages[:limit], "skipped_other_host_entries": skipped_other_host})]
+            result("F162", "INFO", dict({"sample": pages[:limit], "skipped_other_host_entries": skipped_other_host},
+                                         **({"cloudflare_email_links_not_fetched": cf_email} if cf_email else {})),
+                   CF_EMAIL_NOTE if cf_email else "")]
 
 
 # ---------------------------------------------------------------- main
