@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Security policy
 
-Version 1.3.0, 5 December 2026. This policy covers this repository, the three skill packages built from it, and its workflows.
+Version 1.4.0, 5 December 2026. This policy covers this repository, the three skill packages built from it, and its workflows.
 
 ## 1. How to report
 
@@ -56,15 +56,16 @@ These promises cover this project's own scripts, packages and workflows. They do
 2. **Read-only.** Only GET and HEAD requests. No forms, logins or cookies are kept, and no page JavaScript is run.
 3. **Politeness and resource limits.**
    - One request per second.
-   - Hard time limits: 30 seconds for each whole request, counted from the start of the DNS lookup to the end of the body, and 15 seconds for each step (DNS, connect, each read). The YouTube module uses a 20-second limit for each network step and a 5 MB size limit.
+   - Hard time limits: 30 seconds for each whole request, on one monotonic clock, from the start of the DNS lookup through every connection attempt, TLS, headers and body; the remaining time is recalculated before each attempt. No single step (DNS, each connection attempt, each read) may take more than 15 seconds. The YouTube module sets a 20-second limit on each connection and each read (Python's socket timeout; its DNS lookup is not limited by the module) and stops at 5 MB.
    - Hard size limits, also after decompression.
-   - At most 50 pages per crawl, on the start page's own host only.
+   - At most 50 pages per crawl, on the **exact origin** (scheme, host and port) of the start page, using that origin's robots.txt. The `www.` or `http` twin of a site is another origin and is not crawled.
    - robots.txt respected while crawling; if robots.txt is unreachable, nothing is crawled.
-   - **Scope is checked before every request, also before each redirect.** An address outside the audited site (or, while crawling, one that robots.txt disallows) is reported and never contacted. This includes a sitemap that robots.txt declares on another host, and a start page that redirects to another site.
+   - **Scope is checked before every request, also before each redirect.** The start page may redirect only between the audited host and its `www.` twin (for example to https). After that, robots.txt, llms.txt, the sitemap, the missing-page probe and the crawl stay on the exact origin the start page ended on. The one documented exception is the **host-variant check**, which requests the four http/https, with/without `www.` addresses of the audited host (and follows redirects only among them). Any other address, or one that robots.txt disallows while crawling, is reported and never contacted. This includes a sitemap that robots.txt declares on another origin.
+   - A start address that cannot be read (for example a broken IPv6 bracket, a wrong port or a missing host) is refused before any request.
 4. **Personal data masked.** One final pass masks every string in the output (e-mail addresses, phone numbers, ID-like numbers, including encoded forms). Only short, masked evidence extracts are stored, never full page text. Masking is pattern-based, not anonymisation.
 5. **No secrets in output.** API keys never appear in files, logs or job summaries. Addresses with a user name or password are refused, and secret-looking URL values (token, key, signature and similar) are masked.
 6. **The workflows cannot be turned against users.** Jobs run only on fresh GitHub-hosted runners. No workflow uses a repository secret, and pull requests from forks start no workflow. Note: anyone with write access could change a workflow, so write access is limited to the owner.
-7. **Freshness checks and local notes are locked.** Network checks run only after the user agrees. Only pages from the source list on official hosts (`references/official-hosts.txt`) are fetched, and only over https. The host is checked before every request, also before each redirect, so an unofficial or plain-http address is never contacted. Local notes are structured, validated, treated as untrusted data, saved only after the user confirms, can be withdrawn, and are written only into the installed copy's `local/` folder. No code is downloaded, no note can change the safety, privacy or security rules, and the skill warns if its own core files change.
+7. **Freshness checks and local notes are locked.** Network checks run only after the user agrees. Only pages from the source list on official hosts (`references/official-hosts.txt`) are fetched, and only over https. The host is checked before every request, also before each redirect, so an unofficial or plain-http address is never contacted. Local notes are structured, validated, treated as untrusted data, saved only after the user confirms, can be withdrawn, and are written only into the installed copy's `local/` folder. No code is downloaded, no note can change the safety, privacy or security rules, and the skill warns if its own core files change. The maintainers' standalone `source_watch.py` (run by hand, never by the skill) is different: it checks every address in `references/sources.csv`, with the public-address, size and time limits, but it is not limited to the official hosts.
 8. **The packages match the source.** Each release's zips are built from its version tag by the release workflow, listed in `SHA256SUMS.txt`, and carry signed build records (artifact attestations). `SOURCE-MANIFEST.sha256` lists every source file at that tag. How to check: [README, Check a download](README.md#check-a-download).
 
 ## 6. Out of scope

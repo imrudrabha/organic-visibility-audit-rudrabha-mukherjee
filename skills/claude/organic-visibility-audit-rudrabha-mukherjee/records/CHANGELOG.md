@@ -7,8 +7,8 @@
 | Title | Rudrabha Mukherjee's Organic Visibility Audit |
 | Purpose | End-to-end, evidence-based organic visibility audit (SEO, AEO, GEO) of any website from a catalogue of 433 factors and 41 field checks, for Claude, ChatGPT and Gemini |
 | Document ID | organic-visibility-audit-rudrabha-mukherjee |
-| Current version | 1.11.2 |
-| Status | v1.11.2 (5 December 2026): corrections after an AI-assisted review (ChatGPT) of the first public edition, v1.11.1. See AUDIT-LOG.md |
+| Current version | 1.11.3 |
+| Status | v1.11.3 (5 December 2026): readiness corrections (exact-origin scope, monotonic time budget, safe refusal of unreadable addresses, validated YouTube input, precise documents). See AUDIT-LOG.md |
 | Created | 1 December 2026 |
 | Last updated | 5 December 2026 |
 | Conceived, designed and owned by | Rudrabha Mukherjee |
@@ -21,6 +21,7 @@
 
 | Version | Date (IST) | Summary |
 |---|---|---|
+| 1.11.3 | 5 Dec 2026 | Readiness corrections: exact-origin scope for crawl and site files; one monotonic time budget; unreadable start addresses refused safely; saved YouTube answers validated; precise time-limit, licence and tested-status wording |
 | 1.11.2 | 5 Dec 2026 | Review corrections: scope checked before every request and redirect; freshness check stays on official https hosts; DNS inside the time limit; safer YouTube input; clearer licence, install and retention wording |
 | 1.11.1 | 5 Dec 2026 | Full name only: the short code RM-OVA is dropped (it names a lab test); user agent renamed; first public edition |
 | 1.11.0 | 5 Dec 2026 | Prepared as the first public edition (replaced by 1.11.1 before publication): checkable releases (checksums and signed build records), safer install by link, runner rule with a test, pages written for the public repository |
@@ -28,6 +29,18 @@
 Versions 1.0.0 to 1.10.13 (1 to 4 December 2026) are the development history before the first public edition. It is kept privately; its user-facing changes are summarised at the end of the changelog below.
 
 ## Changelog
+
+### 1.11.3 (5 December 2026)
+
+Readiness corrections.
+
+- **Exact-origin scope.** The crawl, robots.txt, llms.txt, the sitemap and the missing-page probe stay on the exact origin (scheme, host and port) the start page ended on, and the crawl uses that origin's own robots.txt. The `www.` or `http` twin of a site is another origin and is no longer crawled. The start page may still redirect between the host and its `www.` twin; the host-variant check is the one documented exception.
+- **One monotonic time budget.** Every deadline uses a monotonic clock. The remaining time is recalculated before each connection attempt, so a host with several slow addresses cannot run past the 30-second limit.
+- **Unreadable start addresses refused safely.** A broken address (for example an unclosed IPv6 bracket or a wrong port) goes through the normal refusal path instead of stopping the scan with an error. This also fixes a case made worse in 1.11.2.
+- **Saved YouTube answers validated before any finding.** A missing `items` field stops the module; an empty list is reported as an empty result. Only `youtube#video` and `youtube#channel` items with a valid ID and a snippet are checked; other items are listed as invalid, with no findings about them.
+- **Precise documents.** SECURITY.md says what each time limit covers, including the YouTube module's socket timeout, and that the maintainers' standalone source watcher is not limited to official hosts. README, NOTICE and LICENSE.md name the same Apache-2.0 files (scripts, tests, workflows). The tested status names the package version: no 1.11.x package has been tested in a hosted app yet (the last test was 1.10.8 in the Claude app).
+- **11 new regression tests,** synthetic data only.
+- **Source:** the owner's readiness brief (5 December 2026) and an AI-assisted check of it against the code; not independent or human.
 
 ### 1.11.2 (5 December 2026)
 

@@ -32,7 +32,7 @@ import xml.parsers.expat as expat
 from html.parser import HTMLParser
 
 VERSION = "1.1.0"
-UA = "organic-visibility-audit-rudrabha-mukherjee/1.11.2 (polite; GET/HEAD only)"
+UA = "organic-visibility-audit-rudrabha-mukherjee/1.11.3 (polite; GET/HEAD only)"
 MAX_BYTES = 5 * 1024 * 1024
 TIMEOUT = 15          # seconds for each connect or read
 TOTAL_TIMEOUT = 30    # seconds for a whole request, including the body
@@ -330,11 +330,19 @@ def check_public(url):
     resolve_public(url)
 
 
-def _connect_pinned(addrs, timeout):
+def _connect_pinned(addrs, timeout, deadline=None):
+    """Try each checked address in turn. With a deadline (time.monotonic()), the remaining time is recalculated
+    before every attempt, so several slow addresses together cannot run past the request's hard limit."""
     last = None
     for family, sockaddr in addrs:
+        step = timeout
+        if deadline is not None:
+            left = deadline - time.monotonic()
+            if left <= 0:
+                raise TimeoutError(_TIME_UP + " while connecting")
+            step = min(timeout, left)
         s = socket.socket(family, socket.SOCK_STREAM)
-        s.settimeout(timeout)
+        s.settimeout(step)
         try:
             s.connect(sockaddr)
             if not address_allowed(s.getpeername()[0]):   # re-check the address actually connected to
@@ -380,7 +388,7 @@ class _DeadlineMixin:
     def _remaining(self):
         if self._deadline is None:
             return self.timeout
-        left = self._deadline - time.time()
+        left = self._deadline - time.monotonic()
         if left <= 0 or (self._watchdog is not None and self._watchdog.fired):
             raise TimeoutError("stopped: total time limit reached")
         return min(self.timeout, left)
@@ -396,7 +404,7 @@ class _PinnedHTTP(_DeadlineMixin, http.client.HTTPConnection):
         self._addrs = addrs
 
     def connect(self):
-        self.sock = _connect_pinned(self._addrs, self._remaining())
+        self.sock = _connect_pinned(self._addrs, self._remaining(), self._deadline)
         self._check_deadline()
 
 
@@ -406,7 +414,7 @@ class _PinnedHTTPS(_DeadlineMixin, http.client.HTTPSConnection):
         self._addrs = addrs
 
     def connect(self):
-        raw = _connect_pinned(self._addrs, self._remaining())
+        raw = _connect_pinned(self._addrs, self._remaining(), self._deadline)
         self.sock = raw                       # visible to the watchdog during the TLS handshake
         self._check_deadline()
         raw.settimeout(self._remaining())
@@ -415,14 +423,14 @@ class _PinnedHTTPS(_DeadlineMixin, http.client.HTTPSConnection):
 
 
 _CTX = ssl.create_default_context()
-_last_request = [0.0]
+_last_request = [float("-inf")]   # time.monotonic() of the last request
 _SAFE_PATH = "/%:@!$&'()*+,;=-._~"
 _TIME_UP = "stopped: total time limit reached"
 
 
 def _time_up(conn, deadline):
     wd = getattr(conn, "_watchdog", None)
-    return (wd is not None and wd.fired) or time.time() >= deadline
+    return (wd is not None and wd.fired) or time.monotonic() >= deadline
 
 
 def _read_body(resp, conn, deadline, max_bytes, gz):
@@ -432,7 +440,7 @@ def _read_body(resp, conn, deadline, max_bytes, gz):
     out, raw_total = bytearray(), 0
     reader = getattr(resp, "read1", None) or resp.read
     while True:
-        remaining = deadline - time.time()
+        remaining = deadline - time.monotonic()
         if remaining <= 0 or _time_up(conn, deadline):
             return bytes(out[:max_bytes]), True, _TIME_UP
         if getattr(conn, "sock", None) is not None:
@@ -470,14 +478,17 @@ def _read_body(resp, conn, deadline, max_bytes, gz):
 
 
 def _one_request(url, method, max_bytes):
-    t0 = time.time()
-    deadline = t0 + TOTAL_TIMEOUT          # one hard limit for DNS, connection, TLS, headers and body
+    t0 = time.monotonic()
+    deadline = t0 + TOTAL_TIMEOUT          # one hard limit (monotonic clock) for DNS, every connection attempt, TLS, headers and body
     p, port, addrs = resolve_public(url, timeout=min(TIMEOUT, TOTAL_TIMEOUT))
     path = urllib.parse.quote(p.path or "/", safe=_SAFE_PATH) + ("?" + urllib.parse.quote(p.query, safe=_SAFE_PATH + "?") if p.query else "")
     cls = _PinnedHTTPS if p.scheme == "https" else _PinnedHTTP
-    conn = cls(p.hostname, port, addrs, max(0.1, min(TIMEOUT, deadline - time.time())))
+    left = deadline - time.monotonic()
+    if left <= 0:
+        raise TimeoutError(_TIME_UP + " after the DNS lookup")
+    conn = cls(p.hostname, port, addrs, max(0.1, min(TIMEOUT, left)))
     conn._deadline = deadline
-    conn._watchdog = _Watchdog(conn, deadline - time.time())
+    conn._watchdog = _Watchdog(conn, deadline - time.monotonic())
     try:
         try:
             conn.request(method, path, headers={"User-Agent": UA, "Accept-Encoding": "gzip",
@@ -489,7 +500,7 @@ def _one_request(url, method, max_bytes):
             if _time_up(conn, deadline):
                 raise TimeoutError(_TIME_UP + " before the response headers arrived")
             raise
-        ttfb = int((time.time() - t0) * 1000)
+        ttfb = int((time.monotonic() - t0) * 1000)
         headers = {}
         for k, v in resp.getheaders():
             k = k.lower()
@@ -499,7 +510,7 @@ def _one_request(url, method, max_bytes):
         if method == "GET":
             gz = "gzip" in headers.get("content-encoding", "").lower()
             body, truncated, problem = _read_body(resp, conn, deadline, max_bytes, gz)
-        return resp.status, headers, body, truncated, problem, ttfb, int((time.time() - t0) * 1000)
+        return resp.status, headers, body, truncated, problem, ttfb, int((time.monotonic() - t0) * 1000)
     finally:
         conn._watchdog.cancel()
         conn.close()
@@ -528,6 +539,32 @@ def same_site_scope(host):
     return allow
 
 
+def origin_of(url):
+    """(scheme, host, port) of an http/https address, or None if it cannot be read. Default ports are filled in."""
+    try:
+        s = urllib.parse.urlsplit(url)
+        port = s.port or (443 if s.scheme == "https" else 80)
+    except ValueError:
+        return None
+    if s.scheme not in ("http", "https") or not s.hostname:
+        return None
+    return (s.scheme, s.hostname.lower().rstrip("."), port)
+
+
+def same_origin_scope(url):
+    """Scope rule for the crawl and the site-level probes: only the exact origin (scheme, host and port) of `url`.
+    Another origin, even the www or http twin of the same site, has its own robots.txt, so it is out of scope."""
+    want = origin_of(url)
+    def allow(u):
+        got = origin_of(u)
+        if got is None:
+            return "the address could not be read"
+        if got != want:
+            return "the address is on another origin than the audited one"
+        return None
+    return allow
+
+
 def fetch(url, method="GET", follow=True, max_bytes=MAX_BYTES, allow=None):
     """Return dict(url, final_url, status, headers, body, truncated, chain, error, problem, elapsed_ms, ttfb_ms).
     Never raises for network or safety problems: they are returned in "error" so one failed probe
@@ -541,7 +578,7 @@ def fetch(url, method="GET", follow=True, max_bytes=MAX_BYTES, allow=None):
             return {"url": url, "final_url": mask(mask_url(cur)), "status": None, "headers": {}, "body": b"",
                     "chain": chain, "refused": True, "out_of_scope": True, "elapsed_ms": None, "ttfb_ms": None,
                     "error": f"not fetched: {why}"}
-        wait = DELAY - (time.time() - _last_request[0])
+        wait = DELAY - (time.monotonic() - _last_request[0])
         if wait > 0:
             time.sleep(wait)
         try:
@@ -550,10 +587,10 @@ def fetch(url, method="GET", follow=True, max_bytes=MAX_BYTES, allow=None):
             return {"url": url, "final_url": cur, "status": None, "headers": {}, "body": b"", "chain": chain,
                     "error": mask(f"refused for safety: {e}"), "refused": True, "elapsed_ms": None, "ttfb_ms": None}
         except (OSError, http.client.HTTPException, ssl.SSLError, ValueError) as e:
-            _last_request[0] = time.time()
+            _last_request[0] = time.monotonic()
             return {"url": url, "final_url": cur, "status": None, "headers": {}, "body": b"", "chain": chain,
                     "error": mask(f"{type(e).__name__}: {e}"), "elapsed_ms": None, "ttfb_ms": None}
-        _last_request[0] = time.time()
+        _last_request[0] = time.monotonic()
         if status in (301, 302, 303, 307, 308) and follow and "location" in headers:
             nxt = urllib.parse.urljoin(cur, headers["location"])
             chain.append({"from": cur, "status": status, "to": nxt})
@@ -1603,7 +1640,7 @@ def analyse_site(origin, page_path):
     """Site-level checks. Each probe is independent: a failed or refused probe gives NOT-VERIFIABLE for its
     own factors and the rest continue. page_path should include the query string (robots rules match it)."""
     R, extra = [], {}
-    scope = same_site_scope(urllib.parse.urlsplit(origin).hostname)
+    scope = same_origin_scope(origin)        # robots.txt, llms.txt, sitemap and probes: exact origin only
     rb = fetch(origin + "/robots.txt", allow=scope)
     state = robots_state(rb)
     extra["robots_state"] = state
@@ -1706,9 +1743,10 @@ def analyse_site(origin, page_path):
     # host variants and HTTPS: a variant with no DNS record is an intentional absence; any other failure is a problem
     p = urllib.parse.urlsplit(origin)
     bare = bare_host(p.hostname)
+    variant_scope = same_site_scope(bare)   # http/https with and without "www." of the audited host, nothing else
     variants = {}
     for v in (f"http://{bare}/", f"https://{bare}/", f"http://www.{bare}/", f"https://www.{bare}/"):
-        r = fetch(v, method="GET", max_bytes=1024, allow=scope)
+        r = fetch(v, method="GET", max_bytes=1024, allow=variant_scope)   # documented exception: the four host variants
         absent = bool(r["error"]) and "DNS lookup failed" in r["error"]
         variants[v] = {"final": mask(r["final_url"], 120), "status": r["status"], "hops": len(r["chain"]),
                        "error": r["error"], "absent": absent}
@@ -1757,7 +1795,7 @@ def analyse_http(resp):
 
 def soft_404_probe(origin):
     probe = origin + "/rm-audit-nonexistent-" + str(int(time.time())) + "/"
-    r = fetch(probe, max_bytes=20000, allow=same_site_scope(urllib.parse.urlsplit(origin).hostname))
+    r = fetch(probe, max_bytes=20000, allow=same_origin_scope(origin))
     return result("F147", "FAIL" if r["status"] == 200 else ("PASS" if r["status"] in (404, 410) else "INFO"),
                   {"random_missing_url_status": r["status"]}, "A 200 for a missing page suggests soft 404 handling.")
 
@@ -1773,16 +1811,16 @@ def crawl(start_url, internal_urls, limit, groups=None, state=None):
         return urllib.parse.urlunsplit((s.scheme, (s.hostname or "").lower(), s.path.rstrip("/") or "/", s.query, ""))
     start = urllib.parse.urlsplit(start_url)
     if groups is None or state is None:
-        rb = fetch("{0.scheme}://{0.netloc}/robots.txt".format(start), allow=same_site_scope(start.hostname))
+        rb = fetch("{0.scheme}://{0.netloc}/robots.txt".format(start), allow=same_origin_scope(start_url))
         state = robots_state(rb)
         groups, _ = parse_robots(decode(rb["body"], rb["headers"]) if state == "ok" else "")
     if state == "unreachable":
         return [result("F162", "NOT-VERIFIABLE", {"sample": [], "robots_state": state},
                        "Crawl skipped: robots.txt is unreachable, which crawlers must treat as a full disallow.")]
     host = bare_host(start.hostname)
-    in_site = same_site_scope(host)
+    in_origin = same_origin_scope(start_url)   # the robots.txt rules belong to this exact origin
     def allow(u):          # checked before the first request and before every redirect hop
-        return in_site(u) or (None if robots_allows(groups, UA, path_and_query(u)) else "robots.txt disallows it for this tool")
+        return in_origin(u) or (None if robots_allows(groups, UA, path_and_query(u)) else "robots.txt disallows it for this tool")
     seen, pages, titles, skipped_other_host = {norm(start_url)}, [], {}, 0
     seen_final = {norm(start_url)}
     queue = list(dict.fromkeys(internal_urls))
@@ -1790,8 +1828,12 @@ def crawl(start_url, internal_urls, limit, groups=None, state=None):
         if len(pages) >= limit:
             break
         u = u.split("#")[0]
-        s = urllib.parse.urlsplit(u)
-        if s.scheme not in ("http", "https") or bare_host(s.hostname) != host:
+        try:
+            s = urllib.parse.urlsplit(u)
+        except ValueError:
+            skipped_other_host += 1
+            continue
+        if in_origin(u):
             skipped_other_host += 1
             continue
         if norm(u) in seen or re.search(r"\.(pdf|jpe?g|png|gif|webp|svg|zip|mp4|mp3|docx?|xlsx?)$", s.path, re.I):
@@ -1855,6 +1897,8 @@ def main():
             report["limitations"].append("Saved HTML only: HTTP status, headers, robots.txt and sitemap were not checked. "
                                          "Header-dependent results are marked NOT-VERIFIABLE.")
         else:
+            if origin_of(a.url) is None:
+                raise SafetyError("the address could not be read (only complete public http/https addresses are allowed)")
             resp = fetch(a.url, allow=same_site_scope(urllib.parse.urlsplit(a.url).hostname))
             if resp.get("out_of_scope"):
                 report["limitations"].append("The address redirects outside the audited site, to "

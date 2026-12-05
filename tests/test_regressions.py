@@ -56,7 +56,7 @@ class Network(unittest.TestCase):
             calls.append(host)
             ip = "93.184.215.14" if len(calls) == 1 else "127.0.0.1"   # a rebinding resolver
             return [(socket.AF_INET, socket.SOCK_STREAM, 6, "", (ip, port))]
-        def fake_connect(addrs, timeout):
+        def fake_connect(addrs, timeout, deadline=None):
             used.extend(sa[0] for _, sa in addrs)
             raise OSError("stop here: no real connection in tests")
         with mock.patch("socket.getaddrinfo", fake_gai), mock.patch.object(s, "_connect_pinned", fake_connect):
@@ -88,11 +88,11 @@ class Network(unittest.TestCase):
         class Conn:
             sock = None
         bomb = gzip.compress(b"\0" * (20 * 1024 * 1024))
-        body, truncated, _ = s._read_body(Resp([bomb[i:i + 65536] for i in range(0, len(bomb), 65536)]), Conn(), time.time() + 30, 1024 * 1024, True)
+        body, truncated, _ = s._read_body(Resp([bomb[i:i + 65536] for i in range(0, len(bomb), 65536)]), Conn(), time.monotonic() + 30, 1024 * 1024, True)
         self.assertLessEqual(len(body), 1024 * 1024)
         self.assertTrue(truncated)
         t0 = time.time()
-        body, truncated, problem = s._read_body(Resp([b"x"] * 1000, delay=0.1), Conn(), time.time() + 0.5, 10 ** 6, False)
+        body, truncated, problem = s._read_body(Resp([b"x"] * 1000, delay=0.1), Conn(), time.monotonic() + 0.5, 10 ** 6, False)
         self.assertLess(time.time() - t0, 2.0)
         self.assertIn("time limit", problem)
 
@@ -175,7 +175,8 @@ class SeoChecks(unittest.TestCase):
         g, _ = s.parse_robots("User-agent: *\nAllow: /\n")
         with mock.patch.object(s, "fetch", fake_fetch):
             s.crawl("https://e.test/", ["https://e.test/a", "https://other.test/x", "http://evil.test/y", "https://www.e.test/b"], 10, g, "ok")
-            self.assertEqual(sorted(fetched), ["https://e.test/a", "https://www.e.test/b"])
+            # 1.11.3: the crawl stays on the exact start origin (the www twin has its own robots.txt)
+            self.assertEqual(sorted(fetched), ["https://e.test/a"])
             fetched.clear()
             out = s.crawl("https://e.test/", ["https://e.test/a"], 10, [], "unreachable")
             self.assertEqual(fetched, [])

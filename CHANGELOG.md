@@ -4,6 +4,18 @@
 
 All notable changes to Rudrabha Mukherjee's Organic Visibility Audit. The detailed record, with update rules, learnings and the audit log, is in [shared/records/](shared/records/CHANGELOG.md).
 
+## 1.11.3 (5 December 2026)
+
+Readiness corrections.
+
+- **Exact-origin scope.** The crawl, robots.txt, llms.txt, the sitemap and the missing-page probe stay on the exact origin (scheme, host and port) the start page ended on, and the crawl uses that origin's own robots.txt. The `www.` or `http` twin of a site is another origin and is no longer crawled. The start page may still redirect between the host and its `www.` twin; the host-variant check is the one documented exception.
+- **One monotonic time budget.** Every deadline uses a monotonic clock. The remaining time is recalculated before each connection attempt, so a host with several slow addresses cannot run past the 30-second limit.
+- **Unreadable start addresses refused safely.** A broken address (for example an unclosed IPv6 bracket or a wrong port) goes through the normal refusal path instead of stopping the scan with an error. This also fixes a case made worse in 1.11.2.
+- **Saved YouTube answers validated before any finding.** A missing `items` field stops the module; an empty list is reported as an empty result. Only `youtube#video` and `youtube#channel` items with a valid ID and a snippet are checked; other items are listed as invalid, with no findings about them.
+- **Precise documents.** SECURITY.md says what each time limit covers, including the YouTube module's socket timeout, and that the maintainers' standalone source watcher is not limited to official hosts. README, NOTICE and LICENSE.md name the same Apache-2.0 files (scripts, tests, workflows). The tested status names the package version: no 1.11.x package has been tested in a hosted app yet (the last test was 1.10.8 in the Claude app).
+- **11 new regression tests,** synthetic data only.
+- **Source:** the owner's readiness brief (5 December 2026) and an AI-assisted check of it against the code; not independent or human.
+
 ## 1.11.2 (5 December 2026)
 
 Corrections after an AI-assisted review (ChatGPT) of the first public edition.

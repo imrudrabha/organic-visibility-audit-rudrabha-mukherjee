@@ -62,7 +62,7 @@ def api(method, params):
     # The key goes in a request header, not in the address, so it cannot appear in logged URLs.
     # Ignore proxy environment variables (consistent with seo_scan.py) so a proxy cannot intercept the key.
     req = urllib.request.Request(API + method + "?" + urllib.parse.urlencode(params),
-                                 headers={"User-Agent": "organic-visibility-audit-rudrabha-mukherjee/1.11.2 video platform module", "x-goog-api-key": key})
+                                 headers={"User-Agent": "organic-visibility-audit-rudrabha-mukherjee/1.11.3 video platform module", "x-goog-api-key": key})
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirect())
     try:
         with opener.open(req, timeout=20) as r:
@@ -78,6 +78,29 @@ def api(method, params):
         except Exception:
             pass
         raise SystemExit(f"YouTube API error {e.code} {reason}. The key was not printed.")
+
+
+_VIDEO_ID = re.compile(r"[A-Za-z0-9_-]{11}")
+_CHANNEL_ID = re.compile(r"UC[A-Za-z0-9_-]{22}")
+_PARTS = ("snippet", "contentDetails", "status", "statistics", "localizations", "brandingSettings")
+
+
+def saved_item_problem(item):
+    """None if a saved API item is a supported, identified YouTube video or channel; otherwise the reason."""
+    if not isinstance(item, dict):
+        return "not a JSON object"
+    kind = item.get("kind")
+    if kind not in ("youtube#video", "youtube#channel"):
+        return "unsupported or missing kind"
+    ident = item.get("id")
+    pattern = _VIDEO_ID if kind == "youtube#video" else _CHANNEL_ID
+    if not isinstance(ident, str) or not pattern.fullmatch(ident):
+        return "missing or malformed id"
+    if not isinstance(item.get("snippet"), dict):
+        return "missing snippet"
+    if any(k in item and not isinstance(item[k], dict) for k in _PARTS):
+        return "a part has the wrong type"
+    return None
 
 
 def video_id(s):
@@ -252,26 +275,31 @@ def main():
                 data = json.load(f)
         except (ValueError, UnicodeDecodeError):
             raise SystemExit("The saved API response file is not valid JSON. Stopped.")
-        if not isinstance(data, dict) or not isinstance(data.get("items", []), list):
+        if not isinstance(data, dict) or "items" not in data:
             raise SystemExit('The saved API response file is not a YouTube API answer (expected a JSON object '
-                             'with an "items" list). Stopped.')
+                             'with an "items" field). Stopped.')
+        if not isinstance(data["items"], list):
+            raise SystemExit('The "items" field of the saved API response is not a list. Stopped.')
         report["data_source"] = "saved API response file (offline): not a live request"
         report["retrieved_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(os.path.getmtime(a.api_json)))
         report["retrieved_note"] = "Time the saved file was last changed, not necessarily when YouTube served the data."
-        skipped = 0
-        for item in data.get("items", []):
-            if not isinstance(item, dict) or not all(isinstance(item.get(k, {}), dict) for k in
-                                                     ("snippet", "contentDetails", "status", "statistics", "localizations")):
-                skipped += 1
-                continue
-            try:
-                (report.__setitem__("channel", check_channel(item)) if item.get("kind") == "youtube#channel"
-                 else report["videos"].append(check_video(item)))
-            except (AttributeError, TypeError, KeyError, ValueError):
-                skipped += 1
-        if skipped:
-            report["skipped_items"] = skipped
-            report["skipped_note"] = "Items that do not have the shape of a YouTube API item were skipped."
+        if not data["items"]:
+            report["empty_result"] = "The saved answer lists no items (an empty result), so there is nothing to check."
+        invalid = []
+        for i, item in enumerate(data["items"]):
+            why = saved_item_problem(item)
+            if why is None:
+                try:
+                    (report.__setitem__("channel", check_channel(item)) if item["kind"] == "youtube#channel"
+                     else report["videos"].append(check_video(item)))
+                    continue
+                except (AttributeError, TypeError, KeyError, ValueError):
+                    why = "the item could not be checked"
+            invalid.append({"index": i, "problem": why})
+        if invalid:
+            report["invalid_items"] = invalid
+            report["invalid_note"] = ("These items are not complete YouTube video or channel items, so no findings "
+                                      "were made about them.")
     elif a.video:
         vid = video_id(a.video)
         if not vid:
