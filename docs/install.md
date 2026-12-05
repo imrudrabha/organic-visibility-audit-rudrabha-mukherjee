@@ -32,7 +32,7 @@ All three share the same core. Only the platform notes in `SKILL.md` differ.
 
 Platform facts below were checked on official pages on 1 December 2026; the Gemini app's `@`, Antigravity, Grok Build and Perplexity Computer on 3 December 2026. They change often, so check the platform's own help pages if something differs.
 
-**Tested status (5 December 2026, package version 1.11.5):** this exact version has not been tested yet. Installed from the one-line link and used for full audits on 5 December 2026: package 1.11.3 in Codex and Claude Code, package 1.11.4 in Antigravity (checksum-only, because `gh` could not run there). The Gemini app cannot install from a link. No 1.11.x package has been uploaded to a hosted chat app yet; the last was 1.10.8 in the Claude app (4 December 2026). The ChatGPT app refused 1.10.8 (fixed in 1.10.9; no later install recorded). Gemini CLI and Copilot have not been tested. See [known limitations](known-limitations.md).
+**Tested status (5 December 2026, package version 1.11.5):** this exact version has not been tested yet. Installed from the one-line link and used for full audits on 5 December 2026: package 1.11.3 in Codex and Claude Code, package 1.11.4 in Antigravity (checksum-only, because `gh` could not run there). Package 1.11.4 also installed from the link in Grok Build, with every check passed (including the signed build record). The Gemini app cannot install from a link. No 1.11.x package has been uploaded to a hosted chat app yet; the last was 1.10.8 in the Claude app (4 December 2026). The ChatGPT app refused 1.10.8 (fixed in 1.10.9; no later install recorded). Gemini CLI and Copilot have not been tested. See [known limitations](known-limitations.md).
 
 ## Claude
 
