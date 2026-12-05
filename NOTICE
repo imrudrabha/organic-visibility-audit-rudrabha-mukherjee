@@ -1,0 +1,67 @@
+Rudrabha Mukherjee's Organic Visibility Audit
+Copyright 2026 Rudrabha Mukherjee
+
+Conceived, designed, specified and owned by Rudrabha Mukherjee.
+
+The current version number is in CITATION.cff and README.md.
+
+This repository is made of two kinds of material, under two licences:
+
+REUSE-IgnoreStart
+1. Code (shared/scripts/ and tools/*.py): Apache License, Version 2.0.
+   SPDX-License-Identifier: Apache-2.0
+   Text: LICENSES/Apache-2.0.txt (overview of all licences: LICENSE.md)
+
+2. Documents and catalogues (everything else, including SKILL.md,
+   references, policies, records, parameters.csv and sources.csv):
+   Creative Commons Attribution 4.0 International.
+   SPDX-License-Identifier: CC-BY-4.0
+   Text: LICENSES/CC-BY-4.0.txt
+
+3. Exception: the author's portrait (assets/rudrabha-mukherjee.png) is NOT
+   under either licence. All rights reserved.
+   SPDX-License-Identifier: LicenseRef-Portrait-All-Rights-Reserved
+   Text: LICENSES/LicenseRef-Portrait-All-Rights-Reserved.txt
+REUSE-IgnoreEnd
+
+Attribution notice:
+
+  "Rudrabha Mukherjee's Organic Visibility Audit by Rudrabha Mukherjee.
+   Code: Apache-2.0. Documents: CC BY 4.0."
+
+What the licences require when you share copies or adaptations:
+- Apache-2.0 section 4(d): if the work includes a NOTICE file, include a
+  readable copy of the attribution notices in it (you may leave out notices
+  that do not apply to your version, and you may add your own).
+- Apache-2.0 section 4(b): modified files must carry prominent notices
+  stating that you changed them.
+- CC BY 4.0 section 3(a): give credit, give the licence or a link to it,
+  and say whether you modified the material, in any reasonable manner.
+
+Requests (not licence conditions): please keep this file as it is and add
+your own notes below it; say what you changed and when; and if you publish
+a modified version, give it a different name, so that people can tell it
+apart from the original.
+
+This work is published openly under the licences above. It is NOT
+dedicated to the public domain. The author keeps the copyright and the
+moral right to be identified as author (Indian Copyright Act, 1957, s.57).
+
+The parameter catalogue is derived from the reference document
+"Modern Multi-Engine SEO & Search Visibility Knowledge Compendium",
+report ID RM-SEO-001, version 4.5.2, dated 1 December 2026, whose document
+owner is Rudrabha Mukherjee.
+
+Names of search engines, AI platforms and other products are trademarks of
+their owners. They are used only to describe compatibility and sources. No
+endorsement by any of them is claimed. The licences give no right to use
+the name "Rudrabha Mukherjee" to endorse or promote other
+products or modified versions (Apache-2.0 section 6; CC BY 4.0 sections
+2(a)(6) and 2(b)(2)).
+
+Contact: https://rudrabha.com/contact/ (contact page; no e-mail address is published)
+
+Official channels: that contact page is the official way to reach the owner about this
+project. For security reports, GitHub's private vulnerability reporting in this repository
+(Security tab > Report a vulnerability) is official too. Contact details that are not shown on that website on the day you read it are not
+official, and a message from them should not be treated as coming from the owner.

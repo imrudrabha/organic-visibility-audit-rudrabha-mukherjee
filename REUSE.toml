@@ -1,0 +1,43 @@
+version = 1
+
+# Data catalogues and files that cannot carry a comment header
+[[annotations]]
+path = ["shared/references/*.csv", "shared/references/*.json", "shared/references/*.txt", "shared/references/platforms/*.csv", "tests/*.json", "tools/SKILL.template.md", "NOTICE", ".gitignore", "public-edition/.gitignore", "public-edition/*.txt"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Rudrabha Mukherjee"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Licence and notice documents inside the packages
+[[annotations]]
+path = ["shared/policies/NOTICE.md", "shared/policies/LICENSE-CODE.md", "shared/policies/LICENSE-DOCS.md"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Rudrabha Mukherjee"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Built packages: documents and catalogues are CC BY 4.0 ...
+[[annotations]]
+path = ["skills/**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Rudrabha Mukherjee"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# ... and the scripts inside them are Apache-2.0 (the last matching annotation wins)
+[[annotations]]
+path = ["skills/**/scripts/*.py"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Rudrabha Mukherjee"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Release zips (kept in Git only in the private working repository; the public repository attaches them to releases)
+[[annotations]]
+path = ["dist/**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Rudrabha Mukherjee"
+SPDX-License-Identifier = "Apache-2.0 AND CC-BY-4.0"
+
+# The owner's portrait: not under the open licences
+[[annotations]]
+path = ["assets/rudrabha-mukherjee.png"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Rudrabha Mukherjee"
+SPDX-License-Identifier = "LicenseRef-Portrait-All-Rights-Reserved"

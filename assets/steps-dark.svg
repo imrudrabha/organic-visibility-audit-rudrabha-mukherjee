@@ -1,0 +1,26 @@
+<!-- SPDX-FileCopyrightText: 2026 Rudrabha Mukherjee -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 190" width="1200" height="190" role="img" aria-labelledby="t">
+<title id="t">Start in three steps: give your AI tool the link, it installs and checks itself, ask for an audit</title>
+<style>.flow { stroke-dasharray: 5 7; animation: flow 1.2s linear infinite; } @keyframes flow { to { stroke-dashoffset: -24; } } @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }</style>
+<rect x="12" y="10" width="368" height="170" rx="18" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="52" cy="50" r="20" fill="#2dd4bf"/><text x="52" y="57" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="800" fill="#04201d" text-anchor="middle" >1</text>
+<path d="M327 53 l-4 4 a7 7 0 0 1 -10 -10 l7 -7 a7 7 0 0 1 10 0 M331 37 l4 -4 a7 7 0 0 1 10 10 l-7 7 a7 7 0 0 1 -10 0" transform="translate(4 2)" fill="none" stroke="#2dd4bf" stroke-width="2.6" stroke-linecap="round"/>
+<text x="34" y="106" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#e6edf3" text-anchor="start" >Give your AI tool the link</text>
+<text x="34" y="134" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#9aa7b4" text-anchor="start" >Paste the repository link and</text>
+<text x="34" y="156" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#9aa7b4" text-anchor="start" >one sentence. That is all.</text>
+<path class="flow" d="M385 95 h26" fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round"/>
+<rect x="416" y="10" width="368" height="170" rx="18" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="456" cy="50" r="20" fill="#2dd4bf"/><text x="456" y="57" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="800" fill="#04201d" text-anchor="middle" >2</text>
+<path d="M737 32 l14 5 v10 c0 9 -6 15 -14 18 c-8 -3 -14 -9 -14 -18 v-10 z" fill="none" stroke="#2dd4bf" stroke-width="2.6" stroke-linejoin="round"/><path d="M730.5 48 l5 5.5 l9 -10.5" fill="none" stroke="#2dd4bf" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="438" y="106" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#e6edf3" text-anchor="start" >It installs and checks itself</text>
+<text x="438" y="134" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#9aa7b4" text-anchor="start" >One folder is copied, an old copy is</text>
+<text x="438" y="156" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#9aa7b4" text-anchor="start" >backed up, every file is verified.</text>
+<path class="flow" d="M789 95 h26" fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round"/>
+<rect x="820" y="10" width="368" height="170" rx="18" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="860" cy="50" r="20" fill="#2dd4bf"/><text x="860" y="57" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="800" fill="#04201d" text-anchor="middle" >3</text>
+<rect x="1126" y="50" width="7" height="14" rx="2" fill="#2dd4bf"/><rect x="1137.5" y="41" width="7" height="23" rx="2" fill="#2dd4bf"/><rect x="1149" y="33" width="7" height="31" rx="2" fill="#2dd4bf"/>
+<text x="842" y="106" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#e6edf3" text-anchor="start" >Ask for an audit</text>
+<text x="842" y="134" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#9aa7b4" text-anchor="start" >&#8220;Audit the organic visibility</text>
+<text x="842" y="156" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#9aa7b4" text-anchor="start" >of https://example.org&#8221;</text>
+</svg>

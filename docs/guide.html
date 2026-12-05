@@ -1,0 +1,217 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: 2026 Rudrabha Mukherjee -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide: Rudrabha Mukherjee's Organic Visibility Audit</title>
+<meta name="description" content="Interactive guide: install the Organic Visibility Audit skill with your AI tool and run your first audit.">
+<style>
+  :root { --bg:#f6f8fa; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:#d7dee6; --accent:#0d9488; --accent-ink:#ffffff; --soft:#ccfbf1; --warn:#f97316; --code:#0f172a; --code-ink:#e6edf3; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0d1117; --card:#161b22; --ink:#e6edf3; --muted:#9aa7b4; --line:#30363d; --accent:#2dd4bf; --accent-ink:#04201d; --soft:#134e4a; --code:#010409; --code-ink:#e6edf3; } }
+  :root[data-theme="dark"] { --bg:#0d1117; --card:#161b22; --ink:#e6edf3; --muted:#9aa7b4; --line:#30363d; --accent:#2dd4bf; --accent-ink:#04201d; --soft:#134e4a; --code:#010409; --code-ink:#e6edf3; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 24px 16px 64px; }
+  header { text-align:center; padding: 20px 0 8px; }
+  header img { width:112px; height:112px; border-radius:50%; border:3px solid var(--accent); }
+  h1 { font-size: 1.8rem; line-height:1.25; margin:.6rem 0 .3rem; }
+  h2 { font-size: 1.25rem; margin: 0 0 .6rem; display:flex; align-items:center; gap:.6rem; }
+  .num { flex:none; width:30px; height:30px; border-radius:50%; background:var(--accent); color:var(--accent-ink); font-weight:700; display:grid; place-items:center; font-size:.95rem; }
+  p { margin:.4rem 0 .8rem; } .muted { color:var(--muted); } small { color:var(--muted); }
+  .notice { border-left:4px solid var(--warn); background:var(--card); padding:10px 14px; border-radius:8px; margin:16px 0; text-align:left; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; margin:16px 0; }
+  .top { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  .bar { height:8px; background:var(--line); border-radius:99px; overflow:hidden; flex:1; min-width:160px; }
+  .bar > i { display:block; height:100%; width:0; background:var(--accent); transition:width .3s; }
+  button, .tab { font:inherit; cursor:pointer; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--ink); padding:8px 12px; }
+  button:hover, .tab:hover { border-color:var(--accent); }
+  button:focus-visible, .tab:focus-visible, input:focus-visible, summary:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .tabs { display:flex; flex-wrap:wrap; gap:8px; margin:.6rem 0 1rem; }
+  .tab[aria-selected="true"] { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); font-weight:600; }
+  input[type=url], input[type=text] { width:100%; font:inherit; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--ink); }
+  label { font-weight:600; display:block; margin:.6rem 0 .3rem; }
+  .prompt { position:relative; background:var(--code); color:var(--code-ink); border-radius:12px; padding:14px 96px 14px 14px; font:14px/1.55 ui-monospace, Consolas, "Cascadia Mono", monospace; white-space:pre-wrap; word-break:break-word; margin:.5rem 0; }
+  .prompt button { position:absolute; top:8px; right:8px; background:var(--accent); color:var(--accent-ink); border:0; font-weight:600; padding:6px 12px; }
+  ol, ul { padding-left:1.3rem; margin:.4rem 0; } li { margin:.25rem 0; }
+  .check { display:flex; gap:.6rem; align-items:flex-start; margin-top:.8rem; padding-top:.8rem; border-top:1px dashed var(--line); }
+  .check input { width:20px; height:20px; accent-color:var(--accent); margin-top:3px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; }
+  .mini { border:1px solid var(--line); border-radius:12px; padding:12px; } .mini b { display:block; margin-bottom:.2rem; }
+  .pill { display:inline-block; background:var(--soft); border-radius:99px; padding:2px 10px; font-size:.85rem; font-weight:600; }
+  details { border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; background:var(--card); } summary { cursor:pointer; font-weight:600; }
+  code { background:var(--soft); padding:1px 6px; border-radius:6px; font-size:.92em; }
+  footer { text-align:center; color:var(--muted); margin-top:28px; font-size:.92rem; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="../assets/rudrabha-mukherjee.png" alt="Rudrabha Mukherjee, the author, smiling" width="112" height="112">
+    <h1>Organic Visibility Audit: the guide</h1>
+    <p class="muted">By Rudrabha Mukherjee. An evidence-based SEO, AEO, GEO and YouTube audit skill for Claude, ChatGPT and Gemini.</p>
+    <div class="notice"><b>Check before you install.</b> Take the skill only from this repository or its latest release, and check a downloaded zip first (README, section "Check a download").</div>
+  </header>
+
+  <div class="card top" aria-label="Your progress">
+    <b id="progress-text">0 of 4 steps done</b>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" aria-labelledby="progress-text"><i id="progress-bar"></i></div>
+    <button id="theme" type="button" aria-label="Switch between light and dark">Light / dark</button>
+    <button id="reset" type="button">Start again</button>
+  </div>
+
+  <section class="card" aria-labelledby="s1">
+    <h2 id="s1"><span class="num">1</span> Choose your AI tool</h2>
+    <p class="muted">The guide changes to match your choice.</p>
+    <div class="tabs" role="tablist" aria-label="AI tool">
+      <button class="tab" role="tab" data-tool="claude-code">Claude Code</button>
+      <button class="tab" role="tab" data-tool="codex">Codex CLI</button>
+      <button class="tab" role="tab" data-tool="gemini-cli">Gemini CLI</button>
+      <button class="tab" role="tab" data-tool="claude-app">Claude app</button>
+      <button class="tab" role="tab" data-tool="chatgpt">ChatGPT</button>
+      <button class="tab" role="tab" data-tool="gemini-app">Gemini app</button>
+    </div>
+    <p id="tool-note"></p>
+    <label class="check"><input type="checkbox" data-step="1"> <span>I chose my tool</span></label>
+  </section>
+
+  <section class="card" aria-labelledby="s2">
+    <h2 id="s2"><span class="num">2</span> Install the skill</h2>
+    <div id="auto">
+      <p><span class="pill">Install by link</span> Your tool can install the skill by itself. Paste the repository link here, then copy the prompt into your AI tool.</p>
+      <label for="repo">Link to this repository</label>
+      <input id="repo" type="url" placeholder="https://github.com/owner/repository" autocomplete="off" spellcheck="false">
+      <div class="prompt" id="install-prompt-box"><span id="install-prompt"></span><button type="button" data-copy="install-prompt">Copy</button></div>
+      <p class="muted">What the tool does: reads <code>INSTALL-WITH-AI.md</code>, copies one folder into <code id="folder"></code>, keeps a backup of any older copy, checks every file against the fingerprint list in the package, and tells you the result. It runs nothing else.</p>
+    </div>
+    <div id="manual" hidden>
+      <p><span class="pill">Upload the zip</span> This app cannot write files by itself, so you install with a few clicks.</p>
+      <ol id="manual-steps"></ol>
+    </div>
+    <details><summary>Prefer to do it by hand?</summary>
+      <p>Unzip the zip for your platform (attached to the latest release on the Releases page; check it first, see the README, &quot;Check a download&quot;) into the skills folder shown above. Details and platform limits: <code>docs/install.md</code>.</p>
+    </details>
+    <label class="check"><input type="checkbox" data-step="2"> <span>The skill is installed</span></label>
+  </section>
+
+  <section class="card" aria-labelledby="s3">
+    <h2 id="s3"><span class="num">3</span> Run your first audit</h2>
+    <label for="site">Website to audit (your own site, or one you may audit)</label>
+    <input id="site" type="url" placeholder="https://example.org" autocomplete="off" spellcheck="false">
+    <p style="margin-top:.8rem">Open a <b>new session</b> in your tool, then paste one of these:</p>
+    <div class="prompt"><span id="audit-prompt"></span><button type="button" data-copy="audit-prompt">Copy</button></div>
+    <div class="prompt"><span id="quick-prompt"></span><button type="button" data-copy="quick-prompt">Copy</button></div>
+    <div class="prompt"><span id="yt-prompt"></span><button type="button" data-copy="yt-prompt">Copy</button></div>
+    <p class="muted" id="invoke-note"></p>
+    <label class="check"><input type="checkbox" data-step="3"> <span>I ran an audit</span></label>
+  </section>
+
+  <section class="card" aria-labelledby="s4">
+    <h2 id="s4"><span class="num">4</span> Read the report</h2>
+    <div class="grid">
+      <div class="mini"><b>Status of every factor</b>PASS, WARN, FAIL, INFO, or NOT-VERIFIABLE. Nothing is skipped silently.</div>
+      <div class="mini"><b>Three counts</b><i>Verified</i> (backed by a dated source), <i>auto-checked</i> (by the scripts) and <i>labelled</i>. Look at "verified" first.</div>
+      <div class="mini"><b>Evidence and confidence</b>Each finding says what was seen, where, and how sure it is.</div>
+      <div class="mini"><b>Fixes by root cause</b>Problems are grouped, with the most important first. Confirm intent before changing a live site.</div>
+    </div>
+    <label class="check"><input type="checkbox" data-step="4"> <span>I understand the report</span></label>
+  </section>
+
+  <section class="card" aria-labelledby="safe">
+    <h2 id="safe">Safety and limits</h2>
+    <ul>
+      <li>Read-only requests with hard time and size limits. Private network addresses are refused.</li>
+      <li>E-mail addresses, phone numbers and ID-like numbers are masked in the output.</li>
+      <li>The skill asks before it checks official pages on the internet. It does not update itself.</li>
+      <li>No ranking promises. It is not made or endorsed by any search or AI company.</li>
+      <li>Audit only sites you own or are allowed to audit.</li>
+    </ul>
+    <details><summary>Something is not working</summary>
+      <ul>
+        <li><b>The tool says it cannot read the repository:</b> the repository is private. Use a tool that is signed in with access, or install from the zip.</li>
+        <li><b>The check says CHANGED:</b> the copy is not the released one. Remove it and install again from a release zip.</li>
+        <li><b>The skill does not start:</b> open a new session; in Gemini CLI approve activation; in Codex type <code>$organic-visibility-audit-rudrabha-mukherjee</code>.</li>
+        <li><b>No internet in the app:</b> save the page as HTML and ask the skill to audit the saved file.</li>
+      </ul>
+    </details>
+  </section>
+
+  <footer>Conceived, designed and owned by <b>Rudrabha Mukherjee</b>. Code Apache-2.0, documents CC BY 4.0, portrait all rights reserved. Contact: https://rudrabha.com/contact/</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var NAME = "organic-visibility-audit-rudrabha-mukherjee";
+  var TOOLS = {
+    "claude-code": { auto: true, folder: "~/.claude/skills/", note: "Claude Code can read the repository and write files, so it can install the skill by itself.", invoke: "Claude Code starts the skill when you ask for an audit." },
+    "codex": { auto: true, folder: "~/.agents/skills/", note: "Codex CLI can install the skill by itself.", invoke: "In Codex you can also type $" + NAME + " or pick it from /skills." },
+    "gemini-cli": { auto: true, folder: "~/.gemini/skills/", note: "Gemini CLI can install the skill by itself.", invoke: "Gemini CLI asks you to approve activation the first time." },
+    "claude-app": { auto: false, note: "The Claude app cannot write files by itself. You upload one zip.", invoke: "Code execution must be on in the Claude app.",
+      steps: ["Download the zip whose name contains <code>-claude-</code> (latest release on the Releases page).", "In Claude, open <b>Customize &gt; Skills</b> and upload the zip.", "Make sure code execution is on."] },
+    "chatgpt": { auto: false, note: "ChatGPT cannot write files by itself. You upload one zip. Skills need a workspace where they are enabled.", invoke: "In ChatGPT, start with @" + NAME + ".",
+      steps: ["Download the zip whose name contains <code>-chatgpt-</code>.", "In ChatGPT, open <b>Plugins &gt; Skills</b> and upload the zip.", "Start it with <code>@" + NAME + "</code>."] },
+    "gemini-app": { auto: false, note: "The Gemini app cannot write files by itself. You upload one zip. Scripts there run without internet.", invoke: "In the Gemini app, give a saved HTML page, because its scripts have no internet.",
+      steps: ["Download the zip whose name contains <code>-gemini-</code>.", "In Gemini, open <b>Customize &gt; Skills</b> and upload the zip.", "Start it with <code>/</code> and the skill name."] }
+  };
+  function $(id) { return document.getElementById(id); }
+  function store(key, value) { try { if (value === undefined) { return localStorage.getItem(key); } localStorage.setItem(key, value); } catch (e) { return null; } }
+  var tool = store("ova-tool") || "claude-code";
+  if (!TOOLS[tool]) { tool = "claude-code"; }
+
+  function clean(v, fallback) { v = (v || "").trim().replace(/[\u0000-\u001f<>"`]/g, ""); return v || fallback; }
+  function render() {
+    var t = TOOLS[tool], repo = clean($("repo").value, "<link to this repository>"), site = clean($("site").value, "https://example.org");
+    Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (b) { b.setAttribute("aria-selected", String(b.dataset.tool === tool)); });
+    $("tool-note").textContent = t.note;
+    $("auto").hidden = !t.auto; $("manual").hidden = t.auto;
+    if (t.auto) {
+      $("folder").textContent = t.folder;
+      $("install-prompt").textContent = "Install the Organic Visibility Audit skill from this repository: " + repo + "\nFollow its INSTALL-WITH-AI.md exactly, verify the files, and tell me where it was installed.";
+    } else {
+      $("manual-steps").innerHTML = t.steps.map(function (s) { return "<li>" + s + "</li>"; }).join("");
+    }
+    $("audit-prompt").textContent = "Audit the organic visibility of " + site + " with the Organic Visibility Audit skill. Report the verified count first.";
+    $("quick-prompt").textContent = "Do a quick technical check of " + site + " only: crawling, indexing, robots.txt and sitemap. Scripts only, no freshness check.";
+    $("yt-prompt").textContent = "Audit this YouTube channel with the Organic Visibility Audit skill: @handle (I will give my own YouTube API key when asked).";
+    $("invoke-note").textContent = t.invoke;
+  }
+  function progress() {
+    var boxes = document.querySelectorAll("input[data-step]"), done = 0;
+    Array.prototype.forEach.call(boxes, function (b) { if (b.checked) { done += 1; } });
+    $("progress-text").textContent = done + " of " + boxes.length + " steps done" + (done === boxes.length ? ". You are ready." : "");
+    $("progress-bar").style.width = (100 * done / boxes.length) + "%";
+    document.querySelector(".bar").setAttribute("aria-valuenow", String(done));
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (b) {
+    b.addEventListener("click", function () { tool = b.dataset.tool; store("ova-tool", tool); render(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("input[data-step]"), function (b) {
+    b.checked = store("ova-step-" + b.dataset.step) === "1";
+    b.addEventListener("change", function () { store("ova-step-" + b.dataset.step, b.checked ? "1" : "0"); progress(); });
+  });
+  ["repo", "site"].forEach(function (id) { $(id).addEventListener("input", render); });
+  Array.prototype.forEach.call(document.querySelectorAll("button[data-copy]"), function (btn) {
+    btn.addEventListener("click", function () {
+      var text = $(btn.dataset.copy).textContent;
+      function ok() { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1500); }
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(ok, function () { btn.textContent = "Select and copy"; }); }
+      else { var r = document.createRange(); r.selectNodeContents($(btn.dataset.copy)); var s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = "Selected"; }
+    });
+  });
+  $("theme").addEventListener("click", function () {
+    var root = document.documentElement, cur = root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var next = cur === "dark" ? "light" : "dark"; root.setAttribute("data-theme", next); store("ova-theme", next);
+  });
+  $("reset").addEventListener("click", function () {
+    Array.prototype.forEach.call(document.querySelectorAll("input[data-step]"), function (b) { b.checked = false; store("ova-step-" + b.dataset.step, "0"); });
+    $("repo").value = ""; $("site").value = ""; render(); progress();
+  });
+  var saved = store("ova-theme"); if (saved === "dark" || saved === "light") { document.documentElement.setAttribute("data-theme", saved); }
+  render(); progress();
+}());
+</script>
+</body>
+</html>

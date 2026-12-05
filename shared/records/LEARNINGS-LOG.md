@@ -1,0 +1,20 @@
+<!-- SPDX-FileCopyrightText: 2026 Rudrabha Mukherjee -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+# Learnings log and learning policy
+
+## Learning policy
+
+1. **What to record.** Anything that went wrong, anything that surprised us, any rule that changed, and any fix to the method or scripts.
+2. **How.** One row per learning: ID, date (IST), what happened, what we changed. Newest first.
+3. **Where it goes next.** A learning that changes how audits run must also change `references/methodology.md`, `blind-spots.md` or a script, and get a version bump in `CHANGELOG.md`.
+4. **After each audit.** If an audit found a gap in the catalogue (a factor that should exist, or a check that gave a wrong result), add a learning row before closing the audit.
+5. **No personal data** in learnings. Describe sites by type ("a news site"), not by people.
+
+## Learnings (newest first)
+
+Learnings L01 to L67 (1 to 4 December 2026) belong to the development history before the first public edition and are kept privately. Those that changed how audits run are already built into `references/methodology.md`, `references/blind-spots.md`, the scripts and the tests; some tests still name the learning they came from.
+
+| ID | Date (IST) | Learning | Change made |
+|---|---|---|---|
+| L69 | 5 Dec 2026 | A web search for the short code RM-OVA showed that the same letters name a common lab test (stool routine and microscopic examination plus ova). A short code was never checked for existing meanings. | The short code is dropped; the full name is used, and the user agent is the package name. `tests/test_full_name.py` keeps the old code out of every public file. Any new name or code is searched first. |
+| L68 | 5 Dec 2026 | Before the first public edition, three AI-assisted reviews of the publishing plan found that the public pages still described the private development setup, and that the install steps checked a download only after copying it. | The public pages were rewritten; a link check refuses links to files the public copy leaves out; the install steps check the zip before anything is unpacked. |

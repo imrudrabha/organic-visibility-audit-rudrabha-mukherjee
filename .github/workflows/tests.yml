@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 Rudrabha Mukherjee
+# SPDX-License-Identifier: Apache-2.0
+# Tests on every push to a branch, on a fresh standard GitHub-hosted runner (free for public repositories).
+# No secrets. Read-only token. Pull requests from forks start nothing here.
+name: tests
+on:
+  push:
+    branches:
+      - "**"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Runner rule (standard GitHub-hosted runners only, actions pinned, read-only by default)
+        run: python3 -I tools/check_hosted_only.py
+      - name: No private details
+        run: python3 -I tools/check_private_words.py
+      - name: Build and validate the three packages, and check they match the committed skills/
+        run: |
+          python3 -I tools/build_packages.py
+          git diff --exit-code --stat -- skills
+      - name: Regression tests (synthetic data, no network)
+        run: python3 -I -m unittest discover -s tests -p "test_*.py" -v
+      - name: YouTube checker on synthetic data
+        run: python3 -I shared/scripts/video_platform_check.py --api-json tests/youtube-sample-response.json --out "$RUNNER_TEMP/yt.json"
+      - name: Coverage planner
+        run: python3 -I shared/scripts/coverage_check.py plan --have network,search

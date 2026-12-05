@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 Rudrabha Mukherjee
+# SPDX-License-Identifier: CC-BY-4.0
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below and keep the NOTICE file."
+title: "Rudrabha Mukherjee's Organic Visibility Audit"
+type: software
+version: "1.11.1"
+date-released: "2026-12-05"
+authors:
+  - family-names: "Mukherjee"
+    given-names: "Rudrabha"
+abstract: "An evidence-based organic visibility audit skill (SEO, AEO and GEO) for websites and YouTube, for Claude, ChatGPT and Gemini. It works from a catalogue of 433 website factors and 41 field checks; every factor gets a status, but only some are verified by scripts (typically 60 to 64 in live runs) and the rest by AI review, owner data, or are marked not verifiable. It plans the cheapest checks first, reports labelled and verified counts separately and masks contact details."
+keywords:
+  - organic visibility
+  - SEO
+  - AEO
+  - GEO
+  - YouTube
+  - technical SEO
+  - website audit
+  - AI search
+  - agent skills
+license:
+  - Apache-2.0
+  - CC-BY-4.0

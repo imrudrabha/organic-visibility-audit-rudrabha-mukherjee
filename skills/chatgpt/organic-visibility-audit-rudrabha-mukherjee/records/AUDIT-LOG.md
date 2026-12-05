@@ -1,0 +1,13 @@
+<!-- SPDX-FileCopyrightText: 2026 Rudrabha Mukherjee -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+# Audit log (tests and reviews of this skill)
+
+Newest first. One row per test or review.
+
+Rows before 1.11.0 (1 to 4 December 2026) belong to the development history before the first public edition and are kept privately.
+
+| Date (IST) | Version | Check | Result |
+|---|---|---|---|
+| 5 Dec 2026 | 1.11.1 (preview) | Name check before publication: web search, the US trademark register and the platforms' brand rules; then all local checks after the rename | The short code RM-OVA names a common lab test, so it was dropped; no clash found for the full name; results in the 1.11.1 release notes |
+| 5 Dec 2026 | 1.11.0 (preview) | Dry run of the public copy (owner's clean-copy tool 1.1.0: exclude list, public-edition overlay, rebuild), then all checks inside the copy | 178 files; tests OK; REUSE compliant; runner rule OK; zips rebuilt and checksums verified; commit identity only the GitHub no-reply address. Found: the public ignore rules hid the YouTube API sample used by the tests, so a fresh public repository would have lacked it. Fixed with an ignore exception and a new test |
+| 5 Dec 2026 | 1.11.0 (preview) | Local checks before the first public edition: full test suite, REUSE lint, private-details check, runner rule, package build | 192 tests OK (3 skipped); REUSE 3.3 compliant; runner rule: 2 workflows, standard GitHub-hosted runners only, actions pinned; private-details check: nothing found; three packages rebuilt without errors. Not yet done: a run of the public workflows on GitHub (they run only once the public repository exists) and install tests in each app |

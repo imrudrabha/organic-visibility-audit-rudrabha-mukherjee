@@ -1,0 +1,35 @@
+<!-- SPDX-FileCopyrightText: 2026 Rudrabha Mukherjee -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-labelledby="t d">
+  <title id="t">Organic Visibility Audit</title>
+  <desc id="d">Evidence-based SEO, AEO, GEO and YouTube audits for Claude, ChatGPT and Gemini. An animated scan line moves over a page while checks are ticked.</desc>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0fdfa"/><stop offset="1" stop-color="#e0f2fe"/></linearGradient>
+    <linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d9488" stop-opacity="0"/><stop offset="1" stop-color="#0d9488" stop-opacity=".35"/></linearGradient>
+    <clipPath id="win"><rect x="820" y="62" width="320" height="176" rx="0"/></clipPath>
+  </defs>
+  <style>
+    .scan { animation: scan 4.5s ease-in-out infinite; }
+    @keyframes scan { 0% { transform: translateY(-40px); } 55%, 100% { transform: translateY(176px); } }
+    .tick { opacity: 0; animation: tick 4.5s ease-in-out infinite; }
+    .t0 { animation-delay: .5s; } .t1 { animation-delay: .95s; } .t2 { animation-delay: 1.4s; } .t3 { animation-delay: 1.85s; }
+    @keyframes tick { 0%, 8% { opacity: 0; } 16%, 82% { opacity: 1; } 100% { opacity: 0; } }
+    .pulse { animation: pulse 3s ease-in-out infinite; transform-origin: 62px 62px; }
+    @keyframes pulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .scan { animation: none; opacity: 0; } .tick { animation: none; opacity: 1; } .pulse { animation: none; } }
+  </style>
+  <rect width="1200" height="280" rx="22" fill="url(#g)"/>
+  <rect x=".75" y=".75" width="1198.5" height="278.5" rx="21.5" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+  <circle class="pulse" cx="62" cy="62" r="7" fill="#0d9488"/>
+  <text x="80" y="68" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0d9488" text-anchor="start" letter-spacing="1.2">RUDRABHA MUKHERJEE &#183; AGENT SKILL</text>
+  <text x="48" y="128" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="50" font-weight="800" fill="#0f172a" text-anchor="start" >Organic Visibility Audit</text>
+  <text x="50" y="166" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="500" fill="#475569" text-anchor="start" >Evidence-based SEO, AEO, GEO and YouTube audits</text>
+  <text x="50" y="194" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="500" fill="#475569" text-anchor="start" >for Claude, ChatGPT and Gemini. By Rudrabha Mukherjee.</text>
+  <rect x="48" y="220" width="168" height="30" rx="15" fill="#ffffff" stroke="#cbd5e1"/><text x="132.0" y="240" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0f172a" text-anchor="middle" >433 website factors</text><rect x="226" y="220" width="160" height="30" rx="15" fill="#ffffff" stroke="#cbd5e1"/><text x="306.0" y="240" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0f172a" text-anchor="middle" >66 YouTube factors</text><rect x="396" y="220" width="220" height="30" rx="15" fill="#ffffff" stroke="#cbd5e1"/><text x="506.0" y="240" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0f172a" text-anchor="middle" >Scripts first: zero AI tokens</text><rect x="626" y="220" width="166" height="30" rx="15" fill="#ffffff" stroke="#cbd5e1"/><text x="709.0" y="240" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0f172a" text-anchor="middle" >No ranking promises</text>
+  <rect x="800" y="34" width="360" height="216" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <circle cx="822" cy="50" r="5" fill="#cbd5e1"/><circle cx="838" cy="50" r="5" fill="#cbd5e1"/><circle cx="854" cy="50" r="5" fill="#cbd5e1"/>
+  <rect x="876" y="43" width="264" height="14" rx="7" fill="#f0fdfa" stroke="#cbd5e1"/>
+  <text x="820" y="84" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#475569" text-anchor="start" >example.org</text>
+  <rect x="842" y="96" width="150" height="10" rx="5" fill="#cbd5e1"/><circle class="tick t0" cx="1106" cy="101" r="9" fill="#0d9488"/><path class="tick t0" d="M1101.5 101 l3 3.4 l5.5 -6.4" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="842" y="130" width="118" height="10" rx="5" fill="#cbd5e1"/><circle class="tick t1" cx="1106" cy="135" r="9" fill="#0d9488"/><path class="tick t1" d="M1101.5 135 l3 3.4 l5.5 -6.4" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="842" y="164" width="132" height="10" rx="5" fill="#cbd5e1"/><circle class="tick t2" cx="1106" cy="169" r="9" fill="#0d9488"/><path class="tick t2" d="M1101.5 169 l3 3.4 l5.5 -6.4" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="842" y="198" width="128" height="10" rx="5" fill="#cbd5e1"/><circle class="tick t3" cx="1106" cy="203" r="9" fill="#0d9488"/><path class="tick t3" d="M1101.5 203 l3 3.4 l5.5 -6.4" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g clip-path="url(#win)"><g class="scan"><rect x="820" y="22" width="320" height="40" fill="url(#s)"/><rect x="820" y="61" width="320" height="2.5" fill="#0d9488"/></g></g>
+</svg>

@@ -1,0 +1,42 @@
+{
+ "_note": "Synthetic test data in the shape of a YouTube Data API v3 response. Not real YouTube data. Copyright 2026 Rudrabha Mukherjee, CC BY 4.0.",
+ "items": [
+  {
+   "kind": "youtube#channel",
+   "id": "UCtest0000000000000000AA",
+   "snippet": {"title": "Test Channel", "description": "A test channel about home cooking. Contact test.person@example.com or +91 98765 43210.", "customUrl": "@testchannel", "country": "IN"},
+   "brandingSettings": {"channel": {"keywords": "cooking recipes", "unsubscribedTrailer": "abcdefghijk"}},
+   "statistics": {"subscriberCount": "1230", "videoCount": "42", "viewCount": "98765"},
+   "contentDetails": {"relatedPlaylists": {"uploads": "UUtest0000000000000000AA"}},
+   "localizations": {"hi": {"title": "Test", "description": "Test"}}
+  },
+  {
+   "kind": "youtube#video",
+   "id": "abcdefghijk",
+   "snippet": {
+    "title": "Easy Dal Tadka Recipe in 10 Minutes",
+    "description": "Easy dal tadka recipe for weeknights.\n\n00:00 Intro\n00:45 Ingredients\n02:10 Tempering\n05:30 Serving\n\n#dal #recipe\nhttps://example.org/recipe",
+    "tags": ["dal", "dal tadka", "recipe"],
+    "categoryId": "26",
+    "defaultLanguage": "en",
+    "defaultAudioLanguage": "hi",
+    "thumbnails": {"default": {"width": 120}, "high": {"width": 480}, "maxres": {"width": 1280}}
+   },
+   "contentDetails": {"duration": "PT8M12S", "caption": "true"},
+   "status": {"madeForKids": false, "containsSyntheticMedia": false},
+   "statistics": {"viewCount": "5400", "likeCount": "320", "commentCount": "41"}
+  },
+  {
+   "kind": "youtube#video",
+   "id": "zyxwvutsrqp",
+   "snippet": {
+    "title": "BEST TRICK EVER YOU WON'T BELIEVE THIS 😱😱😱😱",
+    "description": "tag1, tag2, tag3, tag4, tag5, tag6, tag7, tag8, tag9, tag10\n00:05 Start\n00:08 End",
+    "tags": [],
+    "categoryId": "22"
+   },
+   "contentDetails": {"duration": "PT45S", "caption": "false"},
+   "status": {"madeForKids": true}
+  }
+ ]
+}

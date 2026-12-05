@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Rudrabha Mukherjee
+# SPDX-License-Identifier: CC-BY-4.0
+* text=auto eol=lf
+*.zip binary
+*.cmd text eol=crlf
+*.ps1 text eol=crlf

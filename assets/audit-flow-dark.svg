@@ -1,0 +1,46 @@
+<!-- SPDX-FileCopyrightText: 2026 Rudrabha Mukherjee -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" width="900" height="220" role="img" aria-labelledby="t">
+  <title id="t">How an audit runs: you name a site or channel, scripts scan, the AI reviews, the coverage check counts, a report is written</title>
+  <rect x="13" y="20" width="156" height="132" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <circle cx="39" cy="48" r="14" fill="#2dd4bf"/>
+  <text x="39" y="53.5" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0d1117">1</text>
+  <text x="61" y="54" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#e6edf3">You name it</text>
+  <text x="27" y="86" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#9aa7b4">A website address,</text>
+  <text x="27" y="106" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#9aa7b4">saved HTML, or a</text>
+  <text x="27" y="126" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#9aa7b4">YouTube channel</text>
+  <path d="M172 86.0 h13 m-6 -6 l6 6 l-6 6" fill="none" stroke="#2dd4bf" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="191" y="20" width="156" height="132" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <circle cx="217" cy="48" r="14" fill="#2dd4bf"/>
+  <text x="217" y="53.5" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0d1117">2</text>
+  <text x="239" y="54" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#e6edf3">Scripts scan</text>
+  <text x="205" y="86" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#9aa7b4">Read-only checks</text>
+  <text x="205" y="106" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#9aa7b4">with zero AI tokens</text>
+  <text x="205" y="126" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#9aa7b4">and hard limits</text>
+  <path d="M350 86.0 h13 m-6 -6 l6 6 l-6 6" fill="none" stroke="#2dd4bf" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="369" y="20" width="156" height="132" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <circle cx="395" cy="48" r="14" fill="#2dd4bf"/>
+  <text x="395" y="53.5" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0d1117">3</text>
+  <text x="417" y="54" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#e6edf3">AI reviews</text>
+  <text x="383" y="86" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#9aa7b4">Only what scripts</text>
+  <text x="383" y="106" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#9aa7b4">cannot check, one</text>
+  <text x="383" y="126" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#9aa7b4">category at a time</text>
+  <path d="M528 86.0 h13 m-6 -6 l6 6 l-6 6" fill="none" stroke="#2dd4bf" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="547" y="20" width="156" height="132" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <circle cx="573" cy="48" r="14" fill="#2dd4bf"/>
+  <text x="573" y="53.5" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0d1117">4</text>
+  <text x="595" y="54" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#e6edf3">Coverage</text>
+  <text x="561" y="86" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#9aa7b4">Every factor gets a</text>
+  <text x="561" y="106" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#9aa7b4">status; verified is</text>
+  <text x="561" y="126" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#9aa7b4">counted separately</text>
+  <path d="M706 86.0 h13 m-6 -6 l6 6 l-6 6" fill="none" stroke="#2dd4bf" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="725" y="20" width="156" height="132" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <circle cx="751" cy="48" r="14" fill="#2dd4bf"/>
+  <text x="751" y="53.5" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0d1117">5</text>
+  <text x="773" y="54" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#e6edf3">Report</text>
+  <text x="739" y="86" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#9aa7b4">Evidence, severity</text>
+  <text x="739" y="106" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#9aa7b4">and fixes, grouped</text>
+  <text x="739" y="126" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#9aa7b4">by root cause</text>
+  <rect x="13" y="170" width="868" height="36" rx="18" fill="#134e4a"/>
+  <text x="450" y="193" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#e6edf3">Read-only requests  ·  private addresses refused  ·  personal data masked  ·  no ranking promises</text>
+</svg>

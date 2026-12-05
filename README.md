@@ -1,0 +1,367 @@
+<!-- SPDX-FileCopyrightText: 2026 Rudrabha Mukherjee -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<p align="center">
+  <a href="https://rudrabha.com/" title="Rudrabha Mukherjee's website"><img alt="Rudrabha Mukherjee, the author, smiling" src="assets/rudrabha-mukherjee.png" width="132" height="132"></a>
+</p>
+
+<h1 align="center">Rudrabha Mukherjee's Organic Visibility Audit</h1>
+
+<p align="center">
+  <b>An evidence-based organic visibility audit skill for Claude, ChatGPT and Gemini.</b><br>
+  SEO, AEO and GEO for websites, plus YouTube channels and videos.
+</p>
+
+<p align="center">
+  <a href="CHANGELOG.md" title="See what changed in each version"><img alt="Version" src="https://img.shields.io/badge/version-1.11.1-0d9488?style=flat-square"></a>
+  <a href="#the-skill-files" title="The skill files for each platform"><img alt="Skills for Claude, ChatGPT and Gemini" src="https://img.shields.io/badge/skills-Claude%20%7C%20ChatGPT%20%7C%20Gemini-6d28d9?style=flat-square"></a>
+  <a href="LICENSES/Apache-2.0.txt" title="Read the Apache-2.0 licence"><img alt="Code licence Apache-2.0" src="https://img.shields.io/badge/code-Apache--2.0-334155?style=flat-square"></a>
+  <a href="LICENSES/CC-BY-4.0.txt" title="Read the CC BY 4.0 licence"><img alt="Documents licence CC BY 4.0" src="https://img.shields.io/badge/docs-CC%20BY%204.0-334155?style=flat-square"></a>
+  <a href="#check-a-download" title="How to check a download"><img alt="Releases with SHA-256 lists and signed build records" src="https://img.shields.io/badge/releases-checksums%20%2B%20attestations-334155?style=flat-square"></a>
+  <a href="REUSE.toml" title="Licence information for every file"><img alt="REUSE 3.3 compliant" src="https://img.shields.io/badge/REUSE-3.3%20compliant-334155?style=flat-square"></a>
+</p>
+
+<p align="center">
+  <a href="#start-in-three-steps"><b>Start in three steps</b></a> ·
+  <a href="INSTALL-WITH-AI.md"><b>Install with your AI tool</b></a> ·
+  <a href="#the-skill-files"><b>Skill files</b></a> ·
+  <a href="docs/getting-started.md">Getting started</a> ·
+  <a href="docs/install.md">Install</a> ·
+  <a href="docs/running-audits.md">Run an audit</a> ·
+  <a href="docs/architecture.md">How it works</a> ·
+  <a href="docs/faq.md">FAQ</a> ·
+  <a href="docs/known-limitations.md">Known limitations</a> ·
+  <a href="docs/roadmap.md">Roadmap</a> ·
+  <a href="CHANGELOG.md">Changelog</a>
+</p>
+
+<p align="center">
+  <a href="#start-in-three-steps" title="Start in three steps">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+      <img alt="Organic Visibility Audit: evidence-based SEO, AEO, GEO and YouTube audits for Claude, ChatGPT and Gemini, by Rudrabha Mukherjee" src="assets/hero-light.svg" width="1200">
+    </picture>
+  </a>
+</p>
+
+> [!NOTE]
+> **Download:** the three skill zips are attached to the **[latest release](https://github.com/imrudrabha/organic-visibility-audit-rudrabha-mukherjee/releases/latest)**, with a `SHA256SUMS.txt` list and signed build records. See [Check a download](#check-a-download).
+> Audit only sites you own or are allowed to audit. The skill never promises rankings.
+
+---
+
+## Start in three steps
+
+<p align="center">
+  <a href="INSTALL-WITH-AI.md" title="How install by link works">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/steps-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="assets/steps-light.svg">
+      <img alt="Start in three steps: give your AI tool the link, it installs and checks itself, ask for an audit" src="assets/steps-light.svg" width="1200">
+    </picture>
+  </a>
+</p>
+
+**Choose your tool.** Click a line to open it. Every grey box has a copy button in its top-right corner.
+
+<details open>
+<summary><b>Claude Code</b></summary>
+
+**1. Install.** Paste this into Claude Code, with the repository link in place of `<link>`:
+
+```text
+Install the Organic Visibility Audit skill from this repository: <link>
+Follow its INSTALL-WITH-AI.md exactly, verify the files, and tell me where it was installed.
+```
+
+It copies one folder into `~/.claude/skills/`, keeps a backup of any older copy, checks every file and reports back. It runs nothing else.
+
+**2. Open a new session and ask:**
+
+```text
+Audit the organic visibility of https://example.org. Report the verified count first.
+```
+
+Claude Code starts the skill by itself when you ask for an audit.
+
+</details>
+
+<details>
+<summary><b>Codex CLI</b></summary>
+
+**1. Install.** Paste this into Codex CLI, with the repository link in place of `<link>`:
+
+```text
+Install the Organic Visibility Audit skill from this repository: <link>
+Follow its INSTALL-WITH-AI.md exactly, verify the files, and tell me where it was installed.
+```
+
+It copies one folder into `~/.agents/skills/`, keeps a backup of any older copy, checks every file and reports back. It runs nothing else.
+
+**2. Open a new session and ask:**
+
+```text
+Audit the organic visibility of https://example.org. Report the verified count first.
+```
+
+In Codex you can also type `$organic-visibility-audit-rudrabha-mukherjee` or pick the skill from `/skills`.
+
+</details>
+
+<details>
+<summary><b>Gemini CLI</b></summary>
+
+**1. Install.** Paste this into Gemini CLI, with the repository link in place of `<link>`:
+
+```text
+Install the Organic Visibility Audit skill from this repository: <link>
+Follow its INSTALL-WITH-AI.md exactly, verify the files, and tell me where it was installed.
+```
+
+It copies one folder into `~/.gemini/skills/`, keeps a backup of any older copy, checks every file and reports back. It runs nothing else.
+
+**2. Open a new session and ask:**
+
+```text
+Audit the organic visibility of https://example.org. Report the verified count first.
+```
+
+Gemini CLI asks you to approve activation the first time.
+
+</details>
+
+<details>
+<summary><b>Claude app, ChatGPT or Gemini app</b> (upload a zip)</summary>
+
+These apps cannot write files by themselves, so you upload one zip with a few clicks:
+
+| Platform | Install | Then ask |
+|---|---|---|
+| **Claude** | Upload the `-claude-` zip from the [latest release](https://github.com/imrudrabha/organic-visibility-audit-rudrabha-mukherjee/releases/latest) in Customize > Skills, or unzip it into `~/.claude/skills/` | "Audit the organic visibility of https://example.org" |
+| **ChatGPT / Codex** | Plugins > Skills > upload the `-chatgpt-` zip, or unzip it into `~/.agents/skills/` | "@organic-visibility-audit-rudrabha-mukherjee audit https://example.org" |
+| **Gemini** | Customize > Skills > upload the `-gemini-` zip (web or Mac app), or unzip it into `~/.gemini/skills/` | "@organic-visibility-audit-rudrabha-mukherjee https://example.org" |
+
+Check the zip first ([Check a download](#check-a-download)). Details and platform limits: [docs/install.md](docs/install.md).
+
+</details>
+
+<details>
+<summary><b>More prompts to try</b></summary>
+
+```text
+Do a quick technical check of https://example.org only: crawling, indexing, robots.txt and sitemap. Scripts only, no freshness check.
+```
+
+```text
+Audit this YouTube channel with the Organic Visibility Audit skill: @handle (I will give my own YouTube API key when asked).
+```
+
+```text
+I saved the page as page.html. Audit the saved file; its original address is https://example.org/page.
+```
+
+</details>
+
+<details>
+<summary><b>Run the scripts yourself</b> (no AI tool needed)</summary>
+
+```bash
+python shared/scripts/seo_scan.py --url https://example.org --crawl 10 --out scan.json
+python shared/scripts/coverage_check.py verify --scan scan.json --out coverage.json
+python shared/scripts/video_platform_check.py --channel @handle --out yt.json   # needs your own YOUTUBE_API_KEY
+```
+
+Standard-library Python only, written for Python 3.8 and newer (tested on 3.12 and 3.14). No packages to install.
+
+</details>
+
+
+How install by link works, with its safety rules: [INSTALL-WITH-AI.md](INSTALL-WITH-AI.md). The same guide also exists as an offline page with a progress bar, [`docs/guide.html`](docs/guide.html). GitHub shows that file as code, so download it first and then open it in a browser.
+
+## Check a download
+
+Each release is built from its version tag by the [release workflow](.github/workflows/release.yml), on a fresh GitHub-hosted runner, with no files uploaded by hand. Two checks, before you unpack a zip:
+
+1. **Checksum.** Compute the SHA-256 of the zip and compare it with its line in `SHA256SUMS.txt` from the same release. They must be equal.
+   - Windows (PowerShell): `Get-FileHash <zip> -Algorithm SHA256`
+   - macOS: `shasum -a 256 <zip>`; Linux: `sha256sum <zip>`
+2. **Signed build record** (needs the [GitHub CLI](https://cli.github.com/)). Put the release's version in place of `<version>`, for example `v1.11.1`:
+
+```text
+gh attestation verify <zip> --repo imrudrabha/organic-visibility-audit-rudrabha-mukherjee --signer-workflow imrudrabha/organic-visibility-audit-rudrabha-mukherjee/.github/workflows/release.yml --source-ref refs/tags/<version> --deny-self-hosted-runners
+```
+
+What this proves: the zip is the one this repository's release workflow built from that tag. What it does not prove: that the content is safe or right for you. Read [SECURITY.md](SECURITY.md) and [known limitations](docs/known-limitations.md).
+
+> [!TIP]
+> Audit only sites you own or are allowed to audit. The skill asks before it checks official pages on the internet, and it never promises rankings.
+
+<table>
+<tr>
+<td width="33%" valign="top"><b>Evidence first</b><br>No invented findings, no ranking promises. Every finding has an evidence class, a confidence and a severity.</td>
+<td width="33%" valign="top"><b>Cheap to run</b><br>Scripts do the first pass with zero AI tokens. The AI reads only a short summary.</td>
+<td width="33%" valign="top"><b>Safe and private</b><br>Read-only requests, hard limits, private addresses refused, personal data masked.</td>
+</tr>
+</table>
+
+## How an audit runs
+
+<p align="center">
+  <a href="docs/architecture.md" title="How it works">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/audit-flow-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="assets/audit-flow-light.svg">
+      <img alt="How an audit runs: you name a site or channel, scripts scan, the AI reviews what scripts cannot check, the coverage check gives every factor a status, and a report is written" src="assets/audit-flow-light.svg" width="900">
+    </picture>
+  </a>
+</p>
+
+## What you get
+
+<p align="center">
+  <a href="docs/running-audits.md" title="Run an audit">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/report-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="assets/report-light.svg">
+      <img alt="Illustration of an audit report: three coverage counts (verified, auto-checked, labelled) and findings with a status, evidence and confidence. Not a real audit." src="assets/report-light.svg" width="1200">
+    </picture>
+  </a>
+</p>
+
+Every factor ends with a status: PASS, WARN, FAIL, INFO, NOT-VERIFIABLE or NOT-APPLICABLE. The report gives the verified count first, then findings grouped by root cause, each with its evidence, confidence and severity. The picture is an illustration, not a real audit.
+
+## What it does
+
+Give the skill a website address (or saved HTML, or a YouTube channel), and it audits how visible that site or channel is in **organic search** and **AI answers**:
+
+| Area | What is checked | How many |
+|---|---|---|
+| Websites: web search (SEO) | Crawling, indexing, canonicals, redirects, sitemaps, robots.txt, structured data, page content, speed signals, international and local search, commerce, news | Catalogue of 433 factors + 41 field checks (each gets a status; not all are verified, see below) |
+| Websites: AI answers (AEO, GEO) | AI crawler access, AI search controls, citations, content signals, llms.txt | included above |
+| YouTube | Search, recommendations, Shorts, metadata, chapters, captions, channel setup, policies, Google Search, Ask YouTube | 66 factors |
+
+The factors were compiled mainly from **official documentation** (Google, Bing, Yandex, Brave, DuckDuckGo, Yahoo, YouTube and others) in the catalogue RM-SEO-001. The source register (`sources.csv`) has 311 records; 307 have a web address, all unique, and 4 are retired. Every row has an `authority` class: 279 official, 16 standard, 6 research, 4 secondary-vendor, 4 secondary-press and 2 community. Only official and standard pages may support a rule. Freshness checks and local notes use only pages on the official hosts list (`references/official-hosts.txt`).
+
+**Factor-to-source links.** Each YouTube factor links to its own official page, and those pages are in the source register too. In the website catalogue, the `source_refs` column links **273 of the 433 factors** (314 of the 474 rows, counting field checks) to the official or standard page whose subject is that factor. This is a topic-level link: it shows where to check, not that the page states the factor's exact wording. The other 160 factors have no linked page yet, mostly judgement factors with no single official page. Their cell is left empty rather than guessed (see the roadmap).
+
+## The skill files
+
+The skill itself is in [`skills/`](skills/). There is one ready-to-use folder per platform. Each one has a `SKILL.md` (the instructions the assistant follows) and the same supporting files:
+
+| Platform | Skill file | Download |
+|---|---|---|
+| Claude | [skills/claude/.../SKILL.md](skills/claude/organic-visibility-audit-rudrabha-mukherjee/SKILL.md) | [claude zip (latest release)](https://github.com/imrudrabha/organic-visibility-audit-rudrabha-mukherjee/releases/latest) |
+| ChatGPT / Codex | [skills/chatgpt/.../SKILL.md](skills/chatgpt/organic-visibility-audit-rudrabha-mukherjee/SKILL.md) (+ [agents/openai.yaml](skills/chatgpt/organic-visibility-audit-rudrabha-mukherjee/agents/openai.yaml)) | [chatgpt zip (latest release)](https://github.com/imrudrabha/organic-visibility-audit-rudrabha-mukherjee/releases/latest) |
+| Gemini | [skills/gemini/.../SKILL.md](skills/gemini/organic-visibility-audit-rudrabha-mukherjee/SKILL.md) | [gemini zip (latest release)](https://github.com/imrudrabha/organic-visibility-audit-rudrabha-mukherjee/releases/latest) |
+
+<details>
+<summary><b>What is inside every skill</b> (24 components; links go to the Claude copy, and the three copies share the same files)</summary>
+
+| Component | File |
+|---|---|
+| Instructions, rules and the 8-step workflow | [SKILL.md](skills/claude/organic-visibility-audit-rudrabha-mukherjee/SKILL.md) |
+| Method, evidence classes, token-saving rules | [references/methodology.md](skills/claude/organic-visibility-audit-rudrabha-mukherjee/references/methodology.md) |
+| Fallback chain (the audit never stops) | [methodology.md section 5](skills/claude/organic-visibility-audit-rudrabha-mukherjee/references/methodology.md) and the fallback column in [parameters.csv](skills/claude/organic-visibility-audit-rudrabha-mukherjee/references/parameters.csv) |
+| Blind-spot identifier and resolver | [references/blind-spots.md](skills/claude/organic-visibility-audit-rudrabha-mukherjee/references/blind-spots.md) and [methodology.md section 6](skills/claude/organic-visibility-audit-rudrabha-mukherjee/references/methodology.md) |
+| Coverage proof (every factor gets a status) | [scripts/coverage_check.py](skills/claude/organic-visibility-audit-rudrabha-mukherjee/scripts/coverage_check.py) |
+| Catalogue of 433 website factors + 41 field checks, with source links where justified | [references/parameters.csv](skills/claude/organic-visibility-audit-rudrabha-mukherjee/references/parameters.csv) |
+| 311 source records (307 unique addresses), each with an authority class | [references/sources.csv](skills/claude/organic-visibility-audit-rudrabha-mukherjee/references/sources.csv) |
+| Official source watch (which cited official pages changed) | [scripts/source_watch.py](skills/claude/organic-visibility-audit-rudrabha-mukherjee/scripts/source_watch.py), [references/sources-baseline.json](skills/claude/organic-visibility-audit-rudrabha-mukherjee/references/sources-baseline.json) |
+| Zero-token website scanner | [scripts/seo_scan.py](skills/claude/organic-visibility-audit-rudrabha-mukherjee/scripts/seo_scan.py) |
+| YouTube module (66 factors) | [youtube.md](skills/claude/organic-visibility-audit-rudrabha-mukherjee/references/platforms/youtube.md), [youtube-factors.csv](skills/claude/organic-visibility-audit-rudrabha-mukherjee/references/platforms/youtube-factors.csv), [video_platform_check.py](skills/claude/organic-visibility-audit-rudrabha-mukherjee/scripts/video_platform_check.py) |
+| Report template | [references/report-template.md](skills/claude/organic-visibility-audit-rudrabha-mukherjee/references/report-template.md) |
+| Version history and changelog | [records/CHANGELOG.md](skills/claude/organic-visibility-audit-rudrabha-mukherjee/records/CHANGELOG.md) |
+| Learnings log | [records/LEARNINGS-LOG.md](skills/claude/organic-visibility-audit-rudrabha-mukherjee/records/LEARNINGS-LOG.md) |
+| Audit log | [records/AUDIT-LOG.md](skills/claude/organic-visibility-audit-rudrabha-mukherjee/records/AUDIT-LOG.md) |
+| Notice and credit | [policies/NOTICE.md](skills/claude/organic-visibility-audit-rudrabha-mukherjee/policies/NOTICE.md) |
+| Citation policy | [policies/CITATION-POLICY.md](skills/claude/organic-visibility-audit-rudrabha-mukherjee/policies/CITATION-POLICY.md) |
+| Terms of use (good faith) | [policies/TERMS-OF-USE.md](skills/claude/organic-visibility-audit-rudrabha-mukherjee/policies/TERMS-OF-USE.md) |
+| Security policy | [policies/SECURITY.md](skills/claude/organic-visibility-audit-rudrabha-mukherjee/policies/SECURITY.md) |
+| Privacy and DPDP Act 2023 | [policies/PRIVACY-DPDP.md](skills/claude/organic-visibility-audit-rudrabha-mukherjee/policies/PRIVACY-DPDP.md) |
+| Maintenance and freshness disclosure (independent after installation, freshness checks) | [policies/MAINTENANCE-AND-FRESHNESS.md](skills/claude/organic-visibility-audit-rudrabha-mukherjee/policies/MAINTENANCE-AND-FRESHNESS.md) |
+| Freshness checks and local notes of an installed copy | [scripts/self_update.py](skills/claude/organic-visibility-audit-rudrabha-mukherjee/scripts/self_update.py) |
+| Disclaimer | [policies/DISCLAIMER.md](skills/claude/organic-visibility-audit-rudrabha-mukherjee/policies/DISCLAIMER.md) |
+| YouTube API notice | [policies/YOUTUBE-API-NOTICE.md](skills/claude/organic-visibility-audit-rudrabha-mukherjee/policies/YOUTUBE-API-NOTICE.md) |
+| Licences (code Apache-2.0, documents CC BY 4.0) | [LICENSE-CODE.md](skills/claude/organic-visibility-audit-rudrabha-mukherjee/policies/LICENSE-CODE.md), [LICENSE-DOCS.md](skills/claude/organic-visibility-audit-rudrabha-mukherjee/policies/LICENSE-DOCS.md) |
+
+</details>
+
+The single source for all three is [`shared/`](shared/) plus [`tools/SKILL.template.md`](tools/SKILL.template.md). `tools/build_packages.py` builds `skills/` from them, and the release workflow builds the zips and attaches them to each release.
+
+## After installation: independent, with freshness checks
+
+- Once installed, the skill **does not need this repository**. Install it from the zip, or give this repository's link to your AI tool and ask it to install the skill; after that the repository is not used again.
+- It runs **only inside your own AI system and computer**. All AI usage and costs are yours. It never contacts the author or any code repository, and never downloads code.
+- **Where its requests go.** The scripts contact only: (1) the sites you audit; (2) if you agree, a small batch of official documentation pages from its source list, for freshness checks; (3) Google's YouTube Data API, if you use the YouTube module with your own key. Your AI platform also receives what the AI reads (scanner output, page extracts, findings), and the platform's own tools may contact other sites. Details: `PRIVACY-DPDP.md`.
+- **Freshness checks, not self-updating.** The skill does not update itself. If you agree, it checks whether pages in its source list changed, and your AI may propose short, structured local notes. A note is saved only after you confirm it, and you can withdraw it. This works in Claude Code, Codex CLI and Gemini CLI with network access. It cannot work in the Gemini app, the Claude API sandbox or offline.
+- It is **locked for safety**:
+  - local notes go only into its `local/` folder and are treated as untrusted data;
+  - only pages from its list on official hosts (`references/official-hosts.txt`) are used;
+  - its own core files are compared with a fingerprint list shipped in the package; a version change is reported, never re-recorded silently;
+  - no note can change its safety, privacy or security rules.
+- **No update channel.** A fix cannot reach an installed copy by itself. Check for a newer version where you got the skill.
+
+  See [`MAINTENANCE-AND-FRESHNESS.md`](skills/claude/organic-visibility-audit-rudrabha-mukherjee/policies/MAINTENANCE-AND-FRESHNESS.md).
+
+## Why it is different
+
+- **Evidence first.** No invented findings, no fake ranking weights, no guaranteed rankings. Every finding has an evidence class, a confidence and a severity.
+- **Cheap to run.** The scanner can give a status to up to 82 website factor IDs, and the YouTube checker to 22 YouTube factors, with **zero AI tokens** (in live runs on 1 Dec 2026 the scanner labelled 60 to 64). The AI reads only a short summary. Freshness checks, if you allow them, add a few network requests and some AI reading. Note: 152 catalogue rows have a `SCRIPT-*` check method, but the scanner implements 75 of them so far; the other 77 are reviewed by the AI or marked not verifiable.
+- **Nothing is skipped silently.** The coverage check reports two numbers: factors *labelled* (every factor has a status) and factors *verified* (PASS, WARN or FAIL backed by a dated https source or a named file and date, split into *official* and *observed*; the script checks the form of that evidence, not whether the page supports the finding), with factors only matched to scanner output counted separately as *auto-checked*. A blind-spot register lists what cannot be checked and how to fix that.
+- **Safe and private.** Read-only requests. Private network addresses are refused. Hard time and size limits. Email addresses, phone numbers and ID numbers are masked; public names and page titles can remain. No personal data is collected on purpose (DPDP Act 2023 in mind).
+- **Myth guards.** It refuses to recommend popular SEO and YouTube myths that official sources contradict.
+
+## Repository layout
+
+<details>
+<summary><b>Show the folder tree</b></summary>
+
+```
+.
+├── shared/                 Single source of truth (edit only here)
+│   ├── references/         Method, 474 website parameters, sources, blind spots, report template
+│   │   └── platforms/      YouTube module and its 66 factors
+│   ├── scripts/            seo_scan.py, coverage_check.py, video_platform_check.py
+│   ├── policies/           Notice, licences, citation, terms, security, privacy (DPDP), disclaimer, YouTube API notice
+│   └── records/            Changelog, learnings log, audit log
+├── tools/                  SKILL.md template and the package builder
+├── skills/                 The three ready-to-use skills: claude/, chatgpt/, gemini/ (built, do not edit by hand)
+├── tests/                  Test data
+├── docs/                   User and maintainer documentation, and the offline guide page (guide.html)
+├── assets/                 The author's portrait and the pictures used by these pages
+└── .github/                Workflows: tests and releases, on GitHub-hosted runners only
+```
+
+</details>
+
+## Scope (version 1.11.1)
+
+Covered: **websites** in web search and AI answer engines, and **YouTube**. Not yet covered: Instagram, X, LinkedIn, Pinterest and app stores. These are reported as out of scope, never guessed. See the [roadmap](docs/roadmap.md).
+
+## Contributions, support and security
+
+- **No contributions, issues or support requests are accepted.** The project is provided as is ([CONTRIBUTING.md](CONTRIBUTING.md)). Issues are switched off.
+- [SECURITY.md](SECURITY.md): how the skill protects you; scope, trust model and safe harbour. Security reports only, privately: GitHub's **Report a vulnerability** button on the Security tab, or https://rudrabha.com/contact/.
+
+## Licence
+
+Open, **not** public domain. SPDX: `Apache-2.0 AND CC-BY-4.0`. Short overview: [LICENSE.md](LICENSE.md).
+
+- **Code** (`shared/scripts/`, `tools/*.py`): [Apache-2.0](LICENSES/Apache-2.0.txt).
+- **Documents and catalogues:** [CC BY 4.0](LICENSES/CC-BY-4.0.txt).
+- **The author's portrait** (`assets/rudrabha-mukherjee.png`): **not** under these licences. All rights reserved; see [the portrait notice](LICENSES/LicenseRef-Portrait-All-Rights-Reserved.txt).
+- When you share copies or adaptations, the licences require the attribution notices from [NOTICE](NOTICE), the licence (or a link to it) and a note on what you changed. Please also give a modified version a different name (a request, not a licence condition).
+
+## How to cite
+
+Use GitHub's **Cite this repository** button, or:
+
+> Mukherjee, Rudrabha (2026). *Rudrabha Mukherjee's Organic Visibility Audit*, version 1.11.1. Code: Apache-2.0. Documents: CC BY 4.0.
+
+## Disclaimer
+
+No ranking guarantee. Not made, approved or endorsed by Google, Microsoft, YouTube, OpenAI, Anthropic or any other company named here. Their names describe compatibility and sources only. See [DISCLAIMER](shared/policies/DISCLAIMER.md).
+
+---
+
+<p align="center">Conceived, designed and owned by <b>Rudrabha Mukherjee</b>.</p>

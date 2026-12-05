@@ -1,0 +1,86 @@
+<!-- SPDX-FileCopyrightText: 2026 Rudrabha Mukherjee -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<p align="center">
+  <a href="../README.md" title="Back to the front page">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="../assets/docs-header-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="../assets/docs-header-light.svg">
+      <img alt="Organic Visibility Audit: documentation" src="../assets/docs-header-light.svg" width="1200">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+
+[Home](../README.md) · [All docs](README.md) · [Getting started](getting-started.md) · **Install** · [Run an audit](running-audits.md) · [How it works](architecture.md) · [FAQ](faq.md) · [Known limitations](known-limitations.md) · [Roadmap](roadmap.md)
+
+</p>
+
+# Install the skill
+
+**Quickest way:** let your AI tool install it from the repository link: see [INSTALL-WITH-AI.md](../INSTALL-WITH-AI.md). The step-by-step guide is in the [README](../README.md#start-in-three-steps).
+
+The unpacked skills are in `skills/claude/`, `skills/chatgpt/` and `skills/gemini/`. There is also one zip per platform, attached to each release (check it first: [README, Check a download](../README.md#check-a-download)):
+
+| File | Platform |
+|---|---|
+| `organic-visibility-audit-rudrabha-mukherjee-claude-v1.11.1.zip` | Claude |
+| `organic-visibility-audit-rudrabha-mukherjee-chatgpt-v1.11.1.zip` | ChatGPT and Codex (includes `agents/openai.yaml`) |
+| `organic-visibility-audit-rudrabha-mukherjee-gemini-v1.11.1.zip` | Gemini |
+
+All three share the same core. Only the platform notes in `SKILL.md` differ.
+
+Platform facts below were checked on official pages on 1 December 2026; the Gemini app's `@`, Antigravity, Grok Build and Perplexity Computer on 3 December 2026. They change often, so check the platform's own help pages if something differs.
+
+## Claude
+
+- **Claude apps** (claude.ai, desktop, mobile):
+  1. Open **Customize > Skills** and upload the Claude zip.
+  2. Code execution must be on.
+  3. Skills are available on the Free, Pro, Max, Ultra, Team and Enterprise plans.
+- **Claude Code:** unzip into `~/.claude/skills/` (personal) or `.claude/skills/` (one project).
+- **Claude API:** upload through the Skills API and use the code execution tool. Its sandbox has no network, so give the scanner saved HTML (`--html`).
+
+## ChatGPT and Codex
+
+- **ChatGPT:** Business, Enterprise, Healthcare and Edu workspaces where skills are enabled.
+  1. Open **Plugins > Skills** and upload the ChatGPT zip.
+  2. Invoke it with `@organic-visibility-audit-rudrabha-mukherjee`.
+- **Codex CLI or IDE:**
+  1. Unzip into `.agents/skills/` (repository) or `~/.agents/skills/` (personal).
+  2. Invoke it with `$organic-visibility-audit-rudrabha-mukherjee`, or pick it from `/skills`.
+
+## Gemini
+
+- **Gemini app** (web and Mac; personal accounts, 18+):
+  1. Open **Customize > Skills** and upload the Gemini zip.
+  2. Invoke it with `@` and the skill name.
+  3. Scripts in the Gemini app run **without internet**, so give saved HTML.
+- **Gemini CLI:** unzip into `.gemini/skills/` or `.agents/skills/` (workspace), or `~/.gemini/skills/` (user). Approve activation when asked.
+- **Antigravity** (app, CLI and IDE): unzip into `.agents/skills/` (one workspace) or `~/.gemini/config/skills/` (all workspaces). Not tested by the author.
+
+## Other tools that read the same format
+
+These tools load the open Agent Skills format (`SKILL.md`) according to their own help pages. The author has **not tested** the skill in them.
+
+- **Grok Build** (the new name of Cursor since 30 November 2026): unzip the ChatGPT zip into `.agents/skills/` (one project) or `~/.agents/skills/` (personal). Invoke it by typing `/` in Agent chat.
+- **Perplexity Computer:**
+  1. Perplexity needs `SKILL.md` at the top level of the zip. The zips here hold one folder, so unzip one, open the folder and zip its contents again.
+  2. Open **Plugins**, select **Add custom**, then **Upload plugin or skill**.
+  3. Perplexity's limits are 100 files and 20 MB; the skill is well inside both.
+
+## Freshness checks by platform
+
+The optional freshness check (it asks before using the network) can run in Claude Code, Codex CLI and Gemini CLI when they have network access. It cannot run in the Gemini app, in the Claude API sandbox or offline; the skill then says that freshness was not checked. See `policies/MAINTENANCE-AND-FRESHNESS.md`.
+
+## Check it works
+
+Ask the assistant: *"Which skill audits organic visibility, and what is its version?"* It should name **organic-visibility-audit-rudrabha-mukherjee**, version **1.11.1**.
+
+## Build the zips yourself
+
+```bash
+python tools/build_packages.py
+```
+
+This rebuilds all three packages from `shared/` and `tools/SKILL.template.md`, checks them against each platform's rules, and writes them to `skills/` (folders) and `dist/` (zips, not kept in the repository; the release workflow builds the released ones).

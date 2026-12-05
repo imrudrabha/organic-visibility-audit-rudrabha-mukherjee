@@ -1,0 +1,6 @@
+interface:
+  display_name: "Organic Visibility Audit"
+  short_description: "Website organic visibility audit (SEO, AEO, GEO): 433-factor catalogue, labelled vs verified coverage"
+  default_prompt: "Run a full SEO audit of this URL with Rudrabha Mukherjee's Organic Visibility Audit:"
+policy:
+  allow_implicit_invocation: false   # start only when the user asks for it (audit findings AI-06, OPS-06)
