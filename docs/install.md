@@ -24,15 +24,15 @@ The unpacked skills are in `skills/claude/`, `skills/chatgpt/` and `skills/gemin
 
 | File | Platform |
 |---|---|
-| `organic-visibility-audit-rudrabha-mukherjee-claude-v1.11.4.zip` | Claude |
-| `organic-visibility-audit-rudrabha-mukherjee-chatgpt-v1.11.4.zip` | ChatGPT and Codex (includes `agents/openai.yaml`) |
-| `organic-visibility-audit-rudrabha-mukherjee-gemini-v1.11.4.zip` | Gemini |
+| `organic-visibility-audit-rudrabha-mukherjee-claude-v1.11.5.zip` | Claude |
+| `organic-visibility-audit-rudrabha-mukherjee-chatgpt-v1.11.5.zip` | ChatGPT and Codex (includes `agents/openai.yaml`) |
+| `organic-visibility-audit-rudrabha-mukherjee-gemini-v1.11.5.zip` | Gemini |
 
 All three share the same core. Only the platform notes in `SKILL.md` differ.
 
 Platform facts below were checked on official pages on 1 December 2026; the Gemini app's `@`, Antigravity, Grok Build and Perplexity Computer on 3 December 2026. They change often, so check the platform's own help pages if something differs.
 
-**Tested status (5 December 2026, package version 1.11.4):** this exact version has not been tested yet. Package 1.11.3 was installed from the one-line link and used for a full audit in Codex and Claude Code (5 December 2026); in Antigravity it stopped safely at the signed-build-record check because `gh` could not run there (the rule is changed in 1.11.4). The Gemini app cannot install from a link. No 1.11.x package has been uploaded to a hosted chat app yet; the last was 1.10.8 in the Claude app (4 December 2026). The ChatGPT app refused 1.10.8 (fixed in 1.10.9; no later install recorded). Gemini CLI and Copilot have not been tested. See [known limitations](known-limitations.md).
+**Tested status (5 December 2026, package version 1.11.5):** this exact version has not been tested yet. Installed from the one-line link and used for full audits on 5 December 2026: package 1.11.3 in Codex and Claude Code, package 1.11.4 in Antigravity (checksum-only, because `gh` could not run there). The Gemini app cannot install from a link. No 1.11.x package has been uploaded to a hosted chat app yet; the last was 1.10.8 in the Claude app (4 December 2026). The ChatGPT app refused 1.10.8 (fixed in 1.10.9; no later install recorded). Gemini CLI and Copilot have not been tested. See [known limitations](known-limitations.md).
 
 ## Claude
 
@@ -59,7 +59,7 @@ Platform facts below were checked on official pages on 1 December 2026; the Gemi
   2. Invoke it with `@` and the skill name.
   3. Scripts in the Gemini app run **without internet**, so give saved HTML.
 - **Gemini CLI:** unzip into `.gemini/skills/` or `.agents/skills/` (workspace), or `~/.gemini/skills/` (user). Approve activation when asked.
-- **Antigravity** (app, CLI and IDE): unzip into `.agents/skills/` (one workspace) or `~/.gemini/config/skills/` (all workspaces); not `.gemini/skills/`. Re-checked on Google's Antigravity skills page on 5 December 2026. Tried by the author with 1.11.3 on 5 December 2026: the install by link stopped at the signed-build-record check because `gh` could not log in from Antigravity; from 1.11.4 that case gives a checksum-only install with a clear note.
+- **Antigravity** (app, CLI and IDE): unzip into `.agents/skills/` (one workspace) or `~/.gemini/config/skills/` (all workspaces); not `.gemini/skills/`. Re-checked on Google's Antigravity skills page on 5 December 2026. Tried by the author with 1.11.3 on 5 December 2026: the install by link stopped at the signed-build-record check because `gh` could not log in from Antigravity; from 1.11.4 that case gives a checksum-only install with a clear note; 1.11.4 then installed and ran a full audit there (5 December 2026).
 
 ## Other tools that read the same format
 
@@ -77,7 +77,7 @@ The optional freshness check (it asks before using the network) can run in Claud
 
 ## Check it works
 
-Ask the assistant: *"Which skill audits organic visibility, and what is its version?"* It should name **organic-visibility-audit-rudrabha-mukherjee**, version **1.11.4**.
+Ask the assistant: *"Which skill audits organic visibility, and what is its version?"* It should name **organic-visibility-audit-rudrabha-mukherjee**, version **1.11.5**.
 
 ## Build the zips yourself
 

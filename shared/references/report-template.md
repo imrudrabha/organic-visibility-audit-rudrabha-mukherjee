@@ -12,7 +12,7 @@ Use these sections in this order. Keep sentences short. British English (or Indi
 | Audit date and time | e.g. Tuesday, 1 December 2026, 14:05 IST (UTC+05:30) |
 | Market and language tested | e.g. India, English |
 | Tools used | scanner version, browser, web search, owner data (list) |
-| Method | Rudrabha Mukherjee's Organic Visibility Audit v1.11.4, catalogue RM-SEO-001 v4.5.2 |
+| Method | Rudrabha Mukherjee's Organic Visibility Audit v1.11.5, catalogue RM-SEO-001 v4.5.2 |
 | Coverage | V of 433 factors verified with cited, dated evidence (O citing an official host, S observed on the site or elsewhere; the form is checked, not the content); A auto-checked by the scanner; L labelled in total; Y not verifiable; 0 unassessed |
 
 ## 2. Summary in plain words
