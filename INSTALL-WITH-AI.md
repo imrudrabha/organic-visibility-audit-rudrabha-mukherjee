@@ -33,6 +33,7 @@ You are reading this because a person asked you to install the skill from this r
 | Codex CLI or IDE, Grok Build (formerly Cursor), or another tool that reads `.agents/skills/` | `chatgpt` | `~/.agents/skills/` | `.agents/skills/` |
 | Gemini CLI | `gemini` | `~/.gemini/skills/` | `.gemini/skills/` |
 | Antigravity | `gemini` | `~/.gemini/config/skills/` | `.agents/skills/` |
+| Hermes Agent | `chatgpt` | Hermes's own skills folder, in a category folder: `~/.hermes/skills/research/` (on Windows Hermes may keep its home under `%LOCALAPPDATA%\hermes`; use the skills folder Hermes reports) | `.hermes/skills/research/` (Hermes reads it only after `hermes skills trust`) |
 
 `~` is the person's home folder. Use the last column only if the person wants the skill for one project; the folder goes in that project's top folder. If you are a chat app without file access, stop here and tell the person to upload the zip for their platform (see `docs/install.md`).
 

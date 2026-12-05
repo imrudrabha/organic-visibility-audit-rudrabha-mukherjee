@@ -8,7 +8,7 @@
 | Purpose | End-to-end, evidence-based organic visibility audit (SEO, AEO, GEO) of any website from a catalogue of 433 factors and 41 field checks, for Claude, ChatGPT and Gemini |
 | Document ID | organic-visibility-audit-rudrabha-mukherjee |
 | Current version | 1.11.6 |
-| Status | v1.11.6 (6 December 2026): Gemini app install steps fixed (finish with Create; zip or folder). See AUDIT-LOG.md |
+| Status | v1.11.6 (6 December 2026): Gemini app install steps fixed; faster audits (speed rules, `coverage_check.py show`); Hermes Agent added. See AUDIT-LOG.md |
 | Created | 1 December 2026 |
 | Last updated | 5 December 2026 |
 | Conceived, designed and owned by | Rudrabha Mukherjee |
@@ -21,7 +21,7 @@
 
 | Version | Date (IST) | Summary |
 |---|---|---|
-| 1.11.6 | 6 Dec 2026 | Gemini app install steps: Create > Upload, zip or folder, finish with Create; check Installed |
+| 1.11.6 | 6 Dec 2026 | Gemini app install steps (finish with Create; zip or folder); speed rules and `coverage_check.py show`; Hermes Agent in the install guides |
 | 1.11.5 | 5 Dec 2026 | Fewer false alarms: Cloudflare e-mail protection link not fetched or called broken; language versions in separate lang elements kept apart and explained in F039; blind-spot register B20 names both |
 | 1.11.4 | 5 Dec 2026 | Install by link: a build-record check that cannot run is not a rejection (checksum-only install, said plainly); README note on coding tools vs chat apps; tested status from the owner's tests |
 | 1.11.3 | 5 Dec 2026 | Readiness corrections: exact-origin scope for crawl and site files; one monotonic time budget; unreadable start addresses refused safely; saved YouTube answers validated; precise time-limit, licence and tested-status wording |
@@ -42,7 +42,10 @@ Gemini app install steps.
   - Choose the zip or the unzipped folder. The Gemini app on Windows offered only "files or a folder", so there the folder is the way.
   - The steps say to check that the skill appears under **Installed**.
 - **Tested status:** the Gemini app install is still untested (the 1.11.4 upload was not saved).
-- **3 new regression tests.**
+- **Faster audits** (after an 11-minute run in Hermes Agent on 6 December 2026, where most of the time went to the AI reading large files): `SKILL.md` now has speed rules. Never open the scripts' source code; never read the factor and source lists in full; use the browser only for what the scan cannot cover; combine commands where safe.
+- **New command `coverage_check.py show`:** prints only the factor rows needed now (by ID, check method or category), so the AI does not read the 474-row list.
+- **Hermes Agent** added to the install guides (its own skills folder, by category). Tested status: 1.11.5 installed from the link in Hermes Agent with every check passed and ran an audit.
+- **10 new regression tests.**
 
 ### 1.11.5 (5 December 2026)
 

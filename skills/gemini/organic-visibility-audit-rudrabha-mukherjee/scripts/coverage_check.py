@@ -242,13 +242,41 @@ def verify(args):
         sys.exit(3)
 
 
+def show(args):
+    """Print only the factor rows asked for, so the AI does not read the whole parameters.csv."""
+    ids = {i.strip().upper() for i in (args.ids or "").split(",") if i.strip()}
+    rows = [r for r in load_params() if r["level"] == "factor"]
+    if ids:
+        rows = [r for r in rows if r["id"].upper() in ids]
+    if args.method:
+        rows = [r for r in rows if r["check_method"].upper() == args.method.upper()]
+    if args.category:
+        rows = [r for r in rows if r["category"].lower().startswith(args.category.lower())]
+    if args.list_categories:
+        cats = {}
+        for r in rows:
+            cats[r["category"]] = cats.get(r["category"], 0) + 1
+        for c in sorted(cats):
+            print(f"{c} ({cats[c]})")
+        return
+    if not (ids or args.method or args.category):
+        print("Give --ids, --method or --category (or --list-categories). Printing all 433 factors is what this command avoids.")
+        sys.exit(2)
+    for r in rows:
+        print(f"{r['id']} | {r['parameter']} | {r['category']} | {r['check_method']} | myth guard: {r['myth_guard'] or '-'} | fallback: {r['fallback'] or '-'} | sources: {r['source_refs'] or '-'}")
+    print(f"{len(rows)} factor(s)")
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     p1 = sub.add_parser("plan"); p1.add_argument("--have", default=""); p1.add_argument("--scope", default="full", choices=["page", "site", "full"]); p1.add_argument("--out")
     p2 = sub.add_parser("verify"); p2.add_argument("--scan"); p2.add_argument("--findings"); p2.add_argument("--out"); p2.add_argument("--plan", help="plan.json from 'plan'; verdicts for blocked methods are rejected"); p2.add_argument("--require-complete", action="store_true", help="exit 3 if any factor is unassessed")
+    p3 = sub.add_parser("show", help="print only the factor rows you need (by id, check method or category)")
+    p3.add_argument("--ids", help="comma list, for example F039,F162"); p3.add_argument("--method", help="check method, for example MODEL-REVIEW")
+    p3.add_argument("--category", help="category or its start, for example C04"); p3.add_argument("--list-categories", action="store_true")
     a = ap.parse_args()
-    plan(a) if a.cmd == "plan" else verify(a)
+    {"plan": plan, "verify": verify, "show": show}[a.cmd](a)
 
 
 if __name__ == "__main__":
