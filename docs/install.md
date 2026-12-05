@@ -24,13 +24,15 @@ The unpacked skills are in `skills/claude/`, `skills/chatgpt/` and `skills/gemin
 
 | File | Platform |
 |---|---|
-| `organic-visibility-audit-rudrabha-mukherjee-claude-v1.11.2.zip` | Claude |
-| `organic-visibility-audit-rudrabha-mukherjee-chatgpt-v1.11.2.zip` | ChatGPT and Codex (includes `agents/openai.yaml`) |
-| `organic-visibility-audit-rudrabha-mukherjee-gemini-v1.11.2.zip` | Gemini |
+| `organic-visibility-audit-rudrabha-mukherjee-claude-v1.11.3.zip` | Claude |
+| `organic-visibility-audit-rudrabha-mukherjee-chatgpt-v1.11.3.zip` | ChatGPT and Codex (includes `agents/openai.yaml`) |
+| `organic-visibility-audit-rudrabha-mukherjee-gemini-v1.11.3.zip` | Gemini |
 
 All three share the same core. Only the platform notes in `SKILL.md` differ.
 
 Platform facts below were checked on official pages on 1 December 2026; the Gemini app's `@`, Antigravity, Grok Build and Perplexity Computer on 3 December 2026. They change often, so check the platform's own help pages if something differs.
+
+**Tested status (5 December 2026, package version 1.11.3):** not yet installed in any hosted app. The last hosted-app test was package 1.10.8 in the Claude app (4 December 2026). The ChatGPT app refused 1.10.8 (fixed in 1.10.9; no later install recorded). The Gemini app and the agent tools below have not been tested. See [known limitations](known-limitations.md).
 
 ## Claude
 
@@ -75,7 +77,7 @@ The optional freshness check (it asks before using the network) can run in Claud
 
 ## Check it works
 
-Ask the assistant: *"Which skill audits organic visibility, and what is its version?"* It should name **organic-visibility-audit-rudrabha-mukherjee**, version **1.11.2**.
+Ask the assistant: *"Which skill audits organic visibility, and what is its version?"* It should name **organic-visibility-audit-rudrabha-mukherjee**, version **1.11.3**.
 
 ## Build the zips yourself
 

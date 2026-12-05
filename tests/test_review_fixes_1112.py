@@ -64,7 +64,7 @@ class ScopeBeforeEveryRequest(unittest.TestCase):
         self.assertEqual(self.calls, ["https://e.test/a", "https://e.test/b"])
         sample = json.dumps(out)
         self.assertIn("robots.txt disallows", sample)
-        self.assertIn("outside the audited site", sample)
+        self.assertIn("another origin", sample)
 
     def test_sitemap_on_another_host_is_not_fetched(self):
         robots = b"User-agent: *\nAllow: /\nSitemap: https://cdn.other.test/sitemap.xml\n"
@@ -115,7 +115,7 @@ class DnsInsideTheTimeLimit(unittest.TestCase):
             self.assertLess(time.time() - t0, 2)
 
     def test_security_text_says_what_the_limit_covers(self):
-        self.assertIn("from the start of the DNS lookup to the end of the body", (REPO / "SECURITY.md").read_text(encoding="utf-8"))
+        self.assertIn("from the start of the DNS lookup through every connection attempt", (REPO / "SECURITY.md").read_text(encoding="utf-8"))
 
 
 class YoutubeSavedInput(unittest.TestCase):
@@ -135,10 +135,11 @@ class YoutubeSavedInput(unittest.TestCase):
             self.assertNotIn("Traceback", p.stderr, payload)
             self.assertIn("Stopped", p.stderr, payload)
 
-    def test_odd_items_are_skipped_and_counted(self):
+    def test_odd_items_are_reported_not_checked(self):
         p, rep = self.run_module('{"items": [1, "x", {"kind": "youtube#video", "snippet": "bad"}]}')
         self.assertEqual(p.returncode, 0, p.stderr)
-        self.assertEqual(rep["skipped_items"], 3)
+        self.assertEqual(len(rep["invalid_items"]), 3)
+        self.assertEqual(rep["videos"], [])
 
 
 class DocumentsMatchTheCode(unittest.TestCase):

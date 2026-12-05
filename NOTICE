@@ -8,11 +8,13 @@ The current version number is in CITATION.cff and README.md.
 This repository is made of two kinds of material, under two licences:
 
 REUSE-IgnoreStart
-1. Code (shared/scripts/ and tools/*.py): Apache License, Version 2.0.
+1. Code (the scripts in shared/scripts/ and tools/, their copies in each
+   package's scripts/ folder, tests/*.py and .github/workflows/):
+   Apache License, Version 2.0.
    SPDX-License-Identifier: Apache-2.0
    Text: LICENSES/Apache-2.0.txt (overview of all licences: LICENSE.md)
 
-2. Documents and catalogues (everything else, including SKILL.md,
+2. Documents, catalogues and pictures (everything else, including SKILL.md,
    references, policies, records, parameters.csv and sources.csv):
    Creative Commons Attribution 4.0 International.
    SPDX-License-Identifier: CC-BY-4.0
