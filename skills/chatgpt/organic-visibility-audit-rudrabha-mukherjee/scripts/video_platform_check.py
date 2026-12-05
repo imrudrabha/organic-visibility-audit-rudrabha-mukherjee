@@ -62,7 +62,7 @@ def api(method, params):
     # The key goes in a request header, not in the address, so it cannot appear in logged URLs.
     # Ignore proxy environment variables (consistent with seo_scan.py) so a proxy cannot intercept the key.
     req = urllib.request.Request(API + method + "?" + urllib.parse.urlencode(params),
-                                 headers={"User-Agent": "organic-visibility-audit-rudrabha-mukherjee/1.11.1 video platform module", "x-goog-api-key": key})
+                                 headers={"User-Agent": "organic-visibility-audit-rudrabha-mukherjee/1.11.2 video platform module", "x-goog-api-key": key})
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirect())
     try:
         with opener.open(req, timeout=20) as r:
@@ -247,14 +247,31 @@ def main():
     if a.api_json:
         if os.path.getsize(a.api_json) > MAX_BYTES:
             raise SystemExit("The saved API response file is larger than 5 MB. Stopped.")
-        with open(a.api_json, encoding="utf-8-sig") as f:
-            data = json.load(f)
+        try:
+            with open(a.api_json, encoding="utf-8-sig") as f:
+                data = json.load(f)
+        except (ValueError, UnicodeDecodeError):
+            raise SystemExit("The saved API response file is not valid JSON. Stopped.")
+        if not isinstance(data, dict) or not isinstance(data.get("items", []), list):
+            raise SystemExit('The saved API response file is not a YouTube API answer (expected a JSON object '
+                             'with an "items" list). Stopped.')
         report["data_source"] = "saved API response file (offline): not a live request"
         report["retrieved_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(os.path.getmtime(a.api_json)))
         report["retrieved_note"] = "Time the saved file was last changed, not necessarily when YouTube served the data."
+        skipped = 0
         for item in data.get("items", []):
-            (report.__setitem__("channel", check_channel(item)) if item.get("kind") == "youtube#channel"
-             else report["videos"].append(check_video(item)))
+            if not isinstance(item, dict) or not all(isinstance(item.get(k, {}), dict) for k in
+                                                     ("snippet", "contentDetails", "status", "statistics", "localizations")):
+                skipped += 1
+                continue
+            try:
+                (report.__setitem__("channel", check_channel(item)) if item.get("kind") == "youtube#channel"
+                 else report["videos"].append(check_video(item)))
+            except (AttributeError, TypeError, KeyError, ValueError):
+                skipped += 1
+        if skipped:
+            report["skipped_items"] = skipped
+            report["skipped_note"] = "Items that do not have the shape of a YouTube API item were skipped."
     elif a.video:
         vid = video_id(a.video)
         if not vid:

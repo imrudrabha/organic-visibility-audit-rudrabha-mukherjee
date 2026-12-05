@@ -39,7 +39,7 @@ def mk(status=200, body=b"", headers=None, final=None, chain=None, error=None, t
 
 def site(table, origin="https://www.example.com", path="/page"):
     """analyse_site with a fake fetch: unknown URLs behave like hosts without DNS records."""
-    def fake(url, method="GET", follow=True, max_bytes=0):
+    def fake(url, method="GET", follow=True, max_bytes=0, allow=None):
         if url in table:
             v = dict(table[url]); v["final_url"] = v.get("final_url") or url
             return v
@@ -332,7 +332,7 @@ class SeoAlignment(unittest.TestCase):
             return real_site(origin, page_path)
         table = base_site(**{"https://www.example.com/robots.txt": robots,
                              "https://www.example.com/p?x=1": mk(200, page().encode(), HEADERS)})
-        def fake(url, method="GET", follow=True, max_bytes=0):
+        def fake(url, method="GET", follow=True, max_bytes=0, allow=None):
             v = dict(table.get(url) or mk(404, final=url)); v["final_url"] = v.get("final_url") or url
             return v
         with tempfile.TemporaryDirectory() as d, mock.patch.object(s, "fetch", fake), \
@@ -415,7 +415,7 @@ class SeoAlignment(unittest.TestCase):
         self.assertEqual((r["F194"]["status"], r["F194"]["evidence"]["jsonld_blocks"]), ("PASS", 1))
 
     def test_SEO12_redirects_are_one_page(self):
-        def fake(url, method="GET", follow=True, max_bytes=0):
+        def fake(url, method="GET", follow=True, max_bytes=0, allow=None):
             return {"url": url, "final_url": "https://e.test/pricing", "status": 200, "headers": HEADERS,
                     "body": page().replace("<title>T</title>", "<title>Pricing</title>").encode(),
                     "chain": [{"from": url, "status": 301, "to": "https://e.test/pricing"}], "error": None}

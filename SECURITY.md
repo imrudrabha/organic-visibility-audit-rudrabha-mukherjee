@@ -56,14 +56,15 @@ These promises cover this project's own scripts, packages and workflows. They do
 2. **Read-only.** Only GET and HEAD requests. No forms, logins or cookies are kept, and no page JavaScript is run.
 3. **Politeness and resource limits.**
    - One request per second.
-   - Hard time limits per connection step and per whole request.
+   - Hard time limits: 30 seconds for each whole request, counted from the start of the DNS lookup to the end of the body, and 15 seconds for each step (DNS, connect, each read). The YouTube module uses a 20-second limit for each network step and a 5 MB size limit.
    - Hard size limits, also after decompression.
    - At most 50 pages per crawl, on the start page's own host only.
    - robots.txt respected while crawling; if robots.txt is unreachable, nothing is crawled.
+   - **Scope is checked before every request, also before each redirect.** An address outside the audited site (or, while crawling, one that robots.txt disallows) is reported and never contacted. This includes a sitemap that robots.txt declares on another host, and a start page that redirects to another site.
 4. **Personal data masked.** One final pass masks every string in the output (e-mail addresses, phone numbers, ID-like numbers, including encoded forms). Only short, masked evidence extracts are stored, never full page text. Masking is pattern-based, not anonymisation.
 5. **No secrets in output.** API keys never appear in files, logs or job summaries. Addresses with a user name or password are refused, and secret-looking URL values (token, key, signature and similar) are masked.
 6. **The workflows cannot be turned against users.** Jobs run only on fresh GitHub-hosted runners. No workflow uses a repository secret, and pull requests from forks start no workflow. Note: anyone with write access could change a workflow, so write access is limited to the owner.
-7. **Freshness checks and local notes are locked.** Network checks run only after the user agrees. Only pages from the source list on official hosts (`references/official-hosts.txt`) are fetched. Local notes are structured, validated, treated as untrusted data, saved only after the user confirms, can be withdrawn, and are written only into the installed copy's `local/` folder. No code is downloaded, no note can change the safety, privacy or security rules, and the skill warns if its own core files change.
+7. **Freshness checks and local notes are locked.** Network checks run only after the user agrees. Only pages from the source list on official hosts (`references/official-hosts.txt`) are fetched, and only over https. The host is checked before every request, also before each redirect, so an unofficial or plain-http address is never contacted. Local notes are structured, validated, treated as untrusted data, saved only after the user confirms, can be withdrawn, and are written only into the installed copy's `local/` folder. No code is downloaded, no note can change the safety, privacy or security rules, and the skill warns if its own core files change.
 8. **The packages match the source.** Each release's zips are built from its version tag by the release workflow, listed in `SHA256SUMS.txt`, and carry signed build records (artifact attestations). `SOURCE-MANIFEST.sha256` lists every source file at that tag. How to check: [README, Check a download](README.md#check-a-download).
 
 ## 6. Out of scope

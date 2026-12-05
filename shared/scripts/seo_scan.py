@@ -32,7 +32,7 @@ import xml.parsers.expat as expat
 from html.parser import HTMLParser
 
 VERSION = "1.1.0"
-UA = "organic-visibility-audit-rudrabha-mukherjee/1.11.1 (polite; GET/HEAD only)"
+UA = "organic-visibility-audit-rudrabha-mukherjee/1.11.2 (polite; GET/HEAD only)"
 MAX_BYTES = 5 * 1024 * 1024
 TIMEOUT = 15          # seconds for each connect or read
 TOTAL_TIMEOUT = 30    # seconds for a whole request, including the body
@@ -272,9 +272,30 @@ def address_allowed(ip_text):
     return ip.is_global and not ip.is_multicast
 
 
-def resolve_public(url):
+def _lookup(host, port, timeout):
+    """socket.getaddrinfo with a time limit. The system lookup itself cannot be cancelled, so it runs in a
+    daemon thread and the caller stops waiting when the time is up (added in 1.11.2: the DNS step now counts
+    towards the hard time limit of the whole request)."""
+    box = {}
+    def run():
+        try:
+            box["v"] = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+        except BaseException as e:      # handed to the caller below
+            box["e"] = e
+    t = threading.Thread(target=run, daemon=True)
+    t.start()
+    t.join(max(0.0, timeout))
+    if t.is_alive():
+        raise TimeoutError(_TIME_UP + " during the DNS lookup")
+    if "e" in box:
+        raise box["e"]
+    return box["v"]
+
+
+def resolve_public(url, timeout=None):
     """Look the host up ONCE and check every address. Returns (parts, port, [(family, sockaddr), ...]).
-    The caller must connect to these addresses only (no second lookup), which closes the DNS-rebinding gap."""
+    The caller must connect to these addresses only (no second lookup), which closes the DNS-rebinding gap.
+    The lookup is limited to `timeout` seconds (default TIMEOUT)."""
     try:
         p = urllib.parse.urlsplit(url)
         port = p.port or (443 if p.scheme == "https" else 80)
@@ -287,7 +308,7 @@ def resolve_public(url):
     if port not in ALLOWED_PORTS:
         raise SafetyError(f"refused: port {port} (only 80 and 443 are allowed)")
     try:
-        infos = socket.getaddrinfo(p.hostname, port, type=socket.SOCK_STREAM)
+        infos = _lookup(p.hostname, port, TIMEOUT if timeout is None else timeout)
     except (socket.gaierror, UnicodeError) as e:
         raise SafetyError(f"DNS lookup failed: {e}")
     addrs = []
@@ -449,14 +470,14 @@ def _read_body(resp, conn, deadline, max_bytes, gz):
 
 
 def _one_request(url, method, max_bytes):
-    p, port, addrs = resolve_public(url)
+    t0 = time.time()
+    deadline = t0 + TOTAL_TIMEOUT          # one hard limit for DNS, connection, TLS, headers and body
+    p, port, addrs = resolve_public(url, timeout=min(TIMEOUT, TOTAL_TIMEOUT))
     path = urllib.parse.quote(p.path or "/", safe=_SAFE_PATH) + ("?" + urllib.parse.quote(p.query, safe=_SAFE_PATH + "?") if p.query else "")
     cls = _PinnedHTTPS if p.scheme == "https" else _PinnedHTTP
-    conn = cls(p.hostname, port, addrs, min(TIMEOUT, TOTAL_TIMEOUT))
-    t0 = time.time()
-    deadline = t0 + TOTAL_TIMEOUT
+    conn = cls(p.hostname, port, addrs, max(0.1, min(TIMEOUT, deadline - time.time())))
     conn._deadline = deadline
-    conn._watchdog = _Watchdog(conn, TOTAL_TIMEOUT)
+    conn._watchdog = _Watchdog(conn, deadline - time.time())
     try:
         try:
             conn.request(method, path, headers={"User-Agent": UA, "Accept-Encoding": "gzip",
@@ -492,12 +513,34 @@ def _secret_to_other_host(cur, nxt):
     return any(secret_key(k) for k, _ in urllib.parse.parse_qsl(b.query, keep_blank_values=True))
 
 
-def fetch(url, method="GET", follow=True, max_bytes=MAX_BYTES):
+def same_site_scope(host):
+    """Scope rule for an audit: only http/https addresses on the audited host (with or without "www.").
+    Returns a function for fetch(allow=...): None when allowed, otherwise the reason."""
+    host = bare_host(host)
+    def allow(u):
+        try:
+            s = urllib.parse.urlsplit(u)
+        except ValueError:
+            return "the address could not be read"
+        if s.scheme not in ("http", "https") or bare_host(s.hostname) != host:
+            return "the address is outside the audited site"
+        return None
+    return allow
+
+
+def fetch(url, method="GET", follow=True, max_bytes=MAX_BYTES, allow=None):
     """Return dict(url, final_url, status, headers, body, truncated, chain, error, problem, elapsed_ms, ttfb_ms).
     Never raises for network or safety problems: they are returned in "error" so one failed probe
-    cannot discard the rest of the audit."""
+    cannot discard the rest of the audit.
+    allow: optional function(address) -> None or a reason. It is checked BEFORE every request, including
+    each redirect hop, so an address outside the scope is reported ("out_of_scope") and never contacted."""
     chain, cur = [], url
     for _ in range(MAX_REDIRECTS + 1):
+        why = allow(cur) if allow else None
+        if why:
+            return {"url": url, "final_url": mask(mask_url(cur)), "status": None, "headers": {}, "body": b"",
+                    "chain": chain, "refused": True, "out_of_scope": True, "elapsed_ms": None, "ttfb_ms": None,
+                    "error": f"not fetched: {why}"}
         wait = DELAY - (time.time() - _last_request[0])
         if wait > 0:
             time.sleep(wait)
@@ -1560,7 +1603,8 @@ def analyse_site(origin, page_path):
     """Site-level checks. Each probe is independent: a failed or refused probe gives NOT-VERIFIABLE for its
     own factors and the rest continue. page_path should include the query string (robots rules match it)."""
     R, extra = [], {}
-    rb = fetch(origin + "/robots.txt")
+    scope = same_site_scope(urllib.parse.urlsplit(origin).hostname)
+    rb = fetch(origin + "/robots.txt", allow=scope)
     state = robots_state(rb)
     extra["robots_state"] = state
     st = rb["status"]
@@ -1593,14 +1637,14 @@ def analyse_site(origin, page_path):
                         "Search, training and user-triggered fetchers are separate decisions; record intent, do not judge."))
     signals = [v for g in groups for k, v in g["rules"] if k == "content-signal"]
     R.append(result("F369", "INFO", {"content_signal_lines": [mask(s, 120) for s in signals[:5]]}))
-    llms = fetch(origin + "/llms.txt", method="GET", max_bytes=200000)
+    llms = fetch(origin + "/llms.txt", method="GET", max_bytes=200000, allow=scope)
     R.append(result("F370", "INFO", llms_txt_facts(llms["status"], llms["body"], llms["error"]),
                     "Optional community proposal. Google Search says it ignores the file: it neither helps nor harms there. "
                     "Chrome Lighthouse treats a missing file (404) as not applicable and flags only a server error. "
                     "The proposal asks for an H1 title first; a soft-404 HTML page is not an llms.txt file."))
     # sitemap: sitemaps.org XML, RSS/Atom or a text list; size is checked after decompression
     sm_url = sitemaps[0] if sitemaps else origin + "/sitemap.xml"
-    sm = fetch(sm_url, max_bytes=SITEMAP_MAX)
+    sm = fetch(sm_url, max_bytes=SITEMAP_MAX, allow=scope)   # a sitemap declared on another host is reported, not fetched
     locs = []
     if sm["error"] or sm["status"] != 200 or not sm["body"]:
         R.append(result("F107", "WARN" if not sm.get("refused") else "NOT-VERIFIABLE",
@@ -1664,7 +1708,7 @@ def analyse_site(origin, page_path):
     bare = bare_host(p.hostname)
     variants = {}
     for v in (f"http://{bare}/", f"https://{bare}/", f"http://www.{bare}/", f"https://www.{bare}/"):
-        r = fetch(v, method="GET", max_bytes=1024)
+        r = fetch(v, method="GET", max_bytes=1024, allow=scope)
         absent = bool(r["error"]) and "DNS lookup failed" in r["error"]
         variants[v] = {"final": mask(r["final_url"], 120), "status": r["status"], "hops": len(r["chain"]),
                        "error": r["error"], "absent": absent}
@@ -1713,7 +1757,7 @@ def analyse_http(resp):
 
 def soft_404_probe(origin):
     probe = origin + "/rm-audit-nonexistent-" + str(int(time.time())) + "/"
-    r = fetch(probe, max_bytes=20000)
+    r = fetch(probe, max_bytes=20000, allow=same_site_scope(urllib.parse.urlsplit(origin).hostname))
     return result("F147", "FAIL" if r["status"] == 200 else ("PASS" if r["status"] in (404, 410) else "INFO"),
                   {"random_missing_url_status": r["status"]}, "A 200 for a missing page suggests soft 404 handling.")
 
@@ -1729,13 +1773,16 @@ def crawl(start_url, internal_urls, limit, groups=None, state=None):
         return urllib.parse.urlunsplit((s.scheme, (s.hostname or "").lower(), s.path.rstrip("/") or "/", s.query, ""))
     start = urllib.parse.urlsplit(start_url)
     if groups is None or state is None:
-        rb = fetch("{0.scheme}://{0.netloc}/robots.txt".format(start))
+        rb = fetch("{0.scheme}://{0.netloc}/robots.txt".format(start), allow=same_site_scope(start.hostname))
         state = robots_state(rb)
         groups, _ = parse_robots(decode(rb["body"], rb["headers"]) if state == "ok" else "")
     if state == "unreachable":
         return [result("F162", "NOT-VERIFIABLE", {"sample": [], "robots_state": state},
                        "Crawl skipped: robots.txt is unreachable, which crawlers must treat as a full disallow.")]
     host = bare_host(start.hostname)
+    in_site = same_site_scope(host)
+    def allow(u):          # checked before the first request and before every redirect hop
+        return in_site(u) or (None if robots_allows(groups, UA, path_and_query(u)) else "robots.txt disallows it for this tool")
     seen, pages, titles, skipped_other_host = {norm(start_url)}, [], {}, 0
     seen_final = {norm(start_url)}
     queue = list(dict.fromkeys(internal_urls))
@@ -1752,7 +1799,11 @@ def crawl(start_url, internal_urls, limit, groups=None, state=None):
         seen.add(norm(u))
         if not robots_allows(groups, UA, path_and_query(u)):
             continue
-        r = fetch(u)
+        r = fetch(u, allow=allow)
+        if r.get("out_of_scope"):
+            pages.append({"url": mask(u, 150), "status": None, "not_fetched": mask(r["error"], 120),
+                          "redirected_to": mask(r["final_url"], 150)})
+            continue
         final = norm(r.get("final_url") or u)
         if final != norm(u) and final in seen_final:
             pages.append({"url": mask(u, 150), "status": r["status"], "redirects_to_page_already_sampled": True})
@@ -1804,8 +1855,12 @@ def main():
             report["limitations"].append("Saved HTML only: HTTP status, headers, robots.txt and sitemap were not checked. "
                                          "Header-dependent results are marked NOT-VERIFIABLE.")
         else:
-            resp = fetch(a.url)
-            if resp["error"] or resp["status"] is None:
+            resp = fetch(a.url, allow=same_site_scope(urllib.parse.urlsplit(a.url).hostname))
+            if resp.get("out_of_scope"):
+                report["limitations"].append("The address redirects outside the audited site, to "
+                                             f"{resp['final_url']}. That address was not fetched. To audit it, "
+                                             "run the scan again with that address.")
+            elif resp["error"] or resp["status"] is None:
                 report["limitations"].append(f"Fetch failed: {resp['error']}. Use --html with a saved copy, or a browser tool.")
             else:
                 if resp.get("problem") or resp.get("truncated"):
@@ -1845,7 +1900,8 @@ def main():
     report = scrub(report)
     out = json.dumps(report, indent=1, ensure_ascii=False)
     if a.out:
-        open(a.out, "w", encoding="utf-8").write(out)
+        with open(a.out, "w", encoding="utf-8") as f:
+            f.write(out)
     else:
         print(out)
 

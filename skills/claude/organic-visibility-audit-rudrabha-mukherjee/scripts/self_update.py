@@ -445,7 +445,7 @@ def cmd_check(s, a):
     found, failures = [], 0
     allowed = s.allowed_hosts()
     for u in due:
-        r = source_watch.check_one(u)
+        r = source_watch.check_one(u, allowed=allowed)   # only official https hosts are contacted, also across redirects
         fin = r.get("final_url")
         fin_parts = urllib.parse.urlsplit(fin) if fin else None
         if fin and fin != u and seo_scan.bare_host(fin_parts.hostname or "") not in allowed:

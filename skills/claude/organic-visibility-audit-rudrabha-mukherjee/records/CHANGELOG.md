@@ -7,8 +7,8 @@
 | Title | Rudrabha Mukherjee's Organic Visibility Audit |
 | Purpose | End-to-end, evidence-based organic visibility audit (SEO, AEO, GEO) of any website from a catalogue of 433 factors and 41 field checks, for Claude, ChatGPT and Gemini |
 | Document ID | organic-visibility-audit-rudrabha-mukherjee |
-| Current version | 1.11.1 |
-| Status | First public edition, v1.11.1 (5 December 2026). See AUDIT-LOG.md |
+| Current version | 1.11.2 |
+| Status | v1.11.2 (5 December 2026): corrections after an AI-assisted review (ChatGPT) of the first public edition, v1.11.1. See AUDIT-LOG.md |
 | Created | 1 December 2026 |
 | Last updated | 5 December 2026 |
 | Conceived, designed and owned by | Rudrabha Mukherjee |
@@ -21,12 +21,27 @@
 
 | Version | Date (IST) | Summary |
 |---|---|---|
+| 1.11.2 | 5 Dec 2026 | Review corrections: scope checked before every request and redirect; freshness check stays on official https hosts; DNS inside the time limit; safer YouTube input; clearer licence, install and retention wording |
 | 1.11.1 | 5 Dec 2026 | Full name only: the short code RM-OVA is dropped (it names a lab test); user agent renamed; first public edition |
 | 1.11.0 | 5 Dec 2026 | Prepared as the first public edition (replaced by 1.11.1 before publication): checkable releases (checksums and signed build records), safer install by link, runner rule with a test, pages written for the public repository |
 
 Versions 1.0.0 to 1.10.13 (1 to 4 December 2026) are the development history before the first public edition. It is kept privately; its user-facing changes are summarised at the end of the changelog below.
 
 ## Changelog
+
+### 1.11.2 (5 December 2026)
+
+Corrections after an AI-assisted review (ChatGPT) of the first public edition.
+
+- **Scope checked before every request.** The scanner now checks the audited site (and, while crawling, robots.txt) before every request and before each redirect. An address outside the scope is reported and never contacted: a start page that redirects to another site, a sitemap declared on another host, or a crawl redirect to a disallowed page. Before, the check ran only on the first address.
+- **Freshness check contacts only official https hosts, also across redirects.** Before, an unofficial redirect target was fetched and then rejected.
+- **DNS inside the time limit.** The DNS lookup now counts towards the hard 30-second limit for each request. SECURITY.md says exactly what each time limit covers.
+- **Safer offline YouTube input.** A saved API file that is not valid JSON, or not shaped like a YouTube API answer, stops with a clear message; odd items are skipped and counted.
+- **Clearer licences.** LICENSE.md names every Apache-2.0 group (scripts, tests, workflows); REUSE.toml comments explain which annotation applies. The licence of each file is unchanged.
+- **Clearer install guide.** INSTALL-WITH-AI.md lists personal and one-project folders separately (Antigravity: `.agents/skills/` for one workspace) and uses the order verify, inspect, extract, check fingerprints, install. Checksum-only and clone-only installs are labelled as weaker.
+- **Honest retention wording.** The YouTube and privacy notices no longer mention an audit workflow this repository does not have, and say that deleting saved reports within 30 days is the operator's duty.
+- **Tested status next to the downloads.** The README says which app installs are tested (Claude) and which are not yet (ChatGPT, Gemini).
+- **Source of these fixes:** an AI-assisted review (ChatGPT, 5 December 2026; not independent or human) of the public v1.11.1, checked claim by claim against the code before any change.
 
 ### 1.11.1 (5 December 2026)
 

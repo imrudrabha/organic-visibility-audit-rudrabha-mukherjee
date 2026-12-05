@@ -63,7 +63,7 @@ An SEO audit needs facts about **web pages** (titles, headings, links, status co
 - Never logs in, submits forms, runs page JavaScript or bypasses a CAPTCHA, paywall or bot protection.
 - Never uses analytics, tracking or advertising.
 - Never sells, shares or reuses audit data for another purpose.
-- Never keeps YouTube data beyond 30 days or creates new performance metrics from it.
+- Never keeps YouTube data itself and never creates new performance metrics from it. A report file you save stays until you delete it: deleting or refreshing it within 30 days is the operator's duty (YouTube API rules), not something the skill does for you. Masking is pattern-based, so names and other personal data can remain in saved output.
 
 **Who receives network requests or data.** The scripts make requests to these places only:
 
