@@ -4,6 +4,15 @@
 
 All notable changes to Rudrabha Mukherjee's Organic Visibility Audit. The detailed record, with update rules, learnings and the audit log, is in [shared/records/](shared/records/CHANGELOG.md).
 
+## 1.11.4 (5 December 2026)
+
+Install by link: clearer rule and routes.
+
+- **Install by link works when `gh` cannot run.** INSTALL-WITH-AI.md now tells the AI tool to tell apart a signed-build-record check that *rejected* the zip (stop, install nothing) from one that *could not run* (no `gh`, not logged in, or no signing service). In the second case it installs after the checksum passed and says plainly: "checksum-only install: the signed build record was not checked". If it cannot tell which case it is, it stops. Found when the 1.11.3 install by link stopped in Antigravity.
+- **One clear "which way" note at the top of the README:** AI coding tools install from one pasted line; chat apps (Claude, ChatGPT and Gemini apps) cannot install from a link and need one zip upload.
+- **Tested status updated with the owner's tests of 5 December 2026:** 1.11.3 installed by link and used in Codex and Claude Code; Antigravity stopped at the check; the Gemini app cannot install from a link.
+- **3 new regression tests,** for the install rule and the README note.
+
 ## 1.11.3 (5 December 2026)
 
 Readiness corrections.

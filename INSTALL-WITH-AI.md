@@ -6,7 +6,7 @@
 
 > Install the Organic Visibility Audit skill from this repository: `<link>`. Follow its INSTALL-WITH-AI.md.
 
-The tool then installs the skill by itself, checks it, and tells you how to use it. This works in AI tools that can read this repository and write files on your computer (Claude Code, Codex CLI, Gemini CLI and similar). In chat apps that cannot write files (the Claude, ChatGPT and Gemini apps), upload the zip instead: see [docs/install.md](docs/install.md). A step-by-step guide with ready prompts is in the [README](README.md#start-in-three-steps).
+The tool then installs the skill by itself, checks it, and tells you how to use it. This works in AI tools that can read this repository and write files on your computer (Claude Code, Codex, Gemini CLI, Antigravity and similar). In chat apps that cannot write files (the Claude, ChatGPT and Gemini apps), upload the zip instead: see [docs/install.md](docs/install.md). A step-by-step guide with ready prompts is in the [README](README.md#start-in-three-steps).
 
 > [!IMPORTANT]
 > Take the skill only from this repository or its [latest release](https://github.com/imrudrabha/organic-visibility-audit-rudrabha-mukherjee/releases/latest). A copy from anywhere else may have been changed.
@@ -53,7 +53,12 @@ The order is always: **verify → inspect → extract → check fingerprints →
   1. **Verify the checksum.** Compute the SHA-256 of the zip and compare it with its line in `SHA256SUMS.txt`. They must be equal.
   2. **Verify the signed build record.** If the GitHub CLI (`gh`) is available, run, with the release's tag in place of `<tag>`:
      `gh attestation verify <zip> --repo imrudrabha/organic-visibility-audit-rudrabha-mukherjee --signer-workflow imrudrabha/organic-visibility-audit-rudrabha-mukherjee/.github/workflows/release.yml --source-ref refs/tags/<tag> --deny-self-hosted-runners`
-     It must succeed. If `gh` is not available, tell the person: **"checksum-only install: the signed build record was not checked."** The checksum list comes from the same release page, so it proves the download is complete and unchanged on the way, but not who built it.
+     Then decide by what happened:
+     - **The check ran and passed:** go on.
+     - **The check ran and rejected the zip** (for example "no matching attestation", a different workflow, tag or repository, or a self-hosted runner): **stop and install nothing.**
+     - **The check could not run at all:** `gh` is not installed, `gh auth status` says it is not logged in, or `gh` fails before checking anything (for example "error creating Sigstore verifier", or no network to GitHub's signing service). This is not a rejection. If the checksum in step 1 passed, go on and tell the person: **"checksum-only install: the signed build record was not checked (reason: <the error>). You can check it later with the command in the README, section Check a download."**
+     - **If you cannot tell which case it is, treat it as a rejection and stop.**
+     The checksum list comes from the same release page, so a checksum-only install proves the download is complete and unchanged on the way, but not who built it.
   3. **Inspect the zip before extracting.** List its entries without unpacking. Every entry must be a relative path inside one top folder, `organic-visibility-audit-rudrabha-mukherjee`: no absolute paths, no `..`, no links. If any entry fails, stop and install nothing.
   4. **Extract** the zip into a **new, empty temporary folder outside the skills folder**.
 - **From a clone at a release tag (fallback, weaker):** the commit must be the one the tag points to. Copy the package folder into a new, empty temporary folder. Tell the person: **"clone-only install: no release checksum or signed build record was checked."** The fingerprint check in step 5 then only shows that the copy is consistent with itself.

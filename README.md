@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md" title="See what changed in each version"><img alt="Version" src="https://img.shields.io/badge/version-1.11.3-0d9488?style=flat-square"></a>
+  <a href="CHANGELOG.md" title="See what changed in each version"><img alt="Version" src="https://img.shields.io/badge/version-1.11.4-0d9488?style=flat-square"></a>
   <a href="#the-skill-files" title="The skill files for each platform"><img alt="Skills for Claude, ChatGPT and Gemini" src="https://img.shields.io/badge/skills-Claude%20%7C%20ChatGPT%20%7C%20Gemini-6d28d9?style=flat-square"></a>
   <a href="LICENSES/Apache-2.0.txt" title="Read the Apache-2.0 licence"><img alt="Code licence Apache-2.0" src="https://img.shields.io/badge/code-Apache--2.0-334155?style=flat-square"></a>
   <a href="LICENSES/CC-BY-4.0.txt" title="Read the CC BY 4.0 licence"><img alt="Documents licence CC BY 4.0" src="https://img.shields.io/badge/docs-CC%20BY%204.0-334155?style=flat-square"></a>
@@ -47,6 +47,12 @@
 > [!NOTE]
 > **Download:** the three skill zips are attached to the **[latest release](https://github.com/imrudrabha/organic-visibility-audit-rudrabha-mukherjee/releases/latest)**, with a `SHA256SUMS.txt` list and signed build records. See [Check a download](#check-a-download).
 > Audit only sites you own or are allowed to audit. The skill never promises rankings.
+
+> [!TIP]
+> **Which way to install?**
+> - **AI coding tools** (Claude Code, Codex, Gemini CLI, Antigravity): paste one line, and the tool does the rest:<br>
+>   `Install the Organic Visibility Audit skill from this repository: https://github.com/imrudrabha/organic-visibility-audit-rudrabha-mukherjee. Follow its INSTALL-WITH-AI.md.`
+> - **Chat apps** (the Claude, ChatGPT and Gemini apps) cannot install anything from a link. Download one zip from the [latest release](https://github.com/imrudrabha/organic-visibility-audit-rudrabha-mukherjee/releases/latest) and upload it in the app's Skills settings ([how](#start-in-three-steps)). In the Gemini app the scripts run without internet, so it can only work from saved pages.
 
 ---
 
@@ -185,7 +191,7 @@ Each release is built from its version tag by the [release workflow](.github/wor
 1. **Checksum.** Compute the SHA-256 of the zip and compare it with its line in `SHA256SUMS.txt` from the same release. They must be equal.
    - Windows (PowerShell): `Get-FileHash <zip> -Algorithm SHA256`
    - macOS: `shasum -a 256 <zip>`; Linux: `sha256sum <zip>`
-2. **Signed build record** (needs the [GitHub CLI](https://cli.github.com/)). Put the release's version in place of `<version>`, for example `v1.11.3`:
+2. **Signed build record** (needs the [GitHub CLI](https://cli.github.com/)). Put the release's version in place of `<version>`, for example `v1.11.4`:
 
 ```text
 gh attestation verify <zip> --repo imrudrabha/organic-visibility-audit-rudrabha-mukherjee --signer-workflow imrudrabha/organic-visibility-audit-rudrabha-mukherjee/.github/workflows/release.yml --source-ref refs/tags/<version> --deny-self-hosted-runners
@@ -254,7 +260,7 @@ The skill itself is in [`skills/`](skills/). There is one ready-to-use folder pe
 | ChatGPT / Codex | [skills/chatgpt/.../SKILL.md](skills/chatgpt/organic-visibility-audit-rudrabha-mukherjee/SKILL.md) (+ [agents/openai.yaml](skills/chatgpt/organic-visibility-audit-rudrabha-mukherjee/agents/openai.yaml)) | [chatgpt zip (latest release)](https://github.com/imrudrabha/organic-visibility-audit-rudrabha-mukherjee/releases/latest) |
 | Gemini | [skills/gemini/.../SKILL.md](skills/gemini/organic-visibility-audit-rudrabha-mukherjee/SKILL.md) | [gemini zip (latest release)](https://github.com/imrudrabha/organic-visibility-audit-rudrabha-mukherjee/releases/latest) |
 
-**Tested status (5 December 2026, package version 1.11.3):** this version has **not** been installed in any hosted app yet. The last hosted-app test was package **1.10.8** in the Claude app (zip upload, 4 December 2026): installed and used for two audits. The ChatGPT app refused 1.10.8 (a header problem, fixed in 1.10.9); no later ChatGPT install is recorded. The Gemini app has not been tested. The fingerprint check that runs after an install shows only that the files are unchanged; it is not an app test. Details: [known limitations](docs/known-limitations.md).
+**Tested status (5 December 2026, package version 1.11.4):** this exact version has not been tested yet. Package **1.11.3** was installed from the one-line link and used for a full audit in **Codex** and in **Claude Code** (5 December 2026). In **Antigravity** the 1.11.3 install stopped safely at the signed-build-record check because `gh` could not run there; 1.11.4 changes that rule. The **Gemini app** cannot install from a link (zip upload only). No 1.11.x package has been uploaded to a hosted chat app yet; the last was **1.10.8** in the Claude app (4 December 2026). The ChatGPT app refused 1.10.8 (a header problem, fixed in 1.10.9); no later ChatGPT install is recorded. The fingerprint check that runs after an install shows only that the files are unchanged; it is not an app test. Details: [known limitations](docs/known-limitations.md).
 
 <details>
 <summary><b>What is inside every skill</b> (24 components; links go to the Claude copy, and the three copies share the same files)</summary>
@@ -336,7 +342,7 @@ The single source for all three is [`shared/`](shared/) plus [`tools/SKILL.templ
 
 </details>
 
-## Scope (version 1.11.3)
+## Scope (version 1.11.4)
 
 Covered: **websites** in web search and AI answer engines, and **YouTube**. Not yet covered: Instagram, X, LinkedIn, Pinterest and app stores. These are reported as out of scope, never guessed. See the [roadmap](docs/roadmap.md).
 
@@ -359,7 +365,7 @@ Open, **not** public domain. SPDX: `Apache-2.0 AND CC-BY-4.0`. Short overview: [
 
 Use GitHub's **Cite this repository** button, or:
 
-> Mukherjee, Rudrabha (2026). *Rudrabha Mukherjee's Organic Visibility Audit*, version 1.11.3. Code: Apache-2.0. Documents: CC BY 4.0.
+> Mukherjee, Rudrabha (2026). *Rudrabha Mukherjee's Organic Visibility Audit*, version 1.11.4. Code: Apache-2.0. Documents: CC BY 4.0.
 
 ## Disclaimer
 
