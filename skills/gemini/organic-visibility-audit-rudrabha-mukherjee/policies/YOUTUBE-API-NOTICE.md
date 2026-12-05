@@ -22,7 +22,7 @@ Google's handling of data is described in the **Google Privacy Policy**: https:/
 
 | Data | Used for | Kept |
 |---|---|---|
-| Public channel and video metadata from the YouTube Data API (titles, descriptions, tags, languages, durations, status flags) | Rule checks against YouTube's own published rules | The module keeps nothing itself: it shows the result on screen or writes one file you choose. If you use the GitHub audit workflow, that file is kept as a workflow result for 7 days and then deleted by GitHub; delete or refresh any copy within 30 days. |
+| Public channel and video metadata from the YouTube Data API (titles, descriptions, tags, languages, durations, status flags) | Rule checks against YouTube's own published rules | The module keeps nothing itself: it shows the result on screen or writes one file you choose. That file stays until you delete or refresh it; nothing deletes it automatically. Deleting or refreshing it within 30 days is your duty as the operator, not a feature of the module. |
 | Public statistics (views, likes, comments, subscribers) | Shown exactly as YouTube reports them. The module creates no new performance metrics (no scores, no like-to-view or similar ratios). Some rule checks apply simple tests to titles and descriptions (for example, whether a title is mostly capital letters) and report only the rule outcome. | Same as above |
 | E-mail addresses and phone numbers found in descriptions | Not used; masked before output | Never kept |
 | Comments, viewer data, private or owner-only data | Not collected | n/a |

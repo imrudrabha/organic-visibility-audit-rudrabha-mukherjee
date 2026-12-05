@@ -21,7 +21,7 @@ It reuses the scanner's safe fetch (public addresses only, GET only, 1 request p
 and stores only addresses, status codes, titles, fingerprints and lengths. Duplicate addresses are checked once.
 A network error is retried once. Python 3.8+ standard library only.
 """
-import argparse, csv, hashlib, html, json, os, platform, re, subprocess, sys, time
+import argparse, csv, hashlib, html, json, os, platform, re, subprocess, sys, time, urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import seo_scan  # noqa: E402  (same folder; safe fetch, masking)
@@ -163,11 +163,31 @@ def describe(body, headers):
     return title, hashlib.sha256(text.encode("utf-8")).hexdigest()[:16], len(text)
 
 
-def check_one(url):
-    r = seo_scan.fetch(url, "GET", max_bytes=2_000_000)
+def official_scope(allowed):
+    """fetch(allow=...) rule: only https addresses on the official hosts. Checked before every request and
+    every redirect hop, so an unofficial or plain-http address is never contacted (added in 1.11.2)."""
+    allowed = {seo_scan.bare_host(h) for h in allowed}
+    def allow(u):
+        try:
+            s = urllib.parse.urlsplit(u)
+        except ValueError:
+            return "the address could not be read"
+        if s.scheme != "https":
+            return "not an https address"
+        if seo_scan.bare_host(s.hostname) not in allowed:
+            return "the host is not on the official list"
+        return None
+    return allow
+
+
+def check_one(url, allowed=None):
+    """Fetch one source page. With `allowed` (a set of hosts), only https addresses on those hosts are
+    contacted, also across redirects."""
+    scope = official_scope(allowed) if allowed is not None else None
+    r = seo_scan.fetch(url, "GET", max_bytes=2_000_000, allow=scope)
     if r.get("status") is None and not r.get("refused"):
         time.sleep(RETRY_WAIT)
-        r = seo_scan.fetch(url, "GET", max_bytes=2_000_000)
+        r = seo_scan.fetch(url, "GET", max_bytes=2_000_000, allow=scope)
     return r
 
 

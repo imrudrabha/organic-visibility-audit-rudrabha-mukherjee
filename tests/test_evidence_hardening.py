@@ -149,7 +149,7 @@ class SafeWrites(unittest.TestCase):
         outside = Path(self.tmp) / "outside" / "pending.json"
         outside.parent.mkdir()
         calls = []
-        with mock.patch.object(sw, "check_one", lambda u: calls.append(u) or {"status": 200, "final_url": u, "headers": {}, "body": b""}):
+        with mock.patch.object(sw, "check_one", lambda u, allowed=None: calls.append(u) or {"status": 200, "final_url": u, "headers": {}, "body": b""}):
             for target in (str(outside), "../x.json", "../../x.json"):
                 code, out = run(self.skill, "check", "--max", "1", "--out", target)
                 self.assertNotEqual(code, 0, target)

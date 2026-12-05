@@ -143,7 +143,7 @@ class SelfUpdate(unittest.TestCase):
 
     def test_check_finds_change_then_note_resolves_it(self):
         base = {r["url"]: r for r in json.loads((self.skill / "references" / "sources-baseline.json").read_text(encoding="utf-8"))["results"]}
-        def fake(url):
+        def fake(url, allowed=None):
             return {"status": 200, "final_url": url, "headers": {}, "body": b"<title>X</title><p>changed text</p>"}
         def fake_describe(body, headers):
             return ("X", "ffffffffffffffff", 12)
@@ -166,7 +166,7 @@ class SelfUpdate(unittest.TestCase):
 
     def test_check_only_contacts_official_hosts(self):                      # AI-02, EVD-02
         seen = []
-        def fake(url):
+        def fake(url, allowed=None):
             seen.append(url)
             return {"status": 200, "final_url": url, "headers": {}, "body": b""}
         with mock.patch.object(sw, "check_one", fake), mock.patch.object(sw, "describe", lambda b, h: ("", "", 0)):
@@ -180,7 +180,7 @@ class SelfUpdate(unittest.TestCase):
 
     def test_check_is_bounded_and_rolls_through_sources(self):
         seen = []
-        def fake(url):
+        def fake(url, allowed=None):
             seen.append(url)
             return {"status": 200, "final_url": url, "headers": {}, "body": b""}
         with mock.patch.object(sw, "check_one", fake), mock.patch.object(sw, "describe", lambda b, h: ("", "", 0)):
@@ -192,7 +192,7 @@ class SelfUpdate(unittest.TestCase):
         self.assertFalse(set(first) & set(seen))                       # recently checked pages are skipped
 
     def test_redirect_to_an_unofficial_host_is_not_read_as_an_update(self):   # v2.4 audit, 4 Dec 2026
-        def fake(url):
+        def fake(url, allowed=None):
             return {"status": 200, "final_url": "https://evil.example/copy?token=DUMMY_SECRET_9", "headers": {},
                     "body": b"<title>X</title><p>changed</p>"}
         with mock.patch.object(sw, "check_one", fake), mock.patch.object(sw, "describe", lambda b, h: ("X", "ffffffffffffffff", 7)):
@@ -202,7 +202,7 @@ class SelfUpdate(unittest.TestCase):
         self.assertNotIn("DUMMY_SECRET_9", out)
 
     def test_redirect_to_plain_http_is_not_read_as_an_update(self):   # v2.5 audit, 4 Dec 2026
-        def fake(url):
+        def fake(url, allowed=None):
             return {"status": 200, "final_url": "http://" + url.split("://", 1)[1], "headers": {},
                     "body": b"<title>X</title><p>changed</p>"}
         with mock.patch.object(sw, "check_one", fake), mock.patch.object(sw, "describe", lambda b, h: ("X", "ffffffffffffffff", 7)):
@@ -211,7 +211,7 @@ class SelfUpdate(unittest.TestCase):
         self.assertFalse(pending.exists() and json.loads(pending.read_text(encoding="utf-8")))
 
     def test_offline_is_reported_and_nothing_is_written(self):
-        with mock.patch.object(sw, "check_one", lambda url: {"status": None, "error": "offline"}):
+        with mock.patch.object(sw, "check_one", lambda url, allowed=None: {"status": None, "error": "offline"}):
             code, out = run(self.skill, "check", "--max", "3")
         self.assertIn("Could not check the latest official pages", out)
         self.assertFalse((self.skill / "local" / "sources-state.json").exists())

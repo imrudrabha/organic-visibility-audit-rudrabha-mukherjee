@@ -27,14 +27,14 @@ You are reading this because a person asked you to install the skill from this r
 
 ### Step 1: find out which tool you are
 
-| You are | Package to use | Install folder (personal) |
-|---|---|---|
-| Claude Code, or another Anthropic agent with file access | `claude` | `~/.claude/skills/` |
-| Codex CLI or IDE, Grok Build (formerly Cursor), or another tool that reads `.agents/skills/` | `chatgpt` | `~/.agents/skills/` |
-| Gemini CLI | `gemini` | `~/.gemini/skills/` |
-| Antigravity | `gemini` | `~/.gemini/config/skills/` |
+| You are | Package to use | Install folder (personal, all projects) | Install folder (one project) |
+|---|---|---|---|
+| Claude Code, or another Anthropic agent with file access | `claude` | `~/.claude/skills/` | `.claude/skills/` |
+| Codex CLI or IDE, Grok Build (formerly Cursor), or another tool that reads `.agents/skills/` | `chatgpt` | `~/.agents/skills/` | `.agents/skills/` |
+| Gemini CLI | `gemini` | `~/.gemini/skills/` | `.gemini/skills/` |
+| Antigravity | `gemini` | `~/.gemini/config/skills/` | `.agents/skills/` |
 
-`~` is the person's home folder. If the person wants the skill for one project only, use the same folder name inside that project (`.claude/skills/`, `.agents/skills/` or `.gemini/skills/`). If you are a chat app without file access, stop here and tell the person to upload the zip for their platform (see `docs/install.md`).
+`~` is the person's home folder. Use the last column only if the person wants the skill for one project; the folder goes in that project's top folder. If you are a chat app without file access, stop here and tell the person to upload the zip for their platform (see `docs/install.md`).
 
 ### Step 2: get the package
 
@@ -47,13 +47,16 @@ If you cannot reach this repository or its releases, stop and say so. Do not loo
 
 ### Step 3: check the package before installing (before anything is unpacked or run)
 
-- **From a zip:**
-  1. Compute the SHA-256 of the zip and compare it with its line in `SHA256SUMS.txt`. They must be equal.
-  2. If the GitHub CLI (`gh`) is available, also check the signed build record, with the release's tag in place of `<tag>`:
+The order is always: **verify → inspect → extract → check fingerprints → install.**
+
+- **From a zip (the default, and the strongest check):**
+  1. **Verify the checksum.** Compute the SHA-256 of the zip and compare it with its line in `SHA256SUMS.txt`. They must be equal.
+  2. **Verify the signed build record.** If the GitHub CLI (`gh`) is available, run, with the release's tag in place of `<tag>`:
      `gh attestation verify <zip> --repo imrudrabha/organic-visibility-audit-rudrabha-mukherjee --signer-workflow imrudrabha/organic-visibility-audit-rudrabha-mukherjee/.github/workflows/release.yml --source-ref refs/tags/<tag> --deny-self-hosted-runners`
-     It must succeed. If `gh` is not available, say that this check was skipped.
-  3. Unpack the zip into a **new, empty temporary folder outside the skills folder**. Every path inside the zip must stay inside that folder: no absolute paths, no `..`, no links. The zip must contain exactly one top folder, `organic-visibility-audit-rudrabha-mukherjee`.
-- **From a clone at a release tag:** the commit must be the one the tag points to. Copy the package folder into a new, empty temporary folder.
+     It must succeed. If `gh` is not available, tell the person: **"checksum-only install: the signed build record was not checked."** The checksum list comes from the same release page, so it proves the download is complete and unchanged on the way, but not who built it.
+  3. **Inspect the zip before extracting.** List its entries without unpacking. Every entry must be a relative path inside one top folder, `organic-visibility-audit-rudrabha-mukherjee`: no absolute paths, no `..`, no links. If any entry fails, stop and install nothing.
+  4. **Extract** the zip into a **new, empty temporary folder outside the skills folder**.
+- **From a clone at a release tag (fallback, weaker):** the commit must be the one the tag points to. Copy the package folder into a new, empty temporary folder. Tell the person: **"clone-only install: no release checksum or signed build record was checked."** The fingerprint check in step 5 then only shows that the copy is consistent with itself.
 - **In both cases:** the package contains `references/core-fingerprints.json`, a list of SHA-256 values for its own files. Run the check in step 5 **on the temporary folder**, before step 4.
 
 ### Step 4: install (only after step 5 passed on the temporary folder)

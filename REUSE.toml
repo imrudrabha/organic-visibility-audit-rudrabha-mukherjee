@@ -14,14 +14,15 @@ precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Rudrabha Mukherjee"
 SPDX-License-Identifier = "CC-BY-4.0"
 
-# Built packages: documents and catalogues are CC BY 4.0 ...
+# Built packages: documents and catalogues are CC BY 4.0 (the scripts are covered by the next table)
 [[annotations]]
 path = ["skills/**"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Rudrabha Mukherjee"
 SPDX-License-Identifier = "CC-BY-4.0"
 
-# ... and the scripts inside them are Apache-2.0 (the last matching annotation wins)
+# The scripts inside the packages are Apache-2.0. REUSE 3.3: when several [[annotations]] tables match a file,
+# the last matching table is used, so these files are Apache-2.0 only (checked with the REUSE tool)
 [[annotations]]
 path = ["skills/**/scripts/*.py"]
 precedence = "aggregate"

@@ -148,7 +148,7 @@ class SeoChecks(unittest.TestCase):
         self.assertEqual(info["locs"], ["https://e.test/a?x=1&y=2"])
 
     def test_F05_F157_site_checks_survive_missing_www(self):
-        def fake_fetch(url, method="GET", follow=True, max_bytes=0):
+        def fake_fetch(url, method="GET", follow=True, max_bytes=0, allow=None):
             base = {"url": url, "final_url": url, "chain": [], "headers": {}, "body": b"", "error": None, "status": 200}
             if "://www." in url:
                 return dict(base, status=None, error="refused for safety: DNS lookup failed: no such host")
@@ -168,7 +168,7 @@ class SeoChecks(unittest.TestCase):
 
     def test_F12_F13_crawl_scope_and_unreachable_robots(self):
         fetched = []
-        def fake_fetch(url, method="GET", follow=True, max_bytes=0):
+        def fake_fetch(url, method="GET", follow=True, max_bytes=0, allow=None):
             fetched.append(url)
             return {"url": url, "final_url": url, "status": 200, "headers": {"content-type": "text/html"},
                     "body": page().encode(), "chain": [], "error": None}
