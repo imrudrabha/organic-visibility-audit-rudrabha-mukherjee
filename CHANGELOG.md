@@ -4,6 +4,17 @@
 
 All notable changes to Rudrabha Mukherjee's Organic Visibility Audit. The detailed record, with update rules, learnings and the audit log, is in [shared/records/](shared/records/CHANGELOG.md).
 
+## 1.11.6 (6 December 2026)
+
+Gemini app install steps.
+
+- **Gemini app install steps fixed** (after the owner's screen recording of 5 December 2026, and Google's help page checked on 6 December 2026):
+  - The steps now end with the **Create** button. In the recording every file loaded, but leaving the page ("Leave without saving?") threw the skill away.
+  - Choose the zip or the unzipped folder. The Gemini app on Windows offered only "files or a folder", so there the folder is the way.
+  - The steps say to check that the skill appears under **Installed**.
+- **Tested status:** the Gemini app install is still untested (the 1.11.4 upload was not saved).
+- **3 new regression tests.**
+
 ## 1.11.5 (5 December 2026)
 
 Fewer false alarms.

@@ -6,7 +6,7 @@
 
 > Install the Organic Visibility Audit skill from this repository: `<link>`. Follow its INSTALL-WITH-AI.md.
 
-The tool then installs the skill by itself, checks it, and tells you how to use it. This works in AI tools that can read this repository and write files on your computer (Claude Code, Codex, Gemini CLI, Antigravity and similar). In chat apps that cannot write files (the Claude, ChatGPT and Gemini apps), upload the zip instead: see [docs/install.md](docs/install.md). A step-by-step guide with ready prompts is in the [README](README.md#start-in-three-steps).
+The tool then installs the skill by itself, checks it, and tells you how to use it. This works in AI tools that can read this repository and write files on your computer (Claude Code, Codex, Gemini CLI, Antigravity and similar). In chat apps that cannot write files (the Claude, ChatGPT and Gemini apps), upload the zip instead: see [docs/install.md](docs/install.md). In the Gemini app, finish with the **Create** button at the top, or the upload is not saved. A step-by-step guide with ready prompts is in the [README](README.md#start-in-three-steps).
 
 > [!IMPORTANT]
 > Take the skill only from this repository or its [latest release](https://github.com/imrudrabha/organic-visibility-audit-rudrabha-mukherjee/releases/latest). A copy from anywhere else may have been changed.

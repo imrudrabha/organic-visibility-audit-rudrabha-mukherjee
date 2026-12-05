@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md" title="See what changed in each version"><img alt="Version" src="https://img.shields.io/badge/version-1.11.5-0d9488?style=flat-square"></a>
+  <a href="CHANGELOG.md" title="See what changed in each version"><img alt="Version" src="https://img.shields.io/badge/version-1.11.6-0d9488?style=flat-square"></a>
   <a href="#the-skill-files" title="The skill files for each platform"><img alt="Skills for Claude, ChatGPT and Gemini" src="https://img.shields.io/badge/skills-Claude%20%7C%20ChatGPT%20%7C%20Gemini-6d28d9?style=flat-square"></a>
   <a href="LICENSES/Apache-2.0.txt" title="Read the Apache-2.0 licence"><img alt="Code licence Apache-2.0" src="https://img.shields.io/badge/code-Apache--2.0-334155?style=flat-square"></a>
   <a href="LICENSES/CC-BY-4.0.txt" title="Read the CC BY 4.0 licence"><img alt="Documents licence CC BY 4.0" src="https://img.shields.io/badge/docs-CC%20BY%204.0-334155?style=flat-square"></a>
@@ -52,7 +52,7 @@
 > **Which way to install?**
 > - **AI coding tools** (Claude Code, Codex, Gemini CLI, Antigravity): paste one line, and the tool does the rest:<br>
 >   `Install the Organic Visibility Audit skill from this repository: https://github.com/imrudrabha/organic-visibility-audit-rudrabha-mukherjee. Follow its INSTALL-WITH-AI.md.`
-> - **Chat apps** (the Claude, ChatGPT and Gemini apps) cannot install anything from a link. Download one zip from the [latest release](https://github.com/imrudrabha/organic-visibility-audit-rudrabha-mukherjee/releases/latest) and upload it in the app's Skills settings ([how](#start-in-three-steps)). In the Gemini app the scripts run without internet, so it can only work from saved pages.
+> - **Chat apps** (the Claude, ChatGPT and Gemini apps) cannot install anything from a link. Download one zip from the [latest release](https://github.com/imrudrabha/organic-visibility-audit-rudrabha-mukherjee/releases/latest) and upload it in the app's Skills settings ([how](#start-in-three-steps)). In the Gemini app, finish with the **Create** button, or nothing is saved. In the Gemini app the scripts run without internet, so it can only work from saved pages.
 
 ---
 
@@ -145,7 +145,7 @@ These apps cannot write files by themselves, so you upload one zip with a few cl
 |---|---|---|
 | **Claude** | Upload the `-claude-` zip from the [latest release](https://github.com/imrudrabha/organic-visibility-audit-rudrabha-mukherjee/releases/latest) in Customize > Skills, or unzip it into `~/.claude/skills/` | "Audit the organic visibility of https://example.org" |
 | **ChatGPT / Codex** | Plugins > Skills > upload the `-chatgpt-` zip, or unzip it into `~/.agents/skills/` | "@organic-visibility-audit-rudrabha-mukherjee audit https://example.org" |
-| **Gemini** | Customize > Skills > upload the `-gemini-` zip (web or Mac app), or unzip it into `~/.gemini/skills/` | "@organic-visibility-audit-rudrabha-mukherjee https://example.org" |
+| **Gemini** | Customize > Skills > **Create** > **Upload**, choose the `-gemini-` zip or the unzipped folder, wait for the files, then click **Create** at the top to save (leaving the page throws it away). Details: [docs/install.md](docs/install.md#gemini) | "@organic-visibility-audit-rudrabha-mukherjee https://example.org" |
 
 Check the zip first ([Check a download](#check-a-download)). Details and platform limits: [docs/install.md](docs/install.md).
 
@@ -191,7 +191,7 @@ Each release is built from its version tag by the [release workflow](.github/wor
 1. **Checksum.** Compute the SHA-256 of the zip and compare it with its line in `SHA256SUMS.txt` from the same release. They must be equal.
    - Windows (PowerShell): `Get-FileHash <zip> -Algorithm SHA256`
    - macOS: `shasum -a 256 <zip>`; Linux: `sha256sum <zip>`
-2. **Signed build record** (needs the [GitHub CLI](https://cli.github.com/)). Put the release's version in place of `<version>`, for example `v1.11.5`:
+2. **Signed build record** (needs the [GitHub CLI](https://cli.github.com/)). Put the release's version in place of `<version>`, for example `v1.11.6`:
 
 ```text
 gh attestation verify <zip> --repo imrudrabha/organic-visibility-audit-rudrabha-mukherjee --signer-workflow imrudrabha/organic-visibility-audit-rudrabha-mukherjee/.github/workflows/release.yml --source-ref refs/tags/<version> --deny-self-hosted-runners
@@ -260,7 +260,7 @@ The skill itself is in [`skills/`](skills/). There is one ready-to-use folder pe
 | ChatGPT / Codex | [skills/chatgpt/.../SKILL.md](skills/chatgpt/organic-visibility-audit-rudrabha-mukherjee/SKILL.md) (+ [agents/openai.yaml](skills/chatgpt/organic-visibility-audit-rudrabha-mukherjee/agents/openai.yaml)) | [chatgpt zip (latest release)](https://github.com/imrudrabha/organic-visibility-audit-rudrabha-mukherjee/releases/latest) |
 | Gemini | [skills/gemini/.../SKILL.md](skills/gemini/organic-visibility-audit-rudrabha-mukherjee/SKILL.md) | [gemini zip (latest release)](https://github.com/imrudrabha/organic-visibility-audit-rudrabha-mukherjee/releases/latest) |
 
-**Tested status (5 December 2026, package version 1.11.5):** this exact version has not been tested yet. On 5 December 2026 the owner installed the skill from the one-line link and ran full audits: package **1.11.3** in **Codex** and **Claude Code**, and package **1.11.4** in **Antigravity** (a checksum-only install, because `gh` could not run there) and in **Grok Build** (every check passed, including the signed build record). The **Gemini app** cannot install from a link (zip upload only). No 1.11.x package has been uploaded to a hosted chat app yet; the last was **1.10.8** in the Claude app (4 December 2026). The ChatGPT app refused 1.10.8 (a header problem, fixed in 1.10.9); no later ChatGPT install is recorded. The fingerprint check that runs after an install shows only that the files are unchanged; it is not an app test. Details: [known limitations](docs/known-limitations.md).
+**Tested status (5 December 2026, package version 1.11.6):** this exact version has not been tested yet. On 5 December 2026 the owner installed the skill from the one-line link and ran full audits: package **1.11.3** in **Codex** and **Claude Code**, and package **1.11.4** in **Antigravity** (a checksum-only install, because `gh` could not run there) and in **Grok Build** (every check passed, including the signed build record). The **Gemini app** cannot install from a link. On 5 December 2026 the owner uploaded package 1.11.4 as a folder in the Gemini app on Windows: every file loaded, but the skill was not saved because the final **Create** click was missed, so a Gemini app install is still untested. No 1.11.x package has been uploaded to a hosted chat app yet; the last was **1.10.8** in the Claude app (4 December 2026). The ChatGPT app refused 1.10.8 (a header problem, fixed in 1.10.9); no later ChatGPT install is recorded. The fingerprint check that runs after an install shows only that the files are unchanged; it is not an app test. Details: [known limitations](docs/known-limitations.md).
 
 <details>
 <summary><b>What is inside every skill</b> (24 components; links go to the Claude copy, and the three copies share the same files)</summary>
@@ -342,7 +342,7 @@ The single source for all three is [`shared/`](shared/) plus [`tools/SKILL.templ
 
 </details>
 
-## Scope (version 1.11.5)
+## Scope (version 1.11.6)
 
 Covered: **websites** in web search and AI answer engines, and **YouTube**. Not yet covered: Instagram, X, LinkedIn, Pinterest and app stores. These are reported as out of scope, never guessed. See the [roadmap](docs/roadmap.md).
 
@@ -365,7 +365,7 @@ Open, **not** public domain. SPDX: `Apache-2.0 AND CC-BY-4.0`. Short overview: [
 
 Use GitHub's **Cite this repository** button, or:
 
-> Mukherjee, Rudrabha (2026). *Rudrabha Mukherjee's Organic Visibility Audit*, version 1.11.5. Code: Apache-2.0. Documents: CC BY 4.0.
+> Mukherjee, Rudrabha (2026). *Rudrabha Mukherjee's Organic Visibility Audit*, version 1.11.6. Code: Apache-2.0. Documents: CC BY 4.0.
 
 ## Disclaimer
 

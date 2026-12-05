@@ -7,8 +7,8 @@
 | Title | Rudrabha Mukherjee's Organic Visibility Audit |
 | Purpose | End-to-end, evidence-based organic visibility audit (SEO, AEO, GEO) of any website from a catalogue of 433 factors and 41 field checks, for Claude, ChatGPT and Gemini |
 | Document ID | organic-visibility-audit-rudrabha-mukherjee |
-| Current version | 1.11.5 |
-| Status | v1.11.5 (5 December 2026): fewer false alarms (Cloudflare e-mail protection link; headings with language versions in separate lang elements). See AUDIT-LOG.md |
+| Current version | 1.11.6 |
+| Status | v1.11.6 (6 December 2026): Gemini app install steps fixed (finish with Create; zip or folder). See AUDIT-LOG.md |
 | Created | 1 December 2026 |
 | Last updated | 5 December 2026 |
 | Conceived, designed and owned by | Rudrabha Mukherjee |
@@ -21,6 +21,7 @@
 
 | Version | Date (IST) | Summary |
 |---|---|---|
+| 1.11.6 | 6 Dec 2026 | Gemini app install steps: Create > Upload, zip or folder, finish with Create; check Installed |
 | 1.11.5 | 5 Dec 2026 | Fewer false alarms: Cloudflare e-mail protection link not fetched or called broken; language versions in separate lang elements kept apart and explained in F039; blind-spot register B20 names both |
 | 1.11.4 | 5 Dec 2026 | Install by link: a build-record check that cannot run is not a rejection (checksum-only install, said plainly); README note on coding tools vs chat apps; tested status from the owner's tests |
 | 1.11.3 | 5 Dec 2026 | Readiness corrections: exact-origin scope for crawl and site files; one monotonic time budget; unreadable start addresses refused safely; saved YouTube answers validated; precise time-limit, licence and tested-status wording |
@@ -31,6 +32,17 @@
 Versions 1.0.0 to 1.10.13 (1 to 4 December 2026) are the development history before the first public edition. It is kept privately; its user-facing changes are summarised at the end of the changelog below.
 
 ## Changelog
+
+### 1.11.6 (6 December 2026)
+
+Gemini app install steps.
+
+- **Gemini app install steps fixed** (after the owner's screen recording of 5 December 2026, and Google's help page checked on 6 December 2026):
+  - The steps now end with the **Create** button. In the recording every file loaded, but leaving the page ("Leave without saving?") threw the skill away.
+  - Choose the zip or the unzipped folder. The Gemini app on Windows offered only "files or a folder", so there the folder is the way.
+  - The steps say to check that the skill appears under **Installed**.
+- **Tested status:** the Gemini app install is still untested (the 1.11.4 upload was not saved).
+- **3 new regression tests.**
 
 ### 1.11.5 (5 December 2026)
 

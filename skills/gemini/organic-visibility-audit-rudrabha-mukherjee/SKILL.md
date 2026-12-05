@@ -3,19 +3,19 @@ name: organic-visibility-audit-rudrabha-mukherjee
 description: Rudrabha Mukherjee's Organic Visibility Audit. Runs an end-to-end, evidence-based audit of organic visibility for websites in web search (Google, Bing, Yahoo, DuckDuckGo, Brave, Yandex) and AI answer engines, covering SEO, AEO and GEO from a catalogue of 433 factors and 41 field checks (the verified count is reported separately) (catalogue RM-SEO-001 v4.5.2), plus YouTube channels and videos on 66 factors through the official YouTube Data API. Uses zero-token scripts first, with fallbacks, a blind-spot check, a coverage check, privacy masking and safe fetching. Other platforms (Instagram, X, LinkedIn, Pinterest, app stores) are not yet covered. Use it only when someone explicitly asks for an SEO, AEO, GEO or YouTube audit, an organic or AI search visibility review, a technical SEO check, or help with a crawl or indexing problem, or asks why a page or video is not ranking, recommended, indexed or cited in AI answers. A link shared without such a request is not a reason to start. Never promises rankings.
 license: Documents CC-BY-4.0; code Apache-2.0. See policies/NOTICE.md
 metadata:
-  version: "1.11.5"
+  version: "1.11.6"
   id: "organic-visibility-audit-rudrabha-mukherjee"
   author: "Rudrabha Mukherjee"
   catalogue: "RM-SEO-001 v4.5.2 (1 December 2026)"
-  released: "2026-12-05"
+  released: "2026-12-06"
 ---
 
-# Rudrabha Mukherjee's Organic Visibility Audit v1.11.5
+# Rudrabha Mukherjee's Organic Visibility Audit v1.11.6
 
 Conceived, designed and owned by Rudrabha Mukherjee. Documents: CC BY 4.0. Code: Apache-2.0. Keep `policies/NOTICE.md` with every copy.
 
 ## Scope of this version
-Version 1.11.5 audits (1) **websites** for organic visibility in **web search engines** (Google, Bing, Yahoo, DuckDuckGo, Brave, Yandex) and **AI answer engines** (SEO, AEO and GEO), and (2) **YouTube channels and videos** (search, recommendations, Shorts, channel pages, Google Search, Ask YouTube) through the video platform module. Instagram, X, LinkedIn, Pinterest and app stores are **not yet covered**: report them as out of scope, never guess. They are planned as separate modules, each built from that platform's own official documentation.
+Version 1.11.6 audits (1) **websites** for organic visibility in **web search engines** (Google, Bing, Yahoo, DuckDuckGo, Brave, Yandex) and **AI answer engines** (SEO, AEO and GEO), and (2) **YouTube channels and videos** (search, recommendations, Shorts, channel pages, Google Search, Ask YouTube) through the video platform module. Instagram, X, LinkedIn, Pinterest and app stores are **not yet covered**: report them as out of scope, never guess. They are planned as separate modules, each built from that platform's own official documentation.
 
 ## Non-negotiable rules
 1. Evidence first. Never invent findings, numbers, sources or test results.
@@ -84,7 +84,7 @@ If any step fails, use the fallback in `parameters.csv` and `methodology.md` sec
 | `records/` | Changelog and version history, learnings log, audit log |
 
 ## Platform notes: Gemini
-- **Gemini app:** upload the zip (web or Mac app) under Customize > Skills, or use it after Gems move to skills. Invoke with `/` (changing to `@`) and the skill name. Scripts in the Gemini app run **without internet access**, so ask the user for the saved page (File > Save page as, or view-source text) and run `--html`. Say clearly that HTTP status, robots.txt and sitemap checks need the CLI or a saved copy of those files.
+- **Gemini app:** Customize > Skills > Create > Upload, choose the zip or the unzipped folder, wait for the files, then click Create to save (leaving the page discards it); or use it after Gems move to skills. Invoke with `/` (changing to `@`) and the skill name. Scripts in the Gemini app run **without internet access**, so ask the user for the saved page (File > Save page as, or view-source text) and run `--html`. Say clearly that HTTP status, robots.txt and sitemap checks need the CLI or a saved copy of those files.
 - **Gemini CLI:** put the folder in `.gemini/skills/` or `.agents/skills/` (workspace) or `~/.gemini/skills/` (user). Approve activation when asked. The CLI has network access, so `--url` works.
 - **Antigravity:** put the folder in `.agents/skills/` (workspace) or `~/.gemini/config/skills/` (user). Not tested by the author.
 - **Search (LIVE-SEARCH checks):** use Google Search grounding where available and record the query and date.
