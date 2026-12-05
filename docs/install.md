@@ -24,15 +24,15 @@ The unpacked skills are in `skills/claude/`, `skills/chatgpt/` and `skills/gemin
 
 | File | Platform |
 |---|---|
-| `organic-visibility-audit-rudrabha-mukherjee-claude-v1.11.5.zip` | Claude |
-| `organic-visibility-audit-rudrabha-mukherjee-chatgpt-v1.11.5.zip` | ChatGPT and Codex (includes `agents/openai.yaml`) |
-| `organic-visibility-audit-rudrabha-mukherjee-gemini-v1.11.5.zip` | Gemini |
+| `organic-visibility-audit-rudrabha-mukherjee-claude-v1.11.6.zip` | Claude |
+| `organic-visibility-audit-rudrabha-mukherjee-chatgpt-v1.11.6.zip` | ChatGPT and Codex (includes `agents/openai.yaml`) |
+| `organic-visibility-audit-rudrabha-mukherjee-gemini-v1.11.6.zip` | Gemini |
 
 All three share the same core. Only the platform notes in `SKILL.md` differ.
 
-Platform facts below were checked on official pages on 1 December 2026; the Gemini app's `@`, Antigravity, Grok Build and Perplexity Computer on 3 December 2026. They change often, so check the platform's own help pages if something differs.
+Platform facts below were checked on official pages on 1 December 2026; the Gemini app's `@`, Antigravity, Grok Build and Perplexity Computer on 3 December 2026; the Gemini app's upload steps on 6 December 2026. They change often, so check the platform's own help pages if something differs.
 
-**Tested status (5 December 2026, package version 1.11.5):** this exact version has not been tested yet. Installed from the one-line link and used for full audits on 5 December 2026: package 1.11.3 in Codex and Claude Code, package 1.11.4 in Antigravity (checksum-only, because `gh` could not run there). Package 1.11.4 also installed from the link in Grok Build, with every check passed (including the signed build record). The Gemini app cannot install from a link. No 1.11.x package has been uploaded to a hosted chat app yet; the last was 1.10.8 in the Claude app (4 December 2026). The ChatGPT app refused 1.10.8 (fixed in 1.10.9; no later install recorded). Gemini CLI and Copilot have not been tested. See [known limitations](known-limitations.md).
+**Tested status (5 December 2026, package version 1.11.6):** this exact version has not been tested yet. Installed from the one-line link and used for full audits on 5 December 2026: package 1.11.3 in Codex and Claude Code, package 1.11.4 in Antigravity (checksum-only, because `gh` could not run there). Package 1.11.4 also installed from the link in Grok Build, with every check passed (including the signed build record). Package 1.11.5 installed from the link in Hermes Agent on 6 December 2026, with every check passed, and ran an audit. The Gemini app cannot install from a link; an upload of 1.11.4 there loaded every file but was not saved (the final Create click was missed), so it is still untested. No 1.11.x package has been uploaded to a hosted chat app yet; the last was 1.10.8 in the Claude app (4 December 2026). The ChatGPT app refused 1.10.8 (fixed in 1.10.9; no later install recorded). Gemini CLI and Copilot have not been tested. See [known limitations](known-limitations.md).
 
 ## Claude
 
@@ -54,10 +54,14 @@ Platform facts below were checked on official pages on 1 December 2026; the Gemi
 
 ## Gemini
 
-- **Gemini app** (web and Mac; personal accounts, 18+):
-  1. Open **Customize > Skills** and upload the Gemini zip.
-  2. Invoke it with `@` and the skill name.
-  3. Scripts in the Gemini app run **without internet**, so give saved HTML.
+- **Gemini app** (Google lists web, Mac and mobile; upload is not offered in the mobile app; personal accounts, 18+):
+  1. Download the `-gemini-` zip and check it ([Check a download](../README.md#check-a-download)).
+  2. Open **Customize > Skills**, click **Create**, then **Upload**.
+  3. Choose the zip, or unzip it first and choose the folder `organic-visibility-audit-rudrabha-mukherjee` (the folder that holds `SKILL.md`). Google's help page accepts a `SKILL.md` file, a folder or a zip (checked 6 December 2026). The Gemini app on Windows offered only "files or a folder" on 5 December 2026: there, upload the unzipped folder.
+  4. Wait until every file has loaded. Then click **Create** at the top to save. Leaving the page, or the back arrow, throws the upload away ("Leave without saving?").
+  5. Check that the skill now appears under **Installed** on the Skills page.
+  6. Invoke it with `@` and the skill name.
+  7. Scripts in the Gemini app run **without internet**, so give saved HTML.
 - **Gemini CLI:** unzip into `.gemini/skills/` or `.agents/skills/` (workspace), or `~/.gemini/skills/` (user). Approve activation when asked.
 - **Antigravity** (app, CLI and IDE): unzip into `.agents/skills/` (one workspace) or `~/.gemini/config/skills/` (all workspaces); not `.gemini/skills/`. Re-checked on Google's Antigravity skills page on 5 December 2026. Tried by the author with 1.11.3 on 5 December 2026: the install by link stopped at the signed-build-record check because `gh` could not log in from Antigravity; from 1.11.4 that case gives a checksum-only install with a clear note; 1.11.4 then installed and ran a full audit there (5 December 2026).
 
@@ -65,6 +69,7 @@ Platform facts below were checked on official pages on 1 December 2026; the Gemi
 
 These tools load the open Agent Skills format (`SKILL.md`) according to their own help pages. The author has **not tested** the skill in them.
 
+- **Hermes Agent** (Nous Research): Hermes keeps skills in its own folder, by category: `~/.hermes/skills/<category>/<name>/` (checked on the Hermes skills page on 6 December 2026; on Windows its home can be `%LOCALAPPDATA%\hermes`). Unzip the ChatGPT zip into `skills/research/`, or paste the one-line install message. A project folder `.hermes/skills/` is read only after `hermes skills trust`. Each skill becomes a slash command: `/organic-visibility-audit-rudrabha-mukherjee`. Tried by the author with 1.11.5 on 6 December 2026: installed from the link with every check passed, and ran an audit (about 11 minutes with Hermes's free model, which hit its rate limit).
 - **Grok Build** (the new name of Cursor since 30 November 2026): unzip the ChatGPT zip into `.agents/skills/` (one project) or `~/.agents/skills/` (personal). Invoke it by typing `/` in Agent chat.
 - **Perplexity Computer:**
   1. Perplexity needs `SKILL.md` at the top level of the zip. The zips here hold one folder, so unzip one, open the folder and zip its contents again.
@@ -77,7 +82,7 @@ The optional freshness check (it asks before using the network) can run in Claud
 
 ## Check it works
 
-Ask the assistant: *"Which skill audits organic visibility, and what is its version?"* It should name **organic-visibility-audit-rudrabha-mukherjee**, version **1.11.5**.
+Ask the assistant: *"Which skill audits organic visibility, and what is its version?"* It should name **organic-visibility-audit-rudrabha-mukherjee**, version **1.11.6**.
 
 ## Build the zips yourself
 

@@ -14,7 +14,7 @@ if os.name == "nt" and not str(ROOT).startswith("\\\\?\\"):
     ROOT = Path("\\\\?\\" + str(ROOT))  # allow paths longer than 260 characters on Windows
 SHARED, OUT, ZIPS = ROOT / "shared", ROOT / "skills", ROOT / "dist"  # unpacked skills / release zips
 NAME = "organic-visibility-audit-rudrabha-mukherjee"
-VERSION = "1.11.5"
+VERSION = "1.11.6"
 
 import importlib.util  # noqa: E402  one fingerprint rule, shared with the installed copy's check
 _spec = importlib.util.spec_from_file_location("ova_fingerprint", SHARED / "scripts" / "self_update.py")
@@ -35,7 +35,7 @@ NOTES = {
 - **Network:** Codex usually has network access, so use `--url`. If the code sandbox has no network, read the page with web browsing, save the HTML and use `--html`.
 - **Search (LIVE-SEARCH checks):** use web search and record the query and date.""",
     "gemini": """## Platform notes: Gemini
-- **Gemini app:** upload the zip (web or Mac app) under Customize > Skills, or use it after Gems move to skills. Invoke with `/` (changing to `@`) and the skill name. Scripts in the Gemini app run **without internet access**, so ask the user for the saved page (File > Save page as, or view-source text) and run `--html`. Say clearly that HTTP status, robots.txt and sitemap checks need the CLI or a saved copy of those files.
+- **Gemini app:** Customize > Skills > Create > Upload, choose the zip or the unzipped folder, wait for the files, then click Create to save (leaving the page discards it); or use it after Gems move to skills. Invoke with `/` (changing to `@`) and the skill name. Scripts in the Gemini app run **without internet access**, so ask the user for the saved page (File > Save page as, or view-source text) and run `--html`. Say clearly that HTTP status, robots.txt and sitemap checks need the CLI or a saved copy of those files.
 - **Gemini CLI:** put the folder in `.gemini/skills/` or `.agents/skills/` (workspace) or `~/.gemini/skills/` (user). Approve activation when asked. The CLI has network access, so `--url` works.
 - **Antigravity:** put the folder in `.agents/skills/` (workspace) or `~/.gemini/config/skills/` (user). Not tested by the author.
 - **Search (LIVE-SEARCH checks):** use Google Search grounding where available and record the query and date.""",

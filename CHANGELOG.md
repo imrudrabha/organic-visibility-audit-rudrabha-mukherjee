@@ -4,6 +4,20 @@
 
 All notable changes to Rudrabha Mukherjee's Organic Visibility Audit. The detailed record, with update rules, learnings and the audit log, is in [shared/records/](shared/records/CHANGELOG.md).
 
+## 1.11.6 (6 December 2026)
+
+Gemini app install steps.
+
+- **Gemini app install steps fixed** (after the owner's screen recording of 5 December 2026, and Google's help page checked on 6 December 2026):
+  - The steps now end with the **Create** button. In the recording every file loaded, but leaving the page ("Leave without saving?") threw the skill away.
+  - Choose the zip or the unzipped folder. The Gemini app on Windows offered only "files or a folder", so there the folder is the way.
+  - The steps say to check that the skill appears under **Installed**.
+- **Tested status:** the Gemini app install is still untested (the 1.11.4 upload was not saved).
+- **Faster audits** (after an 11-minute run in Hermes Agent on 6 December 2026, where most of the time went to the AI reading large files): `SKILL.md` now has speed rules. Never open the scripts' source code; never read the factor and source lists in full; use the browser only for what the scan cannot cover; combine commands where safe.
+- **New command `coverage_check.py show`:** prints only the factor rows needed now (by ID, check method or category), so the AI does not read the 474-row list.
+- **Hermes Agent** added to the install guides (its own skills folder, by category). Tested status: 1.11.5 installed from the link in Hermes Agent with every check passed and ran an audit.
+- **10 new regression tests.**
+
 ## 1.11.5 (5 December 2026)
 
 Fewer false alarms.
