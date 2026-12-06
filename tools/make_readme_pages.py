@@ -15,6 +15,7 @@ Every number and result line comes from the README and from the real 1.11.11 run
 
 Run: python tools/make_readme_pages.py            (writes assets/guide/*.png)
      python tools/make_readme_pages.py --html DIR (only writes the HTML, for checking)
+     python tools/make_readme_pages.py --check    (lists text that touches or crosses a bubble, burst or panel edge)
 """
 import os
 import shutil
@@ -170,9 +171,15 @@ HERO = f"""
   box-shadow:14px 14px 0 {INK};display:grid;place-items:center;z-index:3">
   <img src="{PORTRAIT}" style="width:290px;height:290px;border-radius:50%;border:8px solid {INK}"></div>
  <div style="position:absolute;right:44px;top:486px;transform:rotate(2deg);z-index:3"><span class="cap" style="background:#fff;font-size:28px">Created by Rudrabha Mukherjee</span></div>
- <div style="position:absolute;right:6px;top:14px;z-index:4">{burst('EVIDENCE,<br>NOT GUESSES!', 250, 170, YEL, 36)}</div>
+ <div style="position:absolute;right:6px;top:14px;z-index:4">{burst('EVIDENCE<br>FIRST!', 300, 215, YEL, 40)}</div>
 </div>
-<div class="strip" style="text-align:center"><b>FOR</b> Claude · ChatGPT · Codex · Gemini · Antigravity <b style="margin-left:14px">·</b> No ranking promises.</div>"""
+<div class="strip" style="text-align:center;font-size:27px"><b>WORKS WITH</b> AI assistants that support Agent Skills <b style="margin-left:14px">·</b> Evidence-based advice.</div>"""
+
+
+def report_row(status, color, text, meta):
+    return (f'<div style="display:flex;align-items:center;gap:22px;padding:14px 0;border-bottom:4px dashed #d8d2c0">'
+            f'<span class="stamp" style="color:{color};font-size:36px;width:150px;text-align:center;flex:none">{status}</span>'
+            f'<div><div class="txt" style="font-size:32px">{text}</div><div class="txt" style="font-size:24px;color:#555">{meta}</div></div></div>')
 
 
 PAGES = {
@@ -182,10 +189,10 @@ PAGES = {
  <div class="cap" style="position:absolute;top:-5px;left:-5px">YOUR FIRST AUDIT · IN THREE LEVELS</div>
  <div class="title" style="position:absolute;left:44px;top:118px;transform:rotate(-3deg);font-size:128px">Can Google<br>find your<br>website?</div>
  <div style="position:absolute;right:36px;top:70px">{LENS}</div>
- <div style="position:absolute;right:30px;bottom:24px">{burst('AND AI<br>ANSWERS?', 340, 230, YEL, 58)}</div>
+ <div style="position:absolute;right:30px;bottom:24px">{burst('AND AI<br>ANSWERS?', 420, 300, YEL, 44)}</div>
 </div>
 <div class="pn" style="background:{INK};color:#fff;padding:26px 34px"><div class="txt" style="font-size:38px">
- This skill checks it for you, <span style="color:{YEL}">with evidence.</span> Websites and YouTube. No coding.</div></div>
+ This skill checks it for you, <span style="color:{YEL}">with evidence.</span> Websites and YouTube. Simple steps.</div></div>
 <div class="row">
  <div class="pn ht" style="{lines(CYAN, '#5CCBFF', '20% 20%')};padding:26px 30px 30px"><div class="big" style="color:#fff">1</div>
   <div class="h2" style="margin-top:14px">Install</div><div class="txt">Copy one line. Paste it.</div></div>
@@ -195,7 +202,7 @@ PAGES = {
   <div class="h2" style="margin-top:14px;color:#fff">Fix</div><div class="txt" style="color:#fff">Clear findings, with evidence.</div></div>
 </div>""",
     "guide-1-install": mast("LEVEL 1 OF 3") + head("Copy one line.<br>Paste it.", lines(CYAN, "#5CCBFF", "85% 40%"), "title w",
-                                                   "In Claude Code, Codex, Gemini CLI or Antigravity") + f"""
+                                                   "In your AI coding assistant") + f"""
 <div class="pn" style="padding:80px 34px 70px;background:#fff">
  <div class="cap" style="position:absolute;top:-5px;left:-5px">Step 1 · You type</div>
  <div class="bal"><span class="who">YOU:</span>Install the Organic Visibility Audit skill from this repository:<br>
@@ -207,9 +214,9 @@ PAGES = {
    <div class="ck"><b>✓</b>Checksum OK</div><div class="ck"><b>✓</b>Signed build record OK</div>
    <div class="ck"><b>✓</b>Version 1.11.12 installed</div></div></div>
  <div class="pn ht" style="flex:1;{lines(YEL, '#FFE15A')};display:grid;place-items:center">
-  {burst('INSTALLED!', 400, 300, '#fff', 66, RED)}</div>
+  {burst('INSTALLED!', 430, 310, '#fff', 50, RED)}</div>
 </div>
-<div class="strip"><b>CHAT APP?</b> In the ChatGPT, Claude or Gemini app, download one zip and upload it in Skills.</div>""",
+<div class="strip"><b>CHAT APP?</b> Download one zip and upload it in the app's Skills settings.</div>""",
     "guide-2-ask": mast("LEVEL 2 OF 3") + head("Ask one<br>question.", lines(YEL, "#FFE15A", "85% 40%"), "title w",
                                                 "Then let the scripts work") + f"""
 <div class="row">
@@ -236,41 +243,51 @@ PAGES = {
  <div class="title" style="font-size:72px;flex:1">Evidence for<br>every finding.</div>
  {burst('FIX IT!', 300, 220, YEL, 64, RED)}
 </div>
-<div class="strip"><b>REAL FINDINGS.</b> From example.com. Every factor gets a status: nothing is hidden.</div>""",
+<div class="strip"><b>REAL FINDINGS.</b> From example.com. Every factor gets a clear status.</div>""",
     "guide-4-done": mast("ALL 3 LEVELS DONE") + f"""
 <div class="pn ht" style="{lines(YEL, '#FFE15A')};height:560px;display:grid;place-items:center">
- {burst('MISSION<br>COMPLETE!', 860, 470, RED, 124, '#fff')}</div>
+ {burst('MISSION<br>COMPLETE!', 900, 500, RED, 100, '#fff')}</div>
 <div class="pn" style="background:{INK};padding:34px 40px;text-align:center">
  <div class="title" style="font-size:96px">Now audit any<br>site you own.</div></div>
 <div class="row">
  <div class="pn" style="padding:30px;background:#fff;text-align:center"><span class="stamp" style="color:{RED}">RULE 1</span>
-  <div class="txt" style="margin-top:24px">Only sites you own or may audit.</div></div>
+  <div class="txt" style="margin-top:24px">Audit sites you own or have permission to audit.</div></div>
  <div class="pn" style="padding:30px;background:#fff;text-align:center"><span class="stamp" style="color:{RED}">RULE 2</span>
-  <div class="txt" style="margin-top:24px">No ranking promises.</div></div>
+  <div class="txt" style="margin-top:24px">Honest advice, backed by sources.</div></div>
  <div class="pn" style="padding:30px;background:#fff;text-align:center"><span class="stamp" style="color:{RED}">RULE 3</span>
   <div class="txt" style="margin-top:24px">Evidence for every finding.</div></div>
 </div>""",
     "card-glance": mast("AT A GLANCE") + f"""
 <div class="row">{tile(433, 'WEBSITE FACTORS', YEL, 'SEO, AEO and GEO')}{tile(41, 'FIELD CHECKS', CYAN, 'in the same catalogue')}{tile(66, 'YOUTUBE FACTORS', RED, 'official Data API')}</div>
-<div class="row">{tile(311, 'SOURCE RECORDS', CYAN, '279 of them official')}{tile(82, 'SCRIPT CHECKS', GRN, 'factor IDs, no AI model')}{tile(4, 'SKILL PACKAGES', YEL, 'Claude, ChatGPT, Gemini')}</div>""",
+<div class="row">{tile(311, 'SOURCE RECORDS', CYAN, '279 of them official')}{tile(82, 'SCRIPT CHECKS', GRN, 'factor IDs, plain scripts')}{tile(4, 'SKILL PACKAGES', YEL, 'coding tools and chat apps')}</div>""",
     "card-install-paths": mast("HOW TO INSTALL") + head("Two ways to install.", lines(CYAN, "#5CCBFF", "85% 40%"), "title w", None, 104) + f"""
 <div class="row" style="align-items:stretch">
  <div class="pn" style="flex:1;padding:34px 34px 30px;background:#fff">
   <div class="h2" style="color:{CYAN};text-shadow:{outline(3, INK, 5)}">AI coding tools</div>
-  <div class="txt" style="margin:16px 0">Claude Code (also the Code tab of the Claude desktop app), Codex CLI and the Codex app, Gemini CLI and Antigravity.</div>
+  <div class="txt" style="margin:16px 0">AI coding assistants that support Agent Skills install it from the repository link.</div>
   <div class="bal" style="font-size:32px;padding:18px 26px">Paste the link. It checks every file. Ask for an audit.</div></div>
  <div style="display:grid;place-items:center;width:150px;flex:none">{burst('OR', 150, 150, YEL, 60)}</div>
  <div class="pn" style="flex:1;padding:34px 34px 30px;background:#fff">
   <div class="h2" style="color:{RED};text-shadow:{outline(3, INK, 5)}">Chat apps</div>
-  <div class="txt" style="margin:16px 0">ChatGPT, the Claude app and the Gemini app cannot install from a link.</div>
+  <div class="txt" style="margin:16px 0">AI chat apps with a Skills setting take a zip file instead.</div>
   <div class="bal" style="font-size:32px;padding:18px 26px">Download the matching zip. Check it. Upload it in Skills.</div></div>
 </div>""",
     "card-audit-flow": mast("HOW AN AUDIT RUNS") + head("Cheapest checks first.", lines(YEL, "#FFE15A", "85% 40%"), "title w", None, 96) + f"""
-<div class="row">{cell(1, 'You name it', 'A site, saved HTML or a YouTube channel.', CYAN)}{cell(2, 'Scripts scan', 'Read-only, hard limits. No AI model inside.', GRN)}{cell(3, 'AI reviews', 'Only what scripts cannot check. The main AI cost.', ORG)}</div>
+<div class="row">{cell(1, 'You name it', 'A site, saved HTML or a YouTube channel.', CYAN)}{cell(2, 'Scripts scan', 'Plain, read-only scripts with hard limits.', GRN)}{cell(3, 'AI reviews', 'Only what scripts cannot check. The main AI cost.', ORG)}</div>
 <div class="row">{cell(4, 'Coverage check', 'Every factor gets a status.', RED)}{cell(5, 'The report', 'Evidence, severity and fixes, grouped by root cause.', INK)}</div>""",
+    "card-report": mast("WHAT YOU GET") + head("Your audit report.", lines(CYAN, "#5CCBFF", "85% 40%"), "title w", "Three honest counts, then findings", 96) + f"""
+<div class="row">{cell('✓', 'Verified', 'Backed by a dated source.', GRN)}{cell('⚙', 'Auto-checked', 'Matched to script output.', CYAN)}{cell('#', 'Labelled', 'Every factor has a status.', ORG)}</div>
+<div class="pn" style="padding:78px 26px 22px;background:#fff">
+ <div class="cap" style="position:absolute;top:-5px;left:-5px">Findings with evidence</div>
+ {report_row('PASS', GRN, 'robots.txt is reachable and allows the page', 'Verified · high confidence')}
+ {report_row('WARN', ORG, 'Sitemap lists pages that redirect', 'Auto-checked · medium severity')}
+ {report_row('FAIL', RED, 'hreflang uses a code search engines ignore', 'Verified · fix first')}
+ {report_row('INFO', CYAN, 'Canonical not declared: confirm intent before acting', 'Labelled · information only')}
+</div>
+<div class="strip"><b>ILLUSTRATION.</b> Example findings, shown to explain the report layout.</div>""",
     "card-why": mast("WHY IT IS DIFFERENT") + head("Six promises it keeps.", lines(RED, "#F2545B", "85% 40%"), "title", None, 96) + f"""
-<div class="row">{cell(1, 'Evidence first', 'No invented findings, no ranking promises.', CYAN)}{cell(2, 'Lower AI cost', 'Scripts do the heavy checks. Your AI reads a short summary.', GRN)}{cell(3, 'Nothing hidden', 'Labelled, auto-checked and verified counts, separately.', ORG)}</div>
-<div class="row">{cell(4, 'Safe and private', 'Read-only, private addresses refused, personal data masked.', RED)}{cell(5, 'Myth guards', 'Refuses SEO and YouTube myths that official sources contradict.', INK)}{cell(6, 'Verified releases', 'Checksums and signed build records for every zip.', CYAN)}</div>""",
+<div class="row">{cell(1, 'Evidence first', 'Every finding is backed by evidence and dated sources.', CYAN)}{cell(2, 'Lower AI cost', 'Scripts do the heavy checks. Your AI reads a short summary.', GRN)}{cell(3, 'Open counts', 'Labelled, auto-checked and verified counts, shown separately.', ORG)}</div>
+<div class="row">{cell(4, 'Safe and private', 'Read-only requests. Private addresses and personal data stay protected.', RED)}{cell(5, 'Myth guards', 'Advice checked against official sources.', INK)}{cell(6, 'Verified releases', 'Checksums and signed build records for every zip.', CYAN)}</div>""",
 }
 
 DIVIDERS = {
@@ -286,9 +303,36 @@ def divider(title, sub, c1, c2):
             f'<div class="t">{title}</div><div class="s cap" style="font-size:32px;background:#fff">{sub}</div></div>')
 
 
-def html(body, divider=False):
+CHECK_JS = r"""<script>
+addEventListener('load', () => {
+ const bad = [], r = e => e.getBoundingClientRect();
+ // 1. Text inside a burst must sit inside the burst's inner ellipse (the star's points are decoration).
+ document.querySelectorAll('.burst').forEach(b => {
+  const B = r(b), S = r(b.querySelector('span')), a = B.width * 0.34, c = B.height * 0.34;
+  const cx = B.left + B.width / 2, cy = B.top + B.height / 2;
+  for (const [x, y] of [[S.left, S.top], [S.right, S.top], [S.left, S.bottom], [S.right, S.bottom]])
+   if (((x - cx) / a) ** 2 + ((y - cy) / c) ** 2 > 1) { bad.push('burst: ' + b.innerText.replace(/\s+/g, ' ')); break; }
+ });
+ // 2. Text in a balloon, panel or caption must stay inside it, with room to spare.
+ const inside = (I, O, m) => I.left >= O.left + m && I.right <= O.right - m && I.top >= O.top + m && I.bottom <= O.bottom - m;
+ document.querySelectorAll('.bal').forEach(b => {
+  const B = r(b); b.querySelectorAll('.code,.ck,.who').forEach(t => { if (!inside(r(t), B, 12)) bad.push('balloon: ' + t.innerText); });
+  if (b.scrollWidth > b.clientWidth + 1) bad.push('balloon too wide: ' + b.innerText.slice(0, 40));
+ });
+ document.querySelectorAll('.pn').forEach(p => {
+  const P = r(p); p.querySelectorAll('.txt,.h2,.big,.lab,.stamp,.code,.bal,.title').forEach(t => {
+   if (!inside(r(t), P, 4)) bad.push('panel: ' + t.innerText.replace(/\s+/g, ' ').slice(0, 50)); });
+ });
+ document.querySelectorAll('.cap,.stamp,.lvl').forEach(c => { if (c.scrollWidth > c.clientWidth + 1) bad.push('label: ' + c.innerText); });
+ const pre = document.createElement('pre'); pre.id = 'layout-check'; pre.textContent = JSON.stringify(bad); document.body.appendChild(pre);
+});
+</script>"""
+
+
+def html(body, divider=False, check=False):
     inner = body if divider else f'<div class="page" id="p">{body}</div>'
-    return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{inner}</body></html>'
+    js = CHECK_JS if check else ""
+    return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{inner}{js}</body></html>'
 
 
 def browser():
@@ -320,7 +364,32 @@ def render(exe, src, png, w, h, prof):
                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120)
 
 
+def layout_check(exe, work):
+    """Open every page in headless Chrome and list text that touches or crosses an edge. Returns the number of problems."""
+    import json
+    import re
+    problems = 0
+    pages = [(n, html(b, check=True)) for n, b in PAGES.items()] + [(n, html(divider(*v), True, True)) for n, v in DIVIDERS.items()]
+    for name, page in pages:
+        src = work / f"check-{name}.html"
+        src.write_text(page, encoding="utf-8")
+        out = subprocess.run([exe, "--headless=new", "--disable-gpu", f"--user-data-dir={work / 'profile'}", "--window-size=1200,2000",
+                              "--virtual-time-budget=3000", "--dump-dom", src.as_uri()], capture_output=True, text=True, timeout=120).stdout
+        m = re.search(r'<pre id="layout-check">(.*?)</pre>', out, re.S)
+        found = json.loads(m.group(1).replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")) if m else ["check did not run"]
+        for f in found:
+            print(f"  {name}: {f}")
+        problems += len(found)
+    print(f"layout check: {problems} problem(s)")
+    return problems
+
+
 def main():
+    if "--check" in sys.argv:
+        work = Path(tempfile.mkdtemp())
+        n = layout_check(browser(), work)
+        shutil.rmtree(work, ignore_errors=True)
+        sys.exit(1 if n else 0)
     only_html = "--html" in sys.argv
     work = Path(sys.argv[sys.argv.index("--html") + 1]) if only_html else Path(tempfile.mkdtemp())
     work.mkdir(parents=True, exist_ok=True)
