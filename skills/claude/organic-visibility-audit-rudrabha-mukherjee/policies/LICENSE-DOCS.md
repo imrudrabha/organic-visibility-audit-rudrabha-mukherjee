@@ -13,7 +13,7 @@ The documents in this package (SKILL.md, references/, policies/, records/, param
 
 Use this line, with the link where the medium allows:
 
-> "Rudrabha Mukherjee's Organic Visibility Audit v1.11.7" by Rudrabha Mukherjee, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: <describe your changes, or write "none">.
+> "Rudrabha Mukherjee's Organic Visibility Audit v1.11.8" by Rudrabha Mukherjee, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: <describe your changes, or write "none">.
 
 This follows the Title, Author, Source, Licence (TASL) practice that Creative Commons recommends.
 
