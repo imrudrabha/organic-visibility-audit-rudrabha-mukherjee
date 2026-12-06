@@ -1,7 +1,7 @@
 <!-- SPDX-FileCopyrightText: 2026 Rudrabha Mukherjee -->
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 <p align="center">
-  <a href="https://rudrabha.com/" title="Rudrabha Mukherjee's website"><img alt="Organic Visibility Audit by Rudrabha Mukherjee: free and open source audit skill for search and AI visibility. Portrait of Rudrabha Mukherjee, a QR code that opens this repository, and his website rudrabha.com." src="assets/organic-visibility-audit-by-rudrabha-mukherjee.png" width="960"></a>
+  <a href="#see-it-in-action" title="Watch the three short demos"><img alt="Organic Visibility Audit by Rudrabha Mukherjee. Animated title picture: an audit of example.com is typed, real scanner results appear one by one (three PASS, two WARN), then the totals of a scripts-only pass: PASS 17, WARN 10, FAIL 0, INFO 32. Portrait of Rudrabha Mukherjee on the right." src="assets/hero.svg" width="960"></a>
 </p>
 
 <h1 align="center">Rudrabha Mukherjee's Organic Visibility Audit</h1>
@@ -20,6 +20,7 @@
 </p>
 
 <p align="center">
+  <a href="#see-it-in-action"><b>See it in action</b></a> ·
   <a href="#start-in-three-steps"><b>Start in three steps</b></a> ·
   <a href="INSTALL-WITH-AI.md"><b>Install with your AI tool</b></a> ·
   <a href="#the-skill-files"><b>Skill files</b></a> ·
@@ -42,6 +43,18 @@
 > - **AI coding tools** (Claude Code, Codex, Gemini CLI, Antigravity): paste one line, and the tool does the rest:<br>
 >   `Install the Organic Visibility Audit skill from this repository: https://github.com/imrudrabha/organic-visibility-audit-rudrabha-mukherjee. Follow its INSTALL-WITH-AI.md.`
 > - **Chat apps** (the Claude, ChatGPT and Gemini apps) cannot install anything from a link. Download one zip from the [latest release](https://github.com/imrudrabha/organic-visibility-audit-rudrabha-mukherjee/releases/latest) and upload it in the app's Skills settings ([how](#start-in-three-steps)). For the Gemini app use the **gemini-app** zip, and finish with the **Create** button, or nothing is saved. The Gemini app edition has no scripts, so it works from pages and files you give it.
+
+## See it in action
+
+Three short clips, no sound. Every command, number and output line comes from a real run of package 1.11.11 on 6 December 2026 against `example.com`, a domain reserved for examples. Long file names are shortened with "…".
+
+<p align="center"><a href="assets/demo-1-check-install.gif" title="Open clip 1 on its own"><img alt="Clip 1, check the download, then install: sha256sum reports OK for all four zips, gh attestation verify succeeds for the claude zip and names the release workflow and tag, the zip is unpacked into ~/.claude/skills/, and the status check reports version 1.11.11 with core files matching their fingerprints." src="assets/demo-1-check-install.gif" width="880"></a></p>
+
+<p align="center"><a href="assets/demo-2-scan.gif" title="Open clip 2 on its own"><img alt="Clip 2, ask for an audit: the request for example.com is typed, the coverage plan finds 203 runnable factors, and the scanner's results appear: F138, F151, F038 and F092 PASS; F039 (no H1), F041 (no meta description) and F107 (sitemap.xml returns 404) WARN. Totals PASS 17, WARN 10, FAIL 0, INFO 32, with no AI tokens used." src="assets/demo-2-scan.gif" width="880"></a></p>
+
+<p align="center"><a href="assets/demo-3-coverage.gif" title="Open clip 3 on its own"><img alt="Clip 3, coverage is reported honestly: of 433 factors, 59 are labelled (13.6 percent), 27 auto-checked (6.2 percent) and 0 verified after a one-page, scripts-only pass. Verified needs a dated source, which the AI review adds; the 374 factors not yet assessed are listed, never hidden. Closing card with the project name and licences." src="assets/demo-3-coverage.gif" width="880"></a></p>
+
+The clips and the title picture are made by [tools/make_readme_media.py](tools/make_readme_media.py).
 
 ---
 
@@ -205,12 +218,6 @@ What this proves: the zip is the one this repository's release workflow built fr
 
 Read-only requests. Private addresses are refused, personal data is masked, and rankings are never promised. Details: [how it works](docs/architecture.md).
 
-## See it in action
-
-<p align="center"><a href="assets/walkthrough.gif" title="Open the walkthrough picture on its own"><img alt="Silent walkthrough in five steps: check the download, install, ask an AI tool for an audit of example.com, the scripts plan the checks and scan the page, and coverage is reported honestly (433 factors, 59 labelled, 28 auto-checked, 0 verified), then an excerpt of the findings." src="assets/walkthrough.gif" width="960"></a></p>
-
-A mock-up of one real session (42 seconds, no sound). Every number and output line comes from a real run of package 1.11.10 on 6 December 2026 against `example.com`, a domain reserved for examples; the steps are the same in later versions. The chat panel shows how an AI tool replies; its words are illustrative. The picture is made by [tools/make_walkthrough_gif.py](tools/make_walkthrough_gif.py).
-
 ## What you get
 
 <p align="center">
@@ -235,9 +242,14 @@ Give the skill a website address (or saved HTML, or a YouTube channel), and it a
 | Websites: AI answers (AEO, GEO) | AI crawler access, AI search controls, citations, content signals, llms.txt | included above |
 | YouTube | Search, recommendations, Shorts, metadata, chapters, captions, channel setup, policies, Google Search, Ask YouTube | 66 factors |
 
+<details>
+<summary><b>Where the factors come from</b> (official documentation, 311 source records)</summary>
+
 The factors were compiled mainly from **official documentation** (Google, Bing, Yandex, Brave, DuckDuckGo, Yahoo, YouTube and others) in the catalogue RM-SEO-001. The source register (`sources.csv`) has 311 records; 307 have a web address, all unique, and 4 are retired. Every row has an `authority` class: 279 official, 16 standard, 6 research, 4 secondary-vendor, 4 secondary-press and 2 community. Only official and standard pages may support a rule. Freshness checks and local notes use only pages on the official hosts list (`references/official-hosts.txt`).
 
 **Factor-to-source links.** Each YouTube factor links to its own official page, and those pages are in the source register too. In the website catalogue, the `source_refs` column links **273 of the 433 factors** (314 of the 474 rows, counting field checks) to the official or standard page whose subject is that factor. This is a topic-level link: it shows where to check, not that the page states the factor's exact wording. The other 160 factors have no linked page yet, mostly judgement factors with no single official page. Their cell is left empty rather than guessed (see the roadmap).
+
+</details>
 
 ## The skill files
 
@@ -250,7 +262,14 @@ The skill itself is in [`skills/`](skills/). There is one ready-to-use folder pe
 | Gemini (CLI, Antigravity) | [skills/gemini/.../SKILL.md](skills/gemini/organic-visibility-audit-rudrabha-mukherjee/SKILL.md) | [gemini zip (latest release)](https://github.com/imrudrabha/organic-visibility-audit-rudrabha-mukherjee/releases/latest) |
 | Gemini app | [skills/gemini-app/.../SKILL.md](skills/gemini-app/organic-visibility-audit-rudrabha-mukherjee/SKILL.md) | [gemini-app zip (latest release)](https://github.com/imrudrabha/organic-visibility-audit-rudrabha-mukherjee/releases/latest) |
 
-**Tested status (6 December 2026, package version 1.11.11):** package 1.11.11 adds a fourth zip, the **Gemini app edition** (`-gemini-app-`), and a silent walkthrough picture; the other three packages and the skill instructions are the same as 1.11.11 apart from the version number and the ChatGPT and Gemini platform notes. On 6 December 2026, from the verified 1.11.10 release zips: the **ChatGPT** zip uploaded unchanged in the ChatGPT web app on a personal paid account (Plugins > Skills > Add > Upload) and answered a test question with the right version and first steps; in the **Gemini app** (web) a reduced package with the same files as the new Gemini app edition saved and answered the same test question, and the 1.11.11 Gemini app zip itself saved and reported its version and edition correctly. Gemini's answers varied: in 2 of 4 test chats it said it could not open the skill; asking again in a new chat worked. The Gemini app refused to save the full package: tests showed that the scripts, the JSON files and the long licence and policy texts each made the save fail, so the Gemini app edition leaves them out and points to them. Earlier that day the author installed package 1.11.7 from the verified release zips into the Claude Code, Codex (`.agents`), Hermes Agent, Antigravity and GitHub Copilot (`~/.copilot/skills`) skill folders; the built-in status check passed in each. Update and rollback between 1.11.5 and 1.11.6 passed for the Claude, ChatGPT and Gemini packages, and Hermes Agent ran a full audit with 1.11.6 by itself in 9 minutes 13 seconds. On 5 December 2026 the owner installed the skill from the one-line link and ran full audits: package **1.11.3** in **Codex** and **Claude Code**, and package **1.11.4** in **Antigravity** (a checksum-only install, because `gh` could not run there) and in **Grok Build** (every check passed, including the signed build record). On 6 December 2026 package **1.11.5** installed from the link in **Hermes Agent** with every check passed and ran an audit. The **Microsoft Copilot** app on a free personal plan has no skill upload (Microsoft 365 Copilot Chat skills need Microsoft Copilot Premium). The GitHub Copilot copy is installed but not yet run, because the Copilot CLI is not installed. No 1.11.x package has been uploaded to the Claude app yet; the last was **1.10.8** (4 December 2026). The fingerprint check that runs after an install shows only that the files are unchanged; it is not an app test. Details: [known limitations](docs/known-limitations.md).
+**Tested status (6 December 2026, package version 1.11.11):** the ChatGPT zip uploaded unchanged in the ChatGPT web app, and the Gemini app edition saved in the Gemini app; both answered a test question correctly. Installs from the one-line link passed in Claude Code, Codex, Antigravity (checksum only), Grok Build and Hermes Agent. No 1.11.x package has been uploaded to the Claude app yet.
+
+<details>
+<summary><b>Full test history</b></summary>
+
+Package 1.11.11 adds a fourth zip, the **Gemini app edition** (`-gemini-app-`), and a silent walkthrough picture; the other three packages and the skill instructions are the same as 1.11.10 apart from the version number and the ChatGPT and Gemini platform notes. On 6 December 2026, from the verified 1.11.10 release zips: the **ChatGPT** zip uploaded unchanged in the ChatGPT web app on a personal paid account (Plugins > Skills > Add > Upload) and answered a test question with the right version and first steps; in the **Gemini app** (web) a reduced package with the same files as the new Gemini app edition saved and answered the same test question, and the 1.11.11 Gemini app zip itself saved and reported its version and edition correctly. Gemini's answers varied: in 2 of 4 test chats it said it could not open the skill; asking again in a new chat worked. The Gemini app refused to save the full package: tests showed that the scripts, the JSON files and the long licence and policy texts each made the save fail, so the Gemini app edition leaves them out and points to them. Earlier that day the author installed package 1.11.7 from the verified release zips into the Claude Code, Codex (`.agents`), Hermes Agent, Antigravity and GitHub Copilot (`~/.copilot/skills`) skill folders; the built-in status check passed in each. Update and rollback between 1.11.5 and 1.11.6 passed for the Claude, ChatGPT and Gemini packages, and Hermes Agent ran a full audit with 1.11.6 by itself in 9 minutes 13 seconds. On 5 December 2026 the owner installed the skill from the one-line link and ran full audits: package **1.11.3** in **Codex** and **Claude Code**, and package **1.11.4** in **Antigravity** (a checksum-only install, because `gh` could not run there) and in **Grok Build** (every check passed, including the signed build record). On 6 December 2026 package **1.11.5** installed from the link in **Hermes Agent** with every check passed and ran an audit. The **Microsoft Copilot** app on a free personal plan has no skill upload (Microsoft 365 Copilot Chat skills need Microsoft Copilot Premium). The GitHub Copilot copy is installed but not yet run, because the Copilot CLI is not installed. No 1.11.x package has been uploaded to the Claude app yet; the last was **1.10.8** (4 December 2026). The fingerprint check that runs after an install shows only that the files are unchanged; it is not an app test. Details: [known limitations](docs/known-limitations.md).
+
+</details>
 
 <details>
 <summary><b>What is inside every skill</b> (24 components; links go to the Claude copy, the Claude, ChatGPT and Gemini copies share the same files; the Gemini app edition leaves out the scripts, the JSON files and most policies)</summary>
