@@ -4,6 +4,7 @@
 """Build the README pictures: an animated title picture and three short demo clips.
 
   python tools/make_readme_media.py [--out-dir assets]
+  python tools/frame_clips.py            (then put the clips in the comic frame used by the README)
 
 Writes
   hero.svg                  animated title picture (about 12 seconds, loops). It plays in the
