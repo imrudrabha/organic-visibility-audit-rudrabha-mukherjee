@@ -63,7 +63,7 @@ Platform facts below were checked on official pages on 1 December 2026; the Gemi
   4. Wait until every file has loaded. Then click **Create** at the top to save. Leaving the page, or the back arrow, throws the upload away ("Leave without saving?").
   5. Check that the skill now appears under **Installed** on the Skills page.
   6. Invoke it with `@` and the skill name.
-  7. Scripts in the Gemini app run **without internet**, so give saved HTML.
+  7. This edition has **no scripts**: paste or upload the page source and response headers, and the skill reports those checks as labelled, not auto-checked. For the scripts, use Gemini CLI or Antigravity.
 - **Gemini CLI:** unzip into `.gemini/skills/` or `.agents/skills/` (workspace), or `~/.gemini/skills/` (user). Approve activation when asked. Google says Gemini CLI is being replaced by Antigravity; for unpaid and Google One users it was replaced by Antigravity CLI on 18 June 2026 (geminicli.com, read 6 December 2026). Antigravity CLI also reads `~/.gemini/skills/`.
 - **Antigravity** (app, CLI and IDE): unzip into `.agents/skills/` (one workspace) or `~/.gemini/config/skills/` (all workspaces); not `.gemini/skills/`. Re-checked on Google's Antigravity skills page on 5 December 2026. Tried by the author with 1.11.3 on 5 December 2026: the install by link stopped at the signed-build-record check because `gh` could not log in from Antigravity; from 1.11.4 that case gives a checksum-only install with a clear note; 1.11.4 then installed and ran a full audit there (5 December 2026).
 
