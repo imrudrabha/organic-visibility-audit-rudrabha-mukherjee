@@ -1,7 +1,7 @@
 <!-- SPDX-FileCopyrightText: 2026 Rudrabha Mukherjee -->
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 <p align="center">
-  <a href="#the-quick-guide-your-first-audit-in-three-levels" title="Start the quick guide"><img alt="Rudrabha Mukherjee's Organic Visibility Audit, version 1.11.12: an open skill for websites and YouTube. SEO, AEO, GEO and YouTube. Evidence first. Created by Rudrabha Mukherjee, with his portrait. Works with AI assistants that support Agent Skills. Evidence-based advice." src="assets/hero-cover.png" width="100%"></a>
+  <a href="#the-quick-guide-your-first-audit-in-three-levels" title="Start the quick guide"><img alt="Rudrabha Mukherjee's Organic Visibility Audit, version 1.11.12: an open agent skill for search and AI answers. SEO, AEO and GEO. Evidence first. Created by Rudrabha Mukherjee, with his portrait. Works with AI assistants that support Agent Skills." src="assets/hero-cover.png" width="100%"></a>
 </p>
 
 <h1 align="center">Rudrabha Mukherjee's Organic Visibility Audit</h1>
