@@ -25,6 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets" / "guide"
+PORTRAIT = (ROOT / "assets" / "rudrabha-mukherjee.png").as_uri()  # owner's portrait, not under the open licences
 REPO = "github.com/imrudrabha/organic-visibility-audit-rudrabha-mukherjee"
 
 INK, PAPER, RED, YEL, CYAN, GRN, ORG = "#121212", "#FFFBF0", "#E5383B", "#FFD000", "#1FB6FF", "#22B573", "#FF8A00"
@@ -108,7 +109,7 @@ body{{font-family:Bahnschrift,'Segoe UI',Arial,sans-serif;color:{INK};-webkit-fo
 
 
 def mast(right):
-    return (f'<div class="mast"><div class="logo">ORGANIC VISIBILITY AUDIT<small>BY RUDRABHA MUKHERJEE · VERSION 1.11.11</small></div>'
+    return (f'<div class="mast"><div class="logo">ORGANIC VISIBILITY AUDIT<small>BY RUDRABHA MUKHERJEE · VERSION 1.11.12</small></div>'
             f'<div class="lvl">{right}</div></div>')
 
 
@@ -153,7 +154,29 @@ def cell(n, title, text, color):
             f'<span class="h2" style="font-size:46px">{title}</span></div><div class="txt">{text}</div></div>')
 
 
+HERO = f"""
+<div class="mast"><div class="logo" style="font-size:30px;letter-spacing:3px">AN OPEN SKILL · WEBSITES AND YOUTUBE</div>
+ <div class="lvl">VERSION 1.11.12</div></div>
+<div class="pn ht" style="{lines(RED, '#F2545B', '78% 48%')};height:640px">
+ <div class="cap" style="position:absolute;top:-5px;left:-5px">Rudrabha Mukherjee's</div>
+ <div style="position:absolute;left:40px;top:86px;transform:rotate(-3deg);z-index:2">
+  <div class="title" style="font-size:132px;line-height:.98">Organic</div>
+  <div class="title w" style="font-size:132px;line-height:.98">Visibility</div>
+  <div class="title" style="font-size:132px;line-height:.98">Audit</div></div>
+ <div style="position:absolute;left:46px;bottom:34px;display:flex;gap:16px;z-index:2">
+  <span class="stamp" style="color:{INK};transform:rotate(-4deg)">SEO</span><span class="stamp" style="color:{INK};transform:rotate(3deg)">AEO</span>
+  <span class="stamp" style="color:{INK};transform:rotate(-2deg)">GEO</span><span class="stamp" style="color:{RED};transform:rotate(4deg)">YOUTUBE</span></div>
+ <div style="position:absolute;right:70px;top:120px;width:340px;height:340px;border-radius:50%;background:{YEL};border:10px solid {INK};
+  box-shadow:14px 14px 0 {INK};display:grid;place-items:center;z-index:3">
+  <img src="{PORTRAIT}" style="width:290px;height:290px;border-radius:50%;border:8px solid {INK}"></div>
+ <div style="position:absolute;right:44px;top:486px;transform:rotate(2deg);z-index:3"><span class="cap" style="background:#fff;font-size:28px">Created by Rudrabha Mukherjee</span></div>
+ <div style="position:absolute;right:6px;top:14px;z-index:4">{burst('EVIDENCE,<br>NOT GUESSES!', 250, 170, YEL, 36)}</div>
+</div>
+<div class="strip" style="text-align:center"><b>FOR</b> Claude · ChatGPT · Codex · Gemini · Antigravity <b style="margin-left:14px">·</b> No ranking promises.</div>"""
+
+
 PAGES = {
+    "hero-cover": HERO,
     "guide-0-cover": mast("ISSUE #1") + f"""
 <div class="pn ht" style="{lines(RED, '#F2545B', '72% 48%')};height:640px">
  <div class="cap" style="position:absolute;top:-5px;left:-5px">YOUR FIRST AUDIT · IN THREE LEVELS</div>
@@ -182,7 +205,7 @@ PAGES = {
   <div class="cap" style="position:absolute;top:-5px;left:-5px">Step 2 · Your AI checks every file</div>
   <div class="bal r"><span class="who">YOUR AI:</span>
    <div class="ck"><b>✓</b>Checksum OK</div><div class="ck"><b>✓</b>Signed build record OK</div>
-   <div class="ck"><b>✓</b>Version 1.11.11 installed</div></div></div>
+   <div class="ck"><b>✓</b>Version 1.11.12 installed</div></div></div>
  <div class="pn ht" style="flex:1;{lines(YEL, '#FFE15A')};display:grid;place-items:center">
   {burst('INSTALLED!', 400, 300, '#fff', 66, RED)}</div>
 </div>
@@ -309,9 +332,10 @@ def main():
         src = work / f"{name}.html"
         src.write_text(page, encoding="utf-8")
         if exe:
-            render(exe, src, OUT / f"{name}.png", w, h, work / "profile")
-            crop(OUT / f"{name}.png")
-            print("wrote", (OUT / f"{name}.png").relative_to(ROOT))
+            dest = (ROOT / "assets" if name == "hero-cover" else OUT) / f"{name}.png"
+            render(exe, src, dest, w, h, work / "profile")
+            crop(dest)
+            print("wrote", dest.relative_to(ROOT))
     if not only_html:
         shutil.rmtree(work, ignore_errors=True)
 

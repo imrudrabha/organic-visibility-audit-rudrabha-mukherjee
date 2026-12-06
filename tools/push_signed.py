@@ -27,7 +27,7 @@ import subprocess
 import sys
 import tempfile
 
-CHUNK_BYTES = 8 * 1024 * 1024  # base64 bytes per commit; larger changes are split
+CHUNK_BYTES = 2 * 1024 * 1024  # base64 bytes per commit; larger changes are split (8 MB timed out with HTTP 499 on 6 Dec 2026)
 MUTATION = ("mutation($i:CreateCommitOnBranchInput!){createCommitOnBranch(input:$i)"
             "{commit{oid}}}")
 
