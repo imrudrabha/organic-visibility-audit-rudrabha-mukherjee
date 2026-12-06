@@ -12,6 +12,7 @@ All notable changes to Rudrabha Mukherjee's Organic Visibility Audit. The detail
 
 README pictures (published before this version, with no package change):
 
+- **Documentation matches the app tests:** the known-limitations page now gives the dated app-test results (it still said ChatGPT and the Gemini app were untested), and the install guide and guide page say that the Gemini app edition has no scripts.
 - **Cleaner title picture:** "Evidence first" appears once (the burst); the masthead reads "An open agent skill · Search and AI answers" and the stamps show SEO, AEO and GEO. YouTube coverage is described in the text below the picture.
 - **One look from top to bottom:** the demo clips and the install clips sit in the same comic frame as the guide (`tools/frame_clips.py`; the screens inside are unchanged), and the report illustration is a comic card. A layout check (`tools/make_readme_pages.py --check`) confirms that all text stays inside its balloon, burst or panel.
 - **Positive, tool-neutral wording:** the title picture, the guide and the cards speak of AI assistants that support Agent Skills, the open skill format, instead of naming single products; tool names stay in the install steps. Rules are stated positively ("audit sites you own or have permission to audit", "honest, evidence-based advice"); the disclaimer keeps its plain legal wording.

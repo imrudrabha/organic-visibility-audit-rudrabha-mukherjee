@@ -153,7 +153,7 @@
       steps: ["Download the zip whose name contains <code>-claude-</code> (latest release on the Releases page).", "In Claude, open <b>Customize &gt; Skills</b> and upload the zip.", "Make sure code execution is on."] },
     "chatgpt": { auto: false, note: "ChatGPT cannot write files by itself. You upload one zip. Skills need a workspace where they are enabled.", invoke: "In ChatGPT, start with @" + NAME + ".",
       steps: ["Download the zip whose name contains <code>-chatgpt-</code>.", "In ChatGPT, open <b>Plugins &gt; Skills</b> and upload the zip.", "Start it with <code>@" + NAME + "</code>."] },
-    "gemini-app": { auto: false, note: "The Gemini app cannot write files by itself. You upload one zip. Scripts there run without internet.", invoke: "In the Gemini app, give a saved HTML page, because its scripts have no internet.",
+    "gemini-app": { auto: false, note: "The Gemini app cannot write files by itself. You upload the Gemini app edition zip, which has no scripts.", invoke: "In the Gemini app, paste or upload the page source and headers; for the scripts, use Gemini CLI or Antigravity.",
       steps: ["Download the zip whose name contains <code>-gemini-</code>.", "In Gemini, open <b>Customize &gt; Skills</b> and upload the zip.", "Start it with <code>/</code> and the skill name."] }
   };
   function $(id) { return document.getElementById(id); }
