@@ -12,6 +12,9 @@ All notable changes to Rudrabha Mukherjee's Organic Visibility Audit. The detail
 
 README pictures (published before this version, with no package change):
 
+- **One look from top to bottom:** the demo clips and the install clips sit in the same comic frame as the guide (`tools/frame_clips.py`; the screens inside are unchanged), and the report illustration is a comic card. A layout check (`tools/make_readme_pages.py --check`) confirms that all text stays inside its balloon, burst or panel.
+- **Positive, tool-neutral wording:** the title picture, the guide and the cards speak of AI assistants that support Agent Skills, the open skill format, instead of naming single products; tool names stay in the install steps. Rules are stated positively ("audit sites you own or have permission to audit", "honest, evidence-based advice"); the disclaimer keeps its plain legal wording.
+
 - **Title picture:** an animated title picture (`assets/hero.svg`) at the top of the README: an audit of example.com is typed and real scanner results appear, beside the author's portrait. People who ask their system for less motion see the finished picture.
 - **Three short demo clips** replace the 42-second walkthrough: check and install, scan, and coverage. Each is about 12 seconds and under 100 KB, with large text, and every line comes from a real run of package 1.11.11 on example.com. Made by `tools/make_readme_media.py`, which replaces `tools/make_walkthrough_gif.py`.
 - **Signed commits:** a maintainer tool, `tools/push_signed.py`, sends each update through GitHub's API so that GitHub signs the commits; the main branch now requires signed commits.
