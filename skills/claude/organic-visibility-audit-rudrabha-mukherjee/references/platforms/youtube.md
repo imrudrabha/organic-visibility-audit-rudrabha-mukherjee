@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Video platform module: YouTube
 
-Module version 1.0.0 (skill version 1.11.8). Built on 1 December 2026 from official YouTube and Google pages only. Every factor in `youtube-factors.csv` has its official source URL, and each of those pages is also listed in `../sources.csv`.
+Module version 1.0.0 (skill version 1.11.9). Built on 1 December 2026 from official YouTube and Google pages only. Every factor in `youtube-factors.csv` has its official source URL, and each of those pages is also listed in `../sources.csv`.
 
 ## 1. What this module audits
 

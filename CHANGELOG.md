@@ -4,6 +4,13 @@
 
 All notable changes to Rudrabha Mukherjee's Organic Visibility Audit. The detailed record, with update rules, learnings and the audit log, is in [shared/records/](shared/records/CHANGELOG.md).
 
+## 1.11.9 (6 December 2026)
+
+Safer secure connections. The skill instructions are unchanged apart from the version number.
+
+- **TLS 1.2 or newer only:** the scanner's secure connections now refuse the old TLS 1.0 and 1.1 on every computer. Current Python already did this by default; the rule is now written in the code and checked by a new test. Found by automatic code scanning (CodeQL), which now runs on this repository.
+- **Repository safety:** automatic code scanning, Dependabot security updates and required signed commits on the main branch are now switched on.
+
 ## 1.11.8 (6 December 2026)
 
 Credit line and install notes. The scripts and skill instructions are unchanged apart from the version number.

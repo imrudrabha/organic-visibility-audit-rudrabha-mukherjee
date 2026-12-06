@@ -62,7 +62,7 @@ def api(method, params):
     # The key goes in a request header, not in the address, so it cannot appear in logged URLs.
     # Ignore proxy environment variables (consistent with seo_scan.py) so a proxy cannot intercept the key.
     req = urllib.request.Request(API + method + "?" + urllib.parse.urlencode(params),
-                                 headers={"User-Agent": "organic-visibility-audit-rudrabha-mukherjee/1.11.8 video platform module", "x-goog-api-key": key})
+                                 headers={"User-Agent": "organic-visibility-audit-rudrabha-mukherjee/1.11.9 video platform module", "x-goog-api-key": key})
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirect())
     try:
         with opener.open(req, timeout=20) as r:

@@ -547,5 +547,14 @@ class LlmsTxt(unittest.TestCase):
             self.assertTrue(any(part in r["url"] for r in cited), part)
 
 
+class TlsFloor(unittest.TestCase):
+    """Code scanning (6 Dec 2026): the HTTPS context must refuse TLS 1.0 and 1.1 on every machine."""
+    def test_minimum_tls_1_2(self):
+        import ssl
+        self.assertGreaterEqual(s._CTX.minimum_version, ssl.TLSVersion.TLSv1_2)
+        self.assertTrue(s._CTX.check_hostname)
+        self.assertEqual(s._CTX.verify_mode, ssl.CERT_REQUIRED)
+
+
 if __name__ == "__main__":
     unittest.main()
