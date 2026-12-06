@@ -4,6 +4,13 @@
 
 All notable changes to Rudrabha Mukherjee's Organic Visibility Audit. The detailed record, with update rules, learnings and the audit log, is in [shared/records/](shared/records/CHANGELOG.md).
 
+## 1.11.8 (6 December 2026)
+
+Credit line and install notes. The scripts and skill instructions are unchanged apart from the version number.
+
+- **Credit line at the end of the README:** "Conceived, designed and owned by Rudrabha Mukherjee, and built with modern software tools and technologies", followed by "Every claim is checked against the code, and every release is tested automatically and can be independently verified."
+- **Tested status:** package 1.11.7 installed from the verified release zips into Claude Code, Codex, Hermes Agent, Antigravity and the GitHub Copilot personal skills folder (status check passed in each). The Gemini app (web) loads the package but does not save it; the Microsoft Copilot app needs a paid plan for skills.
+
 ## 1.11.7 (6 December 2026)
 
 Formal look, security page and documents. The scripts and skill instructions are unchanged apart from the version number.

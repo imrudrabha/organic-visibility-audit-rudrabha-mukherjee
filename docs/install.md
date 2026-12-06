@@ -24,15 +24,15 @@ The unpacked skills are in `skills/claude/`, `skills/chatgpt/` and `skills/gemin
 
 | File | Platform |
 |---|---|
-| `organic-visibility-audit-rudrabha-mukherjee-claude-v1.11.7.zip` | Claude |
-| `organic-visibility-audit-rudrabha-mukherjee-chatgpt-v1.11.7.zip` | ChatGPT and Codex (includes `agents/openai.yaml`) |
-| `organic-visibility-audit-rudrabha-mukherjee-gemini-v1.11.7.zip` | Gemini |
+| `organic-visibility-audit-rudrabha-mukherjee-claude-v1.11.8.zip` | Claude |
+| `organic-visibility-audit-rudrabha-mukherjee-chatgpt-v1.11.8.zip` | ChatGPT and Codex (includes `agents/openai.yaml`) |
+| `organic-visibility-audit-rudrabha-mukherjee-gemini-v1.11.8.zip` | Gemini |
 
 All three share the same core. Only the platform notes in `SKILL.md` differ.
 
 Platform facts below were checked on official pages on 1 December 2026; the Gemini app's `@`, Antigravity, Grok Build and Perplexity Computer on 3 December 2026; the Gemini app's upload steps on 6 December 2026. They change often, so check the platform's own help pages if something differs.
 
-**Tested status (6 December 2026, package version 1.11.7):** package 1.11.7 changes only documents, pictures and policy text; its scripts and skill instructions are the same as 1.11.6 apart from the version number. On 6 December 2026 the author installed package 1.11.6 from the verified release zips into the Claude Code, Codex (`.agents`) and Hermes Agent skill folders, and tested update and rollback between 1.11.5 and 1.11.6 for all three packages (all passed). Hermes Agent ran a full audit with 1.11.6 in 9 minutes 13 seconds. Installed from the one-line link and used for full audits on 5 December 2026: package 1.11.3 in Codex and Claude Code, package 1.11.4 in Antigravity (checksum-only, because `gh` could not run there). Package 1.11.4 also installed from the link in Grok Build, with every check passed (including the signed build record). Package 1.11.5 installed from the link in Hermes Agent on 6 December 2026, with every check passed, and ran an audit. The Gemini app cannot install from a link; an upload of 1.11.4 there loaded every file but was not saved (the final Create click was missed), so it is still untested. No 1.11.x package has been uploaded to a hosted chat app yet; the last was 1.10.8 in the Claude app (4 December 2026). The ChatGPT app refused 1.10.8 (fixed in 1.10.9; no later install recorded). Gemini CLI and Copilot have not been tested. See [known limitations](known-limitations.md).
+**Tested status (6 December 2026, package version 1.11.8):** package 1.11.8 changes only the README credit line and these notes; its scripts and skill instructions are the same as 1.11.7 apart from the version number. On 6 December 2026 the author installed package 1.11.7 from the verified release zips (checksums and signed build records checked) into the Claude Code, Codex (`.agents`), Hermes Agent, Antigravity and GitHub Copilot (`~/.copilot/skills`) skill folders; the built-in status check passed in each, and the `local` folder was kept. Earlier that day, update and rollback between 1.11.5 and 1.11.6 passed for the Claude, ChatGPT and Gemini packages, and Hermes Agent ran a full audit with 1.11.6 by itself in 9 minutes 13 seconds. On 5 December 2026 the owner installed the skill from the one-line link and ran full audits: package **1.11.3** in **Codex** and **Claude Code**, and package **1.11.4** in **Antigravity** (a checksum-only install, because `gh` could not run there) and in **Grok Build** (every check passed, including the signed build record). On 6 December 2026 package **1.11.5** installed from the link in **Hermes Agent** with every check passed and ran an audit. **Gemini app (web, 6 December 2026):** the 1.11.7 Gemini zip loads every file, but the final save fails ("Sorry, we can't save your skill"). It also failed without the two `.json` files and without the three files over 100 KB; `SKILL.md` on its own saved. So a full Gemini app install does not work yet. The **Microsoft Copilot** app on a free personal plan has no skill upload (Microsoft 365 Copilot Chat skills need Microsoft Copilot Premium). The GitHub Copilot copy is installed but not yet run, because the Copilot CLI is not installed. No 1.11.x package has been uploaded to the Claude app yet; the last was **1.10.8** (4 December 2026). ChatGPT skill uploads are limited to Business, Enterprise, Healthcare and Edu workspaces; the ChatGPT app refused 1.10.8 (a header problem, fixed in 1.10.9) and no later ChatGPT install is recorded. The fingerprint check that runs after an install shows only that the files are unchanged; it is not an app test. Details: [known limitations](known-limitations.md).
 
 ## Claude
 
@@ -82,7 +82,7 @@ The optional freshness check (it asks before using the network) can run in Claud
 
 ## Check it works
 
-Ask the assistant: *"Which skill audits organic visibility, and what is its version?"* It should name **organic-visibility-audit-rudrabha-mukherjee**, version **1.11.7**.
+Ask the assistant: *"Which skill audits organic visibility, and what is its version?"* It should name **organic-visibility-audit-rudrabha-mukherjee**, version **1.11.8**.
 
 ## Build the zips yourself
 

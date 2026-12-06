@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md" title="See what changed in each version"><img alt="Version" src="https://img.shields.io/badge/version-1.11.7-334155?style=flat-square"></a>
+  <a href="CHANGELOG.md" title="See what changed in each version"><img alt="Version" src="https://img.shields.io/badge/version-1.11.8-334155?style=flat-square"></a>
   <a href="LICENSES/Apache-2.0.txt" title="Read the Apache-2.0 licence"><img alt="Code licence Apache-2.0" src="https://img.shields.io/badge/code-Apache--2.0-334155?style=flat-square"></a>
   <a href="LICENSES/CC-BY-4.0.txt" title="Read the CC BY 4.0 licence"><img alt="Documents licence CC BY 4.0" src="https://img.shields.io/badge/docs-CC%20BY%204.0-334155?style=flat-square"></a>
   <a href="#check-a-download" title="How to check a download"><img alt="Releases with SHA-256 lists and signed build records" src="https://img.shields.io/badge/releases-checksums%20%2B%20attestations-334155?style=flat-square"></a>
@@ -176,7 +176,7 @@ Each release is built from its version tag by the [release workflow](.github/wor
 1. **Checksum.** Compute the SHA-256 of the zip and compare it with its line in `SHA256SUMS.txt` from the same release. They must be equal.
    - Windows (PowerShell): `Get-FileHash <zip> -Algorithm SHA256`
    - macOS: `shasum -a 256 <zip>`; Linux: `sha256sum <zip>`
-2. **Signed build record** (needs the [GitHub CLI](https://cli.github.com/)). Put the release's version in place of `<version>`, for example `v1.11.7`:
+2. **Signed build record** (needs the [GitHub CLI](https://cli.github.com/)). Put the release's version in place of `<version>`, for example `v1.11.8`:
 
 ```text
 gh attestation verify <zip> --repo imrudrabha/organic-visibility-audit-rudrabha-mukherjee --signer-workflow imrudrabha/organic-visibility-audit-rudrabha-mukherjee/.github/workflows/release.yml --source-ref refs/tags/<version> --deny-self-hosted-runners
@@ -243,7 +243,7 @@ The skill itself is in [`skills/`](skills/). There is one ready-to-use folder pe
 | ChatGPT / Codex | [skills/chatgpt/.../SKILL.md](skills/chatgpt/organic-visibility-audit-rudrabha-mukherjee/SKILL.md) (+ [agents/openai.yaml](skills/chatgpt/organic-visibility-audit-rudrabha-mukherjee/agents/openai.yaml)) | [chatgpt zip (latest release)](https://github.com/imrudrabha/organic-visibility-audit-rudrabha-mukherjee/releases/latest) |
 | Gemini | [skills/gemini/.../SKILL.md](skills/gemini/organic-visibility-audit-rudrabha-mukherjee/SKILL.md) | [gemini zip (latest release)](https://github.com/imrudrabha/organic-visibility-audit-rudrabha-mukherjee/releases/latest) |
 
-**Tested status (6 December 2026, package version 1.11.7):** package 1.11.7 changes only documents, pictures and policy text; its scripts and skill instructions are the same as 1.11.6 apart from the version number. On 6 December 2026 the author installed package 1.11.6 from the verified release zips into the Claude Code, Codex (`.agents`) and Hermes Agent skill folders, and tested update and rollback between 1.11.5 and 1.11.6 for the Claude, ChatGPT and Gemini packages (all passed; the `local` folder was kept). Hermes Agent then ran a full audit with 1.11.6 by itself in 9 minutes 13 seconds. On 5 December 2026 the owner installed the skill from the one-line link and ran full audits: package **1.11.3** in **Codex** and **Claude Code**, and package **1.11.4** in **Antigravity** (a checksum-only install, because `gh` could not run there) and in **Grok Build** (every check passed, including the signed build record). On 6 December 2026 package **1.11.5** installed from the link in **Hermes Agent** with every check passed and ran an audit. The **Gemini app** cannot install from a link. On 5 December 2026 the owner uploaded package 1.11.4 as a folder in the Gemini app on Windows: every file loaded, but the skill was not saved because the final **Create** click was missed, so a Gemini app install is still untested. No 1.11.x package has been uploaded to a hosted chat app yet; the last was **1.10.8** in the Claude app (4 December 2026). The ChatGPT app refused 1.10.8 (a header problem, fixed in 1.10.9); no later ChatGPT install is recorded. The fingerprint check that runs after an install shows only that the files are unchanged; it is not an app test. Details: [known limitations](docs/known-limitations.md).
+**Tested status (6 December 2026, package version 1.11.8):** package 1.11.8 changes only the README credit line and these notes; its scripts and skill instructions are the same as 1.11.7 apart from the version number. On 6 December 2026 the author installed package 1.11.7 from the verified release zips (checksums and signed build records checked) into the Claude Code, Codex (`.agents`), Hermes Agent, Antigravity and GitHub Copilot (`~/.copilot/skills`) skill folders; the built-in status check passed in each, and the `local` folder was kept. Earlier that day, update and rollback between 1.11.5 and 1.11.6 passed for the Claude, ChatGPT and Gemini packages, and Hermes Agent ran a full audit with 1.11.6 by itself in 9 minutes 13 seconds. On 5 December 2026 the owner installed the skill from the one-line link and ran full audits: package **1.11.3** in **Codex** and **Claude Code**, and package **1.11.4** in **Antigravity** (a checksum-only install, because `gh` could not run there) and in **Grok Build** (every check passed, including the signed build record). On 6 December 2026 package **1.11.5** installed from the link in **Hermes Agent** with every check passed and ran an audit. **Gemini app (web, 6 December 2026):** the 1.11.7 Gemini zip loads every file, but the final save fails ("Sorry, we can't save your skill"). It also failed without the two `.json` files and without the three files over 100 KB; `SKILL.md` on its own saved. So a full Gemini app install does not work yet. The **Microsoft Copilot** app on a free personal plan has no skill upload (Microsoft 365 Copilot Chat skills need Microsoft Copilot Premium). The GitHub Copilot copy is installed but not yet run, because the Copilot CLI is not installed. No 1.11.x package has been uploaded to the Claude app yet; the last was **1.10.8** (4 December 2026). ChatGPT skill uploads are limited to Business, Enterprise, Healthcare and Edu workspaces; the ChatGPT app refused 1.10.8 (a header problem, fixed in 1.10.9) and no later ChatGPT install is recorded. The fingerprint check that runs after an install shows only that the files are unchanged; it is not an app test. Details: [known limitations](docs/known-limitations.md).
 
 <details>
 <summary><b>What is inside every skill</b> (24 components; links go to the Claude copy, and the three copies share the same files)</summary>
@@ -325,7 +325,7 @@ The single source for all three is [`shared/`](shared/) plus [`tools/SKILL.templ
 
 </details>
 
-## Scope (version 1.11.7)
+## Scope (version 1.11.8)
 
 Covered: **websites** in web search and AI answer engines, and **YouTube**. Not yet covered: Instagram, X, LinkedIn, Pinterest and app stores. These are reported as out of scope, never guessed. See the [roadmap](docs/roadmap.md).
 
@@ -348,7 +348,7 @@ Open, **not** public domain. SPDX: `Apache-2.0 AND CC-BY-4.0`. Short overview: [
 
 Use GitHub's **Cite this repository** button, or:
 
-> Mukherjee, Rudrabha (2026). *Rudrabha Mukherjee's Organic Visibility Audit*, version 1.11.7. Code: Apache-2.0. Documents: CC BY 4.0.
+> Mukherjee, Rudrabha (2026). *Rudrabha Mukherjee's Organic Visibility Audit*, version 1.11.8. Code: Apache-2.0. Documents: CC BY 4.0.
 
 ## Disclaimer
 
@@ -356,4 +356,4 @@ No ranking guarantee. Not made, approved or endorsed by Google, Microsoft, YouTu
 
 ---
 
-<p align="center">Conceived, designed and owned by <b>Rudrabha Mukherjee</b>.</p>
+<p align="center">Conceived, designed and owned by <b>Rudrabha Mukherjee</b>, and built with modern software tools and technologies.<br>Every claim is checked against the code, and every release is tested automatically and can be independently verified.</p>

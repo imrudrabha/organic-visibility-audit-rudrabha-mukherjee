@@ -7,8 +7,8 @@
 | Title | Rudrabha Mukherjee's Organic Visibility Audit |
 | Purpose | End-to-end, evidence-based organic visibility audit (SEO, AEO, GEO) of any website from a catalogue of 433 factors and 41 field checks, for Claude, ChatGPT and Gemini |
 | Document ID | organic-visibility-audit-rudrabha-mukherjee |
-| Current version | 1.11.7 |
-| Status | v1.11.7 (6 December 2026): formal project card and pages; security page without a reporting channel. See AUDIT-LOG.md |
+| Current version | 1.11.8 |
+| Status | v1.11.8 (6 December 2026): credit line in the README and install notes. See AUDIT-LOG.md |
 | Created | 1 December 2026 |
 | Last updated | 6 December 2026 |
 | Conceived, designed and owned by | Rudrabha Mukherjee |
@@ -21,6 +21,7 @@
 
 | Version | Date (IST) | Summary |
 |---|---|---|
+| 1.11.8 | 6 Dec 2026 | Credit line at the end of the README; tested status after installing 1.11.7 in five tools; Gemini app save limitation noted |
 | 1.11.7 | 6 Dec 2026 | Formal project card (portrait, QR code, website) and plainer pages; portrait in the documentation header; security page without a reporting channel, security kept by automatic checks |
 | 1.11.6 | 6 Dec 2026 | Gemini app install steps (finish with Create; zip or folder); speed rules and `coverage_check.py show`; Hermes Agent in the install guides |
 | 1.11.5 | 5 Dec 2026 | Fewer false alarms: Cloudflare e-mail protection link not fetched or called broken; language versions in separate lang elements kept apart and explained in F039; blind-spot register B20 names both |
@@ -33,6 +34,13 @@
 Versions 1.0.0 to 1.10.13 (1 to 4 December 2026) are the development history before the first public edition. It is kept privately; its user-facing changes are summarised at the end of the changelog below.
 
 ## Changelog
+
+### 1.11.8 (6 December 2026)
+
+Credit line and install notes. The scripts and skill instructions are unchanged apart from the version number.
+
+- **Credit line at the end of the README:** "Conceived, designed and owned by Rudrabha Mukherjee, and built with modern software tools and technologies", followed by "Every claim is checked against the code, and every release is tested automatically and can be independently verified."
+- **Tested status:** package 1.11.7 installed from the verified release zips into Claude Code, Codex, Hermes Agent, Antigravity and the GitHub Copilot personal skills folder (status check passed in each). The Gemini app (web) loads the package but does not save it; the Microsoft Copilot app needs a paid plan for skills.
 
 ### 1.11.7 (6 December 2026)
 
