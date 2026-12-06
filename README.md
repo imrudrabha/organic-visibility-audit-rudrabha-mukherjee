@@ -150,6 +150,19 @@ Check the zip first ([Check a download](#check-a-download)). Details and platfor
 </details>
 
 <details>
+<summary><b>Watch the install in six tools</b> (short clips)</summary>
+
+These are <b>re-created screens</b>, not screen recordings: each clip says so at the bottom. The menu paths come from the apps' own help pages and our tests on 6 December 2026, and the commands and results in the terminal clips are copied from a real install of package 1.11.11. The Claude app clip follows Anthropic's help page only: no 1.11.x package has been uploaded to the Claude app yet. Menus can change; [docs/install.md](docs/install.md) has the current steps.
+
+<table>
+<tr><td align="center" width="50%"><b>ChatGPT</b><br><a href="assets/install-chatgpt.gif" title="Open the ChatGPT install clip on its own"><img alt="ChatGPT install clip, re-created screen: download the -chatgpt- zip from the v1.11.11 release, open Plugins, Skills, Add, Upload from your computer, choose the zip, see the skill in the list, then start a new chat with @organic-visibility-audit-rudrabha-mukherjee audit https://example.org." src="assets/install-chatgpt.gif" width="420"></a></td><td align="center" width="50%"><b>Claude app</b><br><a href="assets/install-claude-app.gif" title="Open the Claude app install clip on its own"><img alt="Claude app install clip, re-created screen: download the -claude- zip, open Customize, Skills, then + , Create skill, Upload a skill, choose the zip, see the skill switched on, then ask: Audit the organic visibility of https://example.org. Code execution must be on in Settings, Capabilities." src="assets/install-claude-app.gif" width="420"></a></td></tr>
+<tr><td align="center" width="50%"><b>Gemini app</b><br><a href="assets/install-gemini-app.gif" title="Open the Gemini app install clip on its own"><img alt="Gemini app install clip, re-created screen: download the -gemini-app- zip, open Customize, Skills, Create, Upload, choose the zip, wait for the files (SKILL.md, policies and references), click Create at the top to save, and see the skill marked Installed." src="assets/install-gemini-app.gif" width="420"></a></td><td align="center" width="50%"><b>Claude Code</b><br><a href="assets/install-claude-code.gif" title="Open the Claude Code install clip on its own"><img alt="Claude Code install clip, re-created screen: the one-line install request is typed; Claude Code reads INSTALL-WITH-AI.md, downloads the -claude- zip and SHA256SUMS.txt, sha256sum reports OK, gh attestation verify succeeds, the status check reports version 1.11.11 with core files matching their fingerprints, and the skill is installed in ~/.claude/skills/." src="assets/install-claude-code.gif" width="420"></a></td></tr>
+<tr><td align="center" width="50%"><b>Codex CLI</b><br><a href="assets/install-codex-cli.gif" title="Open the Codex CLI install clip on its own"><img alt="Codex CLI install clip, re-created screen: the one-line install request is typed; Codex downloads the -chatgpt- zip, checks the checksum and the signed build record, runs the status check (version 1.11.11, core files match) and installs into ~/.agents/skills/; invoke with $organic-visibility-audit-rudrabha-mukherjee or /skills." src="assets/install-codex-cli.gif" width="420"></a></td><td align="center" width="50%"><b>Gemini CLI</b><br><a href="assets/install-gemini-cli.gif" title="Open the Gemini CLI install clip on its own"><img alt="Gemini CLI install clip, re-created screen: the one-line install request is typed; Gemini CLI downloads the -gemini- zip, checks the checksum and the signed build record, runs the status check (version 1.11.11, core files match) and installs into ~/.gemini/skills/ (Antigravity uses ~/.gemini/config/skills/)." src="assets/install-gemini-cli.gif" width="420"></a></td></tr>
+</table>
+
+</details>
+
+<details>
 <summary><b>More prompts to try</b></summary>
 
 ```text
