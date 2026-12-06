@@ -4,7 +4,13 @@
 
 All notable changes to Rudrabha Mukherjee's Organic Visibility Audit. The detailed record, with update rules, learnings and the audit log, is in [shared/records/](shared/records/CHANGELOG.md).
 
-## Unreleased: new README pictures (no package change)
+## 1.11.12 (6 December 2026)
+
+- **Skill packages, wording only:** the skill instructions and the scripts' help text no longer call the scripts "zero-token". The scripts call no AI model, but an audit still uses AI tokens. Nothing else in the packages changed.
+
+- **New title picture:** a still comic-cover picture (`assets/hero-cover.png`, made by `tools/make_readme_pages.py`) replaces the animated title picture at the top of the README, in the same style as the quick guide.
+
+README pictures (published before this version, with no package change):
 
 - **Title picture:** an animated title picture (`assets/hero.svg`) at the top of the README: an audit of example.com is typed and real scanner results appear, beside the author's portrait. People who ask their system for less motion see the finished picture.
 - **Three short demo clips** replace the 42-second walkthrough: check and install, scan, and coverage. Each is about 12 seconds and under 100 KB, with large text, and every line comes from a real run of package 1.11.11 on example.com. Made by `tools/make_readme_media.py`, which replaces `tools/make_walkthrough_gif.py`.

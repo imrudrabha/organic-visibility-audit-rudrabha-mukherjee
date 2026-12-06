@@ -38,7 +38,7 @@ SPDX-License-Identifier = "Apache-2.0 AND CC-BY-4.0"
 
 # The owner's portrait: not under the open licences
 [[annotations]]
-path = ["assets/rudrabha-mukherjee.png", "assets/organic-visibility-audit-by-rudrabha-mukherjee.png", "assets/docs-header-dark.svg", "assets/docs-header-light.svg", "assets/hero.svg"]
+path = ["assets/rudrabha-mukherjee.png", "assets/organic-visibility-audit-by-rudrabha-mukherjee.png", "assets/docs-header-dark.svg", "assets/docs-header-light.svg", "assets/hero.svg", "assets/hero-cover.png"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Rudrabha Mukherjee"
 SPDX-License-Identifier = "LicenseRef-Portrait-All-Rights-Reserved"
