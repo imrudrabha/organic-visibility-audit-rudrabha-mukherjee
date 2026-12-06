@@ -188,7 +188,7 @@ def clip_scan():
     c.type("cmd", "python scripts/coverage_check.py plan --have fetch --scope page")
     c.show("out", '{"tools_available": ["fetch", "html"], "runnable": 203, "blocked_count": 119}', 500)
     c.type("cmd", "python scripts/seo_scan.py --url https://example.com --crawl 1")
-    c.show("dim", "scan.json: 59 results, read-only requests, no AI tokens", 300)
+    c.show("dim", "scan.json: 59 results, read-only requests, no AI model in the scan", 300)
     for row in (("F138", "PASS", "status 200, final URL https://example.com"),
                 ("F151", "PASS", "0 redirect hops"),
                 ("F038", "PASS", 'title "Example Domain" (14 characters)'),
@@ -197,8 +197,7 @@ def clip_scan():
                 ("F107", "WARN", "sitemap.xml returns 404"),
                 ("F092", "PASS", "no search engine bots blocked")):
         c.show("row", row, 260)
-    c.show("sum", (("PASS 17   ", GREEN), ("WARN 10   ", AMBER), ("FAIL 0   ", RED), ("INFO 32", BLUE),
-                   ("      AI tokens used: 0", SOFT)), 200)
+    c.show("sum", (("PASS 17   ", GREEN), ("WARN 10   ", AMBER), ("FAIL 0   ", RED), ("INFO 32", BLUE)), 200)
     c.hold(3400)
     return c
 
@@ -348,7 +347,7 @@ def hero_svg(repo):
 <rect class="cover" x="130" y="310" width="340" height="28" fill="#0F1628"/>
 <g class="caret"><rect class="blink" x="132" y="315" width="10" height="20" fill="#E0A458"/></g>
 <line x1="110" y1="358" x2="750" y2="358" stroke="#1E293B"/>
-<text class="m" x="110" y="380" font-size="12" letter-spacing="1.5" fill="#64748B">REAL SCANNER RESULTS · READ-ONLY · NO AI TOKENS</text>
+<text class="m" x="110" y="380" font-size="12" letter-spacing="1.5" fill="#64748B">REAL SCANNER RESULTS · READ-ONLY · NO AI MODEL</text>
 {''.join(body)}
 <g class="sum"><line x1="110" y1="566" x2="750" y2="566" stroke="#1E293B"/>{summary}</g>
 </svg>

@@ -33,7 +33,7 @@
 ## The audit in brief
 
 1. You name a website, saved HTML or a YouTube channel.
-2. Scripts scan first, with no AI tokens.
+2. Scripts scan first. They call no AI model, so your AI reads only a short summary.
 3. The AI reviews only what scripts cannot check.
 4. The coverage check gives every factor a status.
 5. A report is written, with evidence for every finding. See [how it works](architecture.md).
