@@ -37,10 +37,10 @@ In short: give your AI tool the repository link; it installs and checks itself; 
 1. Install the skill for your assistant ([install guide](install.md)).
 2. Ask: *"Audit the organic visibility of https://example.org"*.
 3. The assistant:
-   - runs the zero-token scanner;
+   - runs the scanner (a plain script that calls no AI model);
    - checks the official guidance live, with dates;
    - reviews the content;
-   - gives every one of the 433 factors a status (labelled), and reports separately how many are verified with evidence. Typically the scanner labels 60 to 64 with zero AI tokens; the rest come from AI review, owner data, or are marked not verifiable;
+   - gives every one of the 433 factors a status (labelled), and reports separately how many are verified with evidence. Typically the scanner labels 60 to 64 without any AI model; the rest come from AI review, owner data, or are marked not verifiable;
    - writes a report: summary, Critical and High findings, root causes, myths checked, blind spots, sources.
 4. For a YouTube channel, ask: *"Audit the YouTube channel @handle"*. You will need your own free YouTube Data API key ([how](running-audits.md#youtube)).
 
@@ -49,7 +49,7 @@ In short: give your AI tool the repository link; it installs and checks itself; 
 You need Python 3.8 or newer. Nothing else.
 
 ```bash
-# Website evidence (zero AI tokens)
+# Website evidence (run by hand like this, no AI is involved at all)
 python shared/scripts/seo_scan.py --url https://example.org --crawl 10 --out scan.json
 
 # Which factors can run with your tools, cheapest first
