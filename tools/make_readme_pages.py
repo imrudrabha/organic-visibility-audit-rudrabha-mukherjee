@@ -156,7 +156,7 @@ def cell(n, title, text, color):
 
 
 HERO = f"""
-<div class="mast"><div class="logo" style="font-size:30px;letter-spacing:3px">AN OPEN SKILL · WEBSITES AND YOUTUBE</div>
+<div class="mast"><div class="logo" style="font-size:30px;letter-spacing:3px">AN OPEN AGENT SKILL · SEARCH AND AI ANSWERS</div>
  <div class="lvl">VERSION 1.11.12</div></div>
 <div class="pn ht" style="{lines(RED, '#F2545B', '78% 48%')};height:640px">
  <div class="cap" style="position:absolute;top:-5px;left:-5px">Rudrabha Mukherjee's</div>
@@ -166,14 +166,14 @@ HERO = f"""
   <div class="title" style="font-size:132px;line-height:.98">Audit</div></div>
  <div style="position:absolute;left:46px;bottom:34px;display:flex;gap:16px;z-index:2">
   <span class="stamp" style="color:{INK};transform:rotate(-4deg)">SEO</span><span class="stamp" style="color:{INK};transform:rotate(3deg)">AEO</span>
-  <span class="stamp" style="color:{INK};transform:rotate(-2deg)">GEO</span><span class="stamp" style="color:{RED};transform:rotate(4deg)">YOUTUBE</span></div>
+  <span class="stamp" style="color:{RED};transform:rotate(-2deg)">GEO</span></div>
  <div style="position:absolute;right:70px;top:120px;width:340px;height:340px;border-radius:50%;background:{YEL};border:10px solid {INK};
   box-shadow:14px 14px 0 {INK};display:grid;place-items:center;z-index:3">
   <img src="{PORTRAIT}" style="width:290px;height:290px;border-radius:50%;border:8px solid {INK}"></div>
  <div style="position:absolute;right:44px;top:486px;transform:rotate(2deg);z-index:3"><span class="cap" style="background:#fff;font-size:28px">Created by Rudrabha Mukherjee</span></div>
  <div style="position:absolute;right:6px;top:14px;z-index:4">{burst('EVIDENCE<br>FIRST!', 300, 215, YEL, 40)}</div>
 </div>
-<div class="strip" style="text-align:center;font-size:27px"><b>WORKS WITH</b> AI assistants that support Agent Skills <b style="margin-left:14px">·</b> Evidence-based advice.</div>"""
+<div class="strip" style="text-align:center;font-size:34px"><b>WORKS WITH</b> AI assistants that support Agent Skills</div>"""
 
 
 def report_row(status, color, text, meta):
