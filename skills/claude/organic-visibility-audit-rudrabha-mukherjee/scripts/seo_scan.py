@@ -32,7 +32,7 @@ import xml.parsers.expat as expat
 from html.parser import HTMLParser
 
 VERSION = "1.1.0"
-UA = "organic-visibility-audit-rudrabha-mukherjee/1.11.8 (polite; GET/HEAD only)"
+UA = "organic-visibility-audit-rudrabha-mukherjee/1.11.10 (polite; GET/HEAD only)"
 MAX_BYTES = 5 * 1024 * 1024
 TIMEOUT = 15          # seconds for each connect or read
 TOTAL_TIMEOUT = 30    # seconds for a whole request, including the body
@@ -423,6 +423,7 @@ class _PinnedHTTPS(_DeadlineMixin, http.client.HTTPSConnection):
 
 
 _CTX = ssl.create_default_context()
+_CTX.minimum_version = ssl.TLSVersion.TLSv1_2   # never accept the old TLS 1.0 or 1.1
 _last_request = [float("-inf")]   # time.monotonic() of the last request
 _SAFE_PATH = "/%:@!$&'()*+,;=-._~"
 _TIME_UP = "stopped: total time limit reached"
