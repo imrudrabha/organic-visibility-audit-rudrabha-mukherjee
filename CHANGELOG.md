@@ -9,6 +9,7 @@ All notable changes to Rudrabha Mukherjee's Organic Visibility Audit. The detail
 - **Title picture:** an animated title picture (`assets/hero.svg`) at the top of the README: an audit of example.com is typed and real scanner results appear, beside the author's portrait. People who ask their system for less motion see the finished picture.
 - **Three short demo clips** replace the 42-second walkthrough: check and install, scan, and coverage. Each is about 12 seconds and under 100 KB, with large text, and every line comes from a real run of package 1.11.11 on example.com. Made by `tools/make_readme_media.py`, which replaces `tools/make_walkthrough_gif.py`.
 - **Signed commits:** a maintainer tool, `tools/push_signed.py`, sends each update through GitHub's API so that GitHub signs the commits; the main branch now requires signed commits.
+- **Install clips for the chat apps:** two short clips in the README's upload section show the ChatGPT and Gemini app upload steps, with screens captured from the real apps on 6 December 2026 (`assets/install-chatgpt-app.gif`, `assets/install-gemini-app.gif`, about 300 KB each).
 - **Easier to scan:** the test history and the source details are folded into click-to-open sections, and a "See it in action" link is added at the top. The skill packages are unchanged.
 
 ## 1.11.11 (6 December 2026)

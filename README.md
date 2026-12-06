@@ -147,6 +147,12 @@ These apps cannot write files by themselves, so you upload one zip with a few cl
 
 Check the zip first ([Check a download](#check-a-download)). Details and platform limits: [docs/install.md](docs/install.md).
 
+The two clips below show these upload steps with screens captured from the real apps (6 December 2026). Menus can change; [docs/install.md](docs/install.md) has the current steps.
+
+<p align="center"><a href="assets/install-chatgpt-app.gif" title="Open the ChatGPT install clip on its own"><img alt="ChatGPT install clip: download the -chatgpt- zip from the release assets, open Plugins, Skills, Add, Upload from your computer, choose the zip and check that it shows as Installed, then ask in a new chat which skill audits organic visibility and what its version is." src="assets/install-chatgpt-app.gif" width="720"></a></p>
+
+<p align="center"><a href="assets/install-gemini-app.gif" title="Open the Gemini app install clip on its own"><img alt="Gemini app install clip: download the -gemini-app- zip and unzip it, open Customize, Skills, Create, Upload, choose the folder that holds SKILL.md, wait for the files, click Create at the top to save and check Installed, then ask in a new chat which skill audits organic visibility and what its version is." src="assets/install-gemini-app.gif" width="720"></a></p>
+
 </details>
 
 <details>

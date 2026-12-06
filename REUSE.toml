@@ -43,9 +43,9 @@ precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Rudrabha Mukherjee"
 SPDX-License-Identifier = "LicenseRef-Portrait-All-Rights-Reserved"
 
-# Demo clips (made by tools/make_readme_media.py)
+# Demo clips (made by tools/make_readme_media.py) and install clips (made for this project, 6 December 2026)
 [[annotations]]
-path = ["assets/demo-*.gif"]
+path = ["assets/demo-*.gif", "assets/install-*.gif"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Rudrabha Mukherjee"
 SPDX-License-Identifier = "CC-BY-4.0"
