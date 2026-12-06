@@ -8,6 +8,7 @@ Rows before 1.11.0 (1 to 4 December 2026) belong to the development history befo
 
 | Date (IST) | Version | Check | Result |
 |---|---|---|---|
+| 6 Dec 2026 | 1.11.12 (candidate) | Wording-only change; all four packages rebuilt; 245 tests; public clean copy | Not installed in apps: instructions differ from 1.11.11 only in wording |
 | 6 Dec 2026 | 1.11.11 (candidate) | Built Gemini app zip uploaded to the Gemini app (web); 245 tests; public clean copy and zips compared | Saved; in a new chat it reported version 1.11.11 and the Gemini app edition rules. In 2 of 4 test chats that day Gemini said it could not open the skill; asking again worked. Tests passed; public zips byte-identical |
 | 6 Dec 2026 | 1.11.10 (public) | Chat-app uploads from the verified release zips: ChatGPT web app (personal paid account) and Gemini app (web); test question about version and first steps | ChatGPT: full zip uploaded unchanged and answered correctly. Gemini app: full package refused; separate tests showed the scripts, the JSON files and the long licence and policy texts each made the save fail; a package without them saved and answered correctly. Gemini app edition added in 1.11.11 |
 | 6 Dec 2026 | 1.11.8 (public) | Code scanning (CodeQL, default setup) on the public repository | 4 alerts, one finding repeated in the 4 copies of seo_scan.py: TLS 1.0 and 1.1 not explicitly refused. Fixed in 1.11.10 with a test |

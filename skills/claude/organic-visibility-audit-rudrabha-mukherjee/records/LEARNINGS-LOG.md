@@ -16,6 +16,7 @@ Learnings L01 to L67 (1 to 4 December 2026) belong to the development history be
 
 | ID | Date (IST) | Learning | Change made |
 |---|---|---|---|
+| L76 | 6 Dec 2026 | "Zero tokens" was true of the scripts alone but read as "the audit costs no AI". Readers take a headline at its widest meaning. | Wording changed everywhere to "the scripts call no AI model" and "lower AI cost"; never "zero tokens" or "free". |
 | L75 | 6 Dec 2026 | An AI that reads large reference files and script source fills its context, and every later step gets slower. | The skill tells the AI what not to read and gives a command that prints only the rows needed. |
 | L74 | 6 Dec 2026 | A chat app can load every file of a skill and still save nothing, if the last button is missed. | Install steps for chat apps end with the save button and a check that the skill is listed as installed. |
 | L73 | 5 Dec 2026 | Text extraction that joins elements without a space can invent a problem (two language versions looked like one glued heading), and a platform feature (Cloudflare e-mail protection) can look like a broken link. | Keep element boundaries in extracted text where meaning changes (lang). Keep a short list of known platform patterns in the method, and check a High finding on the live page before reporting it. |
