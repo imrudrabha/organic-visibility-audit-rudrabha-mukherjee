@@ -12,37 +12,73 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md" title="See what changed in each version"><img alt="Version" src="https://img.shields.io/badge/version-1.11.11-334155?style=flat-square"></a>
-  <a href="LICENSES/Apache-2.0.txt" title="Read the Apache-2.0 licence"><img alt="Code licence Apache-2.0" src="https://img.shields.io/badge/code-Apache--2.0-334155?style=flat-square"></a>
-  <a href="LICENSES/CC-BY-4.0.txt" title="Read the CC BY 4.0 licence"><img alt="Documents licence CC BY 4.0" src="https://img.shields.io/badge/docs-CC%20BY%204.0-334155?style=flat-square"></a>
-  <a href="#check-a-download" title="How to check a download"><img alt="Releases with SHA-256 lists and signed build records" src="https://img.shields.io/badge/releases-checksums%20%2B%20attestations-334155?style=flat-square"></a>
-  <a href="REUSE.toml" title="Licence information for every file"><img alt="REUSE 3.3 compliant" src="https://img.shields.io/badge/REUSE-3.3%20compliant-334155?style=flat-square"></a>
+  <a href="CHANGELOG.md" title="See what changed in each version"><img alt="Version" src="https://img.shields.io/badge/version-1.11.11-E0A458?style=for-the-badge&labelColor=0D1424"></a>
+  <a href="LICENSES/Apache-2.0.txt" title="Read the Apache-2.0 licence"><img alt="Code licence Apache-2.0" src="https://img.shields.io/badge/code-Apache--2.0-334155?style=for-the-badge&labelColor=0D1424"></a>
+  <a href="LICENSES/CC-BY-4.0.txt" title="Read the CC BY 4.0 licence"><img alt="Documents licence CC BY 4.0" src="https://img.shields.io/badge/docs-CC%20BY%204.0-334155?style=for-the-badge&labelColor=0D1424"></a>
+  <a href="#check-a-download" title="How to check a download"><img alt="Releases with SHA-256 lists and signed build records" src="https://img.shields.io/badge/releases-checksums%20%2B%20attestations-5BD08F?style=for-the-badge&labelColor=0D1424"></a>
+  <a href="REUSE.toml" title="Licence information for every file"><img alt="REUSE 3.3 compliant" src="https://img.shields.io/badge/REUSE-3.3%20compliant-334155?style=for-the-badge&labelColor=0D1424"></a>
 </p>
 
 <p align="center">
-  <a href="#see-it-in-action"><b>See it in action</b></a> ·
-  <a href="#start-in-three-steps"><b>Start in three steps</b></a> ·
-  <a href="INSTALL-WITH-AI.md"><b>Install with your AI tool</b></a> ·
-  <a href="#the-skill-files"><b>Skill files</b></a> ·
-  <a href="docs/getting-started.md">Getting started</a> ·
-  <a href="docs/install.md">Install</a> ·
-  <a href="docs/running-audits.md">Run an audit</a> ·
-  <a href="docs/architecture.md">How it works</a> ·
-  <a href="docs/faq.md">FAQ</a> ·
-  <a href="docs/known-limitations.md">Known limitations</a> ·
-  <a href="docs/roadmap.md">Roadmap</a> ·
-  <a href="CHANGELOG.md">Changelog</a>
+  <a href="#what-it-does" title="What is checked">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/card-glance-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/card-glance-light.svg">
+    <img alt="At a glance, version 1.11.11: 433 website factors (SEO, AEO and GEO), 41 field checks in the same catalogue, 66 YouTube factors through the official Data API, 311 source records of which 279 are official, zero AI tokens for the script pass, and four skill packages for Claude, ChatGPT and Gemini." src="assets/card-glance-light.svg" width="960">
+  </picture>
+  </a>
 </p>
+
+<table align="center">
+<tr>
+<th align="left">Start here</th>
+<th align="left">Learn</th>
+<th align="left">Reference</th>
+</tr>
+<tr>
+<td valign="top"><a href="#your-first-audit-in-three-missions"><b>Your first audit</b></a><br><a href="#see-it-in-action"><b>See it in action</b></a><br><a href="#start-in-three-steps"><b>Start in three steps</b></a><br><a href="INSTALL-WITH-AI.md"><b>Install with your AI tool</b></a><br><a href="#check-a-download">Check a download</a></td>
+<td valign="top"><a href="docs/getting-started.md">Getting started</a><br><a href="docs/running-audits.md">Run an audit</a><br><a href="docs/architecture.md">How it works</a><br><a href="docs/faq.md">FAQ</a></td>
+<td valign="top"><a href="#the-skill-files"><b>Skill files</b></a><br><a href="docs/install.md">Install</a> · <a href="docs/known-limitations.md">Known limitations</a><br><a href="docs/roadmap.md">Roadmap</a><br><a href="CHANGELOG.md">Changelog</a></td>
+</tr>
+</table>
+
 
 > [!NOTE]
 > **Download:** the four skill zips (Claude, ChatGPT, Gemini, and the Gemini app edition) are attached to the **[latest release](https://github.com/imrudrabha/organic-visibility-audit-rudrabha-mukherjee/releases/latest)**, with a `SHA256SUMS.txt` list and signed build records. See [Check a download](#check-a-download).
 > Audit only sites you own or are allowed to audit. The skill never promises rankings.
 
+## Your first audit in three missions
+
+<p align="center">
+  <a href="#start-in-three-steps" title="All install steps, tool by tool">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/card-story-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/card-story-light.svg">
+    <img alt="Quick guide, your first audit in three missions, with real lines from a real run on example.com. Mission 1, install: you paste the install line with the link; your AI replies checksum OK, signed build record OK, version 1.11.11 installed. Mission 2, ask: you type Audit the organic visibility of https://example.com; your AI replies scripts first, zero AI tokens, PASS 17, WARN 10, FAIL 0. Mission 3, read and fix: WARN F041 no meta description, WARN F107 sitemap.xml returns 404; every factor has a status, nothing is hidden. Chat apps upload one zip instead of mission 1." src="assets/card-story-light.svg" width="960">
+  </picture>
+  </a>
+</p>
+
+**Which way to install?** It really is this easy. In Claude Code (also the Code tab of the Claude desktop app), Codex, Gemini CLI or Antigravity, copy this one line with the copy button in the box's top-right corner, and paste it:
+
+```text
+Install the Organic Visibility Audit skill from this repository: https://github.com/imrudrabha/organic-visibility-audit-rudrabha-mukherjee. Follow its INSTALL-WITH-AI.md.
+```
+
+Then ask:
+
+```text
+Audit the organic visibility of https://example.org
+```
+
+**Your mission list**
+
+- [ ] **Mission 1, install:** paste the line above. Using a chat app? Upload one zip instead ([how](#start-in-three-steps)).
+- [ ] **Mission 2, ask:** name a site you own or are allowed to audit, saved HTML, or a YouTube channel.
+- [ ] **Mission 3, read and fix:** read the verified count first, then fix the findings, most severe first, and run the audit again.
+
 > [!TIP]
-> **Which way to install?**
-> - **AI coding tools** (Claude Code, Codex, Gemini CLI, Antigravity): paste one line, and the tool does the rest:<br>
->   `Install the Organic Visibility Audit skill from this repository: https://github.com/imrudrabha/organic-visibility-audit-rudrabha-mukherjee. Follow its INSTALL-WITH-AI.md.`
-> - **Chat apps** (the Claude, ChatGPT and Gemini apps) cannot install anything from a link. Download one zip from the [latest release](https://github.com/imrudrabha/organic-visibility-audit-rudrabha-mukherjee/releases/latest) and upload it in the app's Skills settings ([how](#start-in-three-steps)). For the Gemini app use the **gemini-app** zip, and finish with the **Create** button, or nothing is saved. The Gemini app edition has no scripts, so it works from pages and files you give it.
+> **Chat apps** (the Claude, ChatGPT and Gemini apps) cannot install anything from a link. Download one zip from the [latest release](https://github.com/imrudrabha/organic-visibility-audit-rudrabha-mukherjee/releases/latest) and upload it in the app's Skills settings ([how](#start-in-three-steps)). For the Gemini app use the **gemini-app** zip, and finish with the **Create** button, or nothing is saved. The Gemini app edition has no scripts, so it works from pages and files you give it.
 
 ## See it in action
 
@@ -54,11 +90,21 @@ Three short clips, no sound. Every command, number and output line comes from a 
 
 <p align="center"><a href="assets/demo-3-coverage.gif" title="Open clip 3 on its own"><img alt="Clip 3, coverage is reported honestly: of 433 factors, 59 are labelled (13.6 percent), 27 auto-checked (6.2 percent) and 0 verified after a one-page, scripts-only pass. Verified needs a dated source, which the AI review adds; the 374 factors not yet assessed are listed, never hidden. Closing card with the project name and licences." src="assets/demo-3-coverage.gif" width="880"></a></p>
 
-The clips and the title picture are made by [tools/make_readme_media.py](tools/make_readme_media.py).
+The clips and the title picture are made by [tools/make_readme_media.py](tools/make_readme_media.py); the section cards by [tools/make_readme_cards.py](tools/make_readme_cards.py).
 
 ---
 
 ## Start in three steps
+
+<p align="center">
+  <a href="INSTALL-WITH-AI.md" title="How install by link works">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/card-install-paths-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/card-install-paths-light.svg">
+    <img alt="Two ways to install. AI coding tools (Claude Code, also the Code tab of the Claude desktop app; Codex CLI and the Codex app; Gemini CLI and Antigravity): paste the link, it verifies every file, ask for an audit. Chat apps (ChatGPT, Claude app, Gemini app): download the matching zip, check it, upload it in Skills." src="assets/card-install-paths-light.svg" width="960">
+  </picture>
+  </a>
+</p>
 
 1. **Give your AI tool the link.** Paste the repository link and one sentence.
 2. **It installs and checks itself.** One folder is copied, any older copy is backed up, and every file is verified.
@@ -235,6 +281,8 @@ Standard-library Python only, written for Python 3.8 and newer (tested on 3.12 a
 
 How install by link works, with its safety rules: [INSTALL-WITH-AI.md](INSTALL-WITH-AI.md). The same guide also exists as an offline page with a progress bar, [`docs/guide.html`](docs/guide.html). GitHub shows that file as code, so download it first and then open it in a browser.
 
+---
+
 ## Check a download
 
 Each release is built from its version tag by the [release workflow](.github/workflows/release.yml), on a fresh GitHub-hosted runner, with no files uploaded by hand. Two checks, before you unpack a zip:
@@ -253,15 +301,19 @@ What this proves: the zip is the one this repository's release workflow built fr
 > [!TIP]
 > Audit only sites you own or are allowed to audit. The skill asks before it checks official pages on the internet, and it never promises rankings.
 
-<table>
-<tr>
-<td width="33%" valign="top"><b>Evidence first</b><br>No invented findings, no ranking promises. Every finding has an evidence class, a confidence and a severity.</td>
-<td width="33%" valign="top"><b>Cheap to run</b><br>Scripts do the first pass with zero AI tokens. The AI reads only a short summary.</td>
-<td width="33%" valign="top"><b>Safe and private</b><br>Read-only requests, hard limits, private addresses refused, personal data masked.</td>
-</tr>
-</table>
+---
 
 ## How an audit runs
+
+<p align="center">
+  <a href="docs/architecture.md" title="How it works">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/card-audit-flow-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/card-audit-flow-light.svg">
+    <img alt="How an audit runs: 1 you name it (a site, saved HTML or a YouTube channel); 2 scripts scan, read-only with hard limits and zero AI tokens; 3 the AI reviews only what scripts cannot check; 4 the coverage check gives every factor a status; 5 the report gives evidence, severity and fixes grouped by root cause." src="assets/card-audit-flow-light.svg" width="960">
+  </picture>
+  </a>
+</p>
 
 1. **You name it:** a website address, saved HTML, or a YouTube channel.
 2. **Scripts scan:** read-only checks that use no AI tokens and have hard limits.
@@ -270,6 +322,8 @@ What this proves: the zip is the one this repository's release workflow built fr
 5. **The report** gives evidence, severity and fixes, grouped by root cause.
 
 Read-only requests. Private addresses are refused, personal data is masked, and rankings are never promised. Details: [how it works](docs/architecture.md).
+
+---
 
 ## What you get
 
@@ -303,6 +357,8 @@ The factors were compiled mainly from **official documentation** (Google, Bing, 
 **Factor-to-source links.** Each YouTube factor links to its own official page, and those pages are in the source register too. In the website catalogue, the `source_refs` column links **273 of the 433 factors** (314 of the 474 rows, counting field checks) to the official or standard page whose subject is that factor. This is a topic-level link: it shows where to check, not that the page states the factor's exact wording. The other 160 factors have no linked page yet, mostly judgement factors with no single official page. Their cell is left empty rather than guessed (see the roadmap).
 
 </details>
+
+---
 
 ## The skill files
 
@@ -358,6 +414,8 @@ Package 1.11.11 adds a fourth zip, the **Gemini app edition** (`-gemini-app-`), 
 
 The single source for all three is [`shared/`](shared/) plus [`tools/SKILL.template.md`](tools/SKILL.template.md). `tools/build_packages.py` builds `skills/` from them, and the release workflow builds the zips and attaches them to each release.
 
+---
+
 ## After installation: independent, with freshness checks
 
 - Once installed, the skill **does not need this repository**. Install it from the zip, or give this repository's link to your AI tool and ask it to install the skill; after that the repository is not used again.
@@ -373,7 +431,19 @@ The single source for all three is [`shared/`](shared/) plus [`tools/SKILL.templ
 
   See [`MAINTENANCE-AND-FRESHNESS.md`](skills/claude/organic-visibility-audit-rudrabha-mukherjee/policies/MAINTENANCE-AND-FRESHNESS.md).
 
+---
+
 ## Why it is different
+
+<p align="center">
+  <a href="docs/known-limitations.md" title="What it cannot do yet">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/card-why-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/card-why-light.svg">
+    <img alt="Why it is different: evidence first; cheap to run, with zero AI tokens for the script pass; nothing skipped silently; safe and private; myth guards; verifiable releases with checksums and signed build records for every zip." src="assets/card-why-light.svg" width="960">
+  </picture>
+  </a>
+</p>
 
 - **Evidence first.** No invented findings, no fake ranking weights, no guaranteed rankings. Every finding has an evidence class, a confidence and a severity.
 - **Cheap to run.** The scanner can give a status to up to 82 website factor IDs, and the YouTube checker to 22 YouTube factors, with **zero AI tokens** (in live runs on 1 Dec 2026 the scanner labelled 60 to 64). The AI reads only a short summary. Freshness checks, if you allow them, add a few network requests and some AI reading. Note: 152 catalogue rows have a `SCRIPT-*` check method, but the scanner implements 75 of them so far; the other 77 are reviewed by the AI or marked not verifiable.
@@ -412,6 +482,8 @@ Covered: **websites** in web search and AI answer engines, and **YouTube**. Not 
 
 - **No contributions, issues or support requests are accepted.** The project is provided as is ([CONTRIBUTING.md](CONTRIBUTING.md)). Issues are switched off.
 - [SECURITY.md](SECURITY.md): how the skill keeps you safe, and how security is maintained.
+
+---
 
 ## Licence
 
