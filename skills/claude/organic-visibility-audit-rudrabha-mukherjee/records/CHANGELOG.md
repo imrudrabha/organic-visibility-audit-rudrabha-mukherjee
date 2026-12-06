@@ -7,8 +7,8 @@
 | Title | Rudrabha Mukherjee's Organic Visibility Audit |
 | Purpose | End-to-end, evidence-based organic visibility audit (SEO, AEO, GEO) of any website from a catalogue of 433 factors and 41 field checks, for Claude, ChatGPT and Gemini |
 | Document ID | organic-visibility-audit-rudrabha-mukherjee |
-| Current version | 1.11.8 |
-| Status | v1.11.8 (6 December 2026): credit line in the README and install notes. See AUDIT-LOG.md |
+| Current version | 1.11.10 |
+| Status | v1.11.10 (6 December 2026): TLS 1.2 minimum in the scanner; code scanning on. See AUDIT-LOG.md |
 | Created | 1 December 2026 |
 | Last updated | 6 December 2026 |
 | Conceived, designed and owned by | Rudrabha Mukherjee |
@@ -21,6 +21,7 @@
 
 | Version | Date (IST) | Summary |
 |---|---|---|
+| 1.11.10 | 6 Dec 2026 | Scanner refuses TLS 1.0 and 1.1 (code scanning finding), with a test; code scanning and Dependabot security updates switched on; no release under the mistaken v1.11.9 tag |
 | 1.11.8 | 6 Dec 2026 | Credit line at the end of the README; tested status after installing 1.11.7 in five tools; Gemini app save limitation noted |
 | 1.11.7 | 6 Dec 2026 | Formal project card (portrait, QR code, website) and plainer pages; portrait in the documentation header; security page without a reporting channel, security kept by automatic checks |
 | 1.11.6 | 6 Dec 2026 | Gemini app install steps (finish with Create; zip or folder); speed rules and `coverage_check.py show`; Hermes Agent in the install guides |
@@ -34,6 +35,14 @@
 Versions 1.0.0 to 1.10.13 (1 to 4 December 2026) are the development history before the first public edition. It is kept privately; its user-facing changes are summarised at the end of the changelog below.
 
 ## Changelog
+
+### 1.11.10 (6 December 2026)
+
+Safer secure connections. The skill instructions are unchanged apart from the version number.
+
+- **TLS 1.2 or newer only:** the scanner's secure connections now refuse the old TLS 1.0 and 1.1 on every computer. Current Python already did this by default; the rule is now written in the code and checked by a new test. Found by automatic code scanning (CodeQL), which now runs on this repository.
+- **Repository safety:** automatic code scanning and Dependabot security updates are now switched on.
+- **No release 1.11.9:** a tag named v1.11.9 was placed on the 1.11.8 source by mistake. The release check refused it, so nothing was published under that name; the tag is kept because version tags cannot be deleted.
 
 ### 1.11.8 (6 December 2026)
 

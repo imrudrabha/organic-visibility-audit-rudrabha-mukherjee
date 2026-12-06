@@ -8,6 +8,7 @@ Rows before 1.11.0 (1 to 4 December 2026) belong to the development history befo
 
 | Date (IST) | Version | Check | Result |
 |---|---|---|---|
+| 6 Dec 2026 | 1.11.8 (public) | Code scanning (CodeQL, default setup) on the public repository | 4 alerts, one finding repeated in the 4 copies of seo_scan.py: TLS 1.0 and 1.1 not explicitly refused. Fixed in 1.11.10 with a test |
 | 6 Dec 2026 | 1.11.7 (public) | Installed from the verified release zips (checksums and signed build records) into Claude Code, Codex, Hermes Agent, Antigravity and the GitHub Copilot personal skills folder; Gemini app (web) upload; Microsoft Copilot app checked | Status check passed in all five folders. Gemini app: every file loads but the save fails (also without the .json files and without files over 100 KB; SKILL.md alone saves). Microsoft Copilot app on a free personal plan has no skill upload |
 | 6 Dec 2026 | 1.11.7 (candidate) | Full test suite, private-details and hosted-only checks; documentation header and project card rendered and inspected; QR code read by two decoders after damage tests | Passed |
 | 6 Dec 2026 | 1.11.5 (public) | Owner's Hermes Agent install and audit of a test site; Hermes's own log read locally | Install passed every check. Audit about 11 minutes: about 6 minutes of AI time with a context of up to 206,000 tokens (the AI read large files, including 105,602 characters at once, and the scanner's source), plus a free-model rate limit and one approval wait. Speed rules and `coverage_check.py show` added in 1.11.6 |
