@@ -36,7 +36,10 @@ The same in plain text:
 shared/  ──>  tools/build_packages.py  ──>  skills/claude/   (SKILL.md + core)
               + tools/SKILL.template.md      skills/chatgpt/  (SKILL.md + core + agents/openai.yaml)
                                              skills/gemini/   (SKILL.md + core)   ──> dist/*.zip
+                                             skills/gemini-app/ (SKILL.md + reduced core)
 ```
+
+Since 1.11.11 there is a fourth package, the Gemini app edition. It is built from the same core but leaves out the scripts, the JSON files and the policies other than NOTICE.md, because the Gemini app refused to save them; its zip has `SKILL.md` in the main folder. The picture above shows the first three packages.
 
 - `shared/` is the single source of truth.
 - The builder:

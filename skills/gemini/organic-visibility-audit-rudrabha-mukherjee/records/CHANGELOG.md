@@ -7,20 +7,21 @@
 | Title | Rudrabha Mukherjee's Organic Visibility Audit |
 | Purpose | End-to-end, evidence-based organic visibility audit (SEO, AEO, GEO) of any website from a catalogue of 433 factors and 41 field checks, for Claude, ChatGPT and Gemini |
 | Document ID | organic-visibility-audit-rudrabha-mukherjee |
-| Current version | 1.11.10 |
-| Status | v1.11.10 (6 December 2026): TLS 1.2 minimum in the scanner; code scanning on. See AUDIT-LOG.md |
+| Current version | 1.11.11 |
+| Status | v1.11.11 (6 December 2026): Gemini app edition (fourth zip) and walkthrough picture. See AUDIT-LOG.md |
 | Created | 1 December 2026 |
 | Last updated | 6 December 2026 |
 | Conceived, designed and owned by | Rudrabha Mukherjee |
 | Copyright | Copyright 2026 Rudrabha Mukherjee. Documents CC BY 4.0; code Apache-2.0. See policies/NOTICE.md |
 | Source catalogue | RM-SEO-001 v4.5.2, 1 December 2026 |
 
-**UPDATE RULES (people and AI tools).** Every change is a new version, however small. Before saying "done": (1) update the version and "Last updated" (date in IST; no times) here and in SKILL.md `metadata.version`; (2) add a new top row to the version history below; (3) add a changelog entry; (4) add a row to LEARNINGS-LOG.md if anything was learned; (5) add a row to AUDIT-LOG.md for any test or review; (6) rebuild all three platform packages so they stay identical. Versioning: major = method or structure changed; minor = new content; patch = corrections.
+**UPDATE RULES (people and AI tools).** Every change is a new version, however small. Before saying "done": (1) update the version and "Last updated" (date in IST; no times) here and in SKILL.md `metadata.version`; (2) add a new top row to the version history below; (3) add a changelog entry; (4) add a row to LEARNINGS-LOG.md if anything was learned; (5) add a row to AUDIT-LOG.md for any test or review; (6) rebuild all four packages so they stay identical (the Gemini app edition is a reduced copy of the same core). Versioning: major = method or structure changed; minor = new content; patch = corrections.
 
 ## Version history (newest first)
 
 | Version | Date (IST) | Summary |
 |---|---|---|
+| 1.11.11 | 6 Dec 2026 | Gemini app edition (fourth zip, accepted by the Gemini app); ChatGPT web app upload tested; silent walkthrough picture in the README |
 | 1.11.10 | 6 Dec 2026 | Scanner refuses TLS 1.0 and 1.1 (code scanning finding), with a test; code scanning and Dependabot security updates switched on; no release under the mistaken v1.11.9 tag |
 | 1.11.8 | 6 Dec 2026 | Credit line at the end of the README; tested status after installing 1.11.7 in five tools; Gemini app save limitation noted |
 | 1.11.7 | 6 Dec 2026 | Formal project card (portrait, QR code, website) and plainer pages; portrait in the documentation header; security page without a reporting channel, security kept by automatic checks |
@@ -35,6 +36,14 @@
 Versions 1.0.0 to 1.10.13 (1 to 4 December 2026) are the development history before the first public edition. It is kept privately; its user-facing changes are summarised at the end of the changelog below.
 
 ## Changelog
+
+### 1.11.11 (6 December 2026)
+
+Gemini app edition and a walkthrough picture. The skill instructions are unchanged apart from the version number and the platform notes.
+
+- **Gemini app edition:** a fourth zip (`-gemini-app-`) that the Gemini app accepts. Tests in the app showed that the scripts, the JSON files and the long licence and policy texts each made the save fail, so this edition leaves them out, keeps NOTICE.md, and points to the full policies. `SKILL.md` sits in the zip's main folder, as the app asks. Use the full `-gemini-` zip for the Gemini CLI and Antigravity.
+- **ChatGPT:** the ChatGPT zip uploaded unchanged in the ChatGPT web app on a personal paid account and answered a test question correctly; the ChatGPT platform note now says so.
+- **Walkthrough picture:** a silent, 42-second mock-up of one real session on example.com in the README ("See it in action"), made by `tools/make_walkthrough_gif.py` from real output.
 
 ### 1.11.10 (6 December 2026)
 

@@ -5,7 +5,7 @@
 
   python -I tools/make_checksums.py --out-dir release-files
       Needs a clean Git working tree (no uncommitted changes). Writes
-        SHA256SUMS.txt          the three skill zips in dist/
+        SHA256SUMS.txt          the skill zips in dist/ (four since 1.11.11)
         SOURCE-MANIFEST.sha256  every file tracked by Git at HEAD, hashed from Git's stored content
                                 (so line-ending settings on your computer do not change the result)
       then checks both lists before saying OK.

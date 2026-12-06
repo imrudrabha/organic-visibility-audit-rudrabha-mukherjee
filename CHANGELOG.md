@@ -4,6 +4,14 @@
 
 All notable changes to Rudrabha Mukherjee's Organic Visibility Audit. The detailed record, with update rules, learnings and the audit log, is in [shared/records/](shared/records/CHANGELOG.md).
 
+## 1.11.11 (6 December 2026)
+
+Gemini app edition and a walkthrough picture. The skill instructions are unchanged apart from the version number and the platform notes.
+
+- **Gemini app edition:** a fourth zip (`-gemini-app-`) that the Gemini app accepts. Tests in the app showed that the scripts, the JSON files and the long licence and policy texts each made the save fail, so this edition leaves them out, keeps NOTICE.md, and points to the full policies. `SKILL.md` sits in the zip's main folder, as the app asks. Use the full `-gemini-` zip for the Gemini CLI and Antigravity.
+- **ChatGPT:** the ChatGPT zip uploaded unchanged in the ChatGPT web app on a personal paid account and answered a test question correctly; the ChatGPT platform note now says so.
+- **Walkthrough picture:** a silent, 42-second mock-up of one real session on example.com in the README ("See it in action"), made by `tools/make_walkthrough_gif.py` from real output.
+
 ## 1.11.10 (6 December 2026)
 
 Safer secure connections. The skill instructions are unchanged apart from the version number.
