@@ -63,7 +63,7 @@ Gemini app install steps.
 
 Fewer false alarms.
 
-- **Two patterns are no longer mistaken for faults** (found in an Antigravity audit of 5 December 2026, checked on the live site):
+- **Two patterns are no longer mistaken for faults** (found in a test audit of 5 December 2026, checked on the live site):
   - **Cloudflare's e-mail protection link** (`/cdn-cgi/l/email-protection`) answers 404 to tools without JavaScript by design. The crawl no longer fetches it, and the scan says it is not a broken link.
   - **A heading or link with several language versions** in separate `lang` elements (a language switch shown with CSS). The scanner now keeps a space between the versions instead of gluing them together, lists the languages in F039, and says it is not hidden-text spam or a High finding on its own.
 - **Method:** the blind-spot register (B20) names both patterns, so the model review does not over-rate them.
