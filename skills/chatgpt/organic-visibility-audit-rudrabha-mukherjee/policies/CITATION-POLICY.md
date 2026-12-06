@@ -8,13 +8,13 @@ Version 1.2.0 (2 December 2026). Applies to every audit made with this skill and
 
 By default, the skill puts this line at the end of every audit report:
 
-> Audit method: Rudrabha Mukherjee's Organic Visibility Audit v1.11.11. Parameter catalogue: RM-SEO-001 v4.5.2.
+> Audit method: Rudrabha Mukherjee's Organic Visibility Audit v1.11.12. Parameter catalogue: RM-SEO-001 v4.5.2.
 
 **Please keep this line.** This is the author's request, not a licence condition. The licences (Apache-2.0 and CC BY 4.0) require credit only when you share copies or adaptations of the skill itself. An audit report about a website is generally neither, unless it reproduces parts of the skill's documents. The operator may remove or shorten the line in a report. If a report does reproduce parts of the skill's documents, give credit as `LICENSE-DOCS.md` describes.
 
 ## 2. How to cite this skill elsewhere
 
-> Mukherjee, Rudrabha (2026). *Rudrabha Mukherjee's Organic Visibility Audit*, version 1.11.11. Documents: CC BY 4.0. Code: Apache-2.0.
+> Mukherjee, Rudrabha (2026). *Rudrabha Mukherjee's Organic Visibility Audit*, version 1.11.12. Documents: CC BY 4.0. Code: Apache-2.0.
 
 On GitHub, the repository's `CITATION.cff` file gives the same citation through the "Cite this repository" button.
 

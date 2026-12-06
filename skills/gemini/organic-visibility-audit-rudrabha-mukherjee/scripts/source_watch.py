@@ -6,7 +6,7 @@
 broke, moved, changed their title or changed their main text since the saved baseline.
 
 Why: official guidance changes often (learning L01). A changed page means the factors that cite it
-must be re-read before the next version. This script finds those pages with zero AI tokens.
+must be re-read before the next version. This script finds those pages without any AI model.
 
 Usage
   python source_watch.py --out watch.json [--baseline ../references/sources-baseline.json] [--summary watch.md]

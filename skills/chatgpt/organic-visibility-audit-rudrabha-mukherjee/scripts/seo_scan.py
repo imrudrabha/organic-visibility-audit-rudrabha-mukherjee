@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Rudrabha Mukherjee
 # Part of "Rudrabha Mukherjee's Organic Visibility Audit". See ../policies/NOTICE.md and ../policies/LICENSE-CODE.md.
-"""Deterministic, zero-token SEO evidence scanner.
+"""Deterministic SEO evidence scanner. It calls no AI model.
 
 It collects machine-checkable evidence so the AI model reads a small JSON file
 instead of raw HTML. That is the main token saving of this skill.
@@ -32,7 +32,7 @@ import xml.parsers.expat as expat
 from html.parser import HTMLParser
 
 VERSION = "1.1.0"
-UA = "organic-visibility-audit-rudrabha-mukherjee/1.11.11 (polite; GET/HEAD only)"
+UA = "organic-visibility-audit-rudrabha-mukherjee/1.11.12 (polite; GET/HEAD only)"
 MAX_BYTES = 5 * 1024 * 1024
 TIMEOUT = 15          # seconds for each connect or read
 TOTAL_TIMEOUT = 30    # seconds for a whole request, including the body
@@ -1897,7 +1897,7 @@ STATUSES = ("PASS", "WARN", "FAIL", "INFO", "NOT-VERIFIABLE", "NOT-APPLICABLE", 
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Zero-token SEO evidence scanner (privacy-safe).")
+    ap = argparse.ArgumentParser(description="SEO evidence scanner (privacy-safe; calls no AI model).")
     src = ap.add_mutually_exclusive_group(required=True)
     src.add_argument("--url"); src.add_argument("--html")
     ap.add_argument("--base-url", help="Original URL of a saved HTML file")

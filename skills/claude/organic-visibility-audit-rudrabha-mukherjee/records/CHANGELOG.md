@@ -7,8 +7,8 @@
 | Title | Rudrabha Mukherjee's Organic Visibility Audit |
 | Purpose | End-to-end, evidence-based organic visibility audit (SEO, AEO, GEO) of any website from a catalogue of 433 factors and 41 field checks, for Claude, ChatGPT and Gemini |
 | Document ID | organic-visibility-audit-rudrabha-mukherjee |
-| Current version | 1.11.11 |
-| Status | v1.11.11 (6 December 2026): Gemini app edition (fourth zip) and walkthrough picture. See AUDIT-LOG.md |
+| Current version | 1.11.12 |
+| Status | v1.11.12 (6 December 2026): honest wording about AI cost. See AUDIT-LOG.md |
 | Created | 1 December 2026 |
 | Last updated | 6 December 2026 |
 | Conceived, designed and owned by | Rudrabha Mukherjee |
@@ -21,6 +21,7 @@
 
 | Version | Date (IST) | Summary |
 |---|---|---|
+| 1.11.12 | 6 Dec 2026 | Honest wording about AI cost: the scripts are no longer called "zero-token" |
 | 1.11.11 | 6 Dec 2026 | Gemini app edition (fourth zip, accepted by the Gemini app); ChatGPT web app upload tested; silent walkthrough picture in the README |
 | 1.11.10 | 6 Dec 2026 | Scanner refuses TLS 1.0 and 1.1 (code scanning finding), with a test; code scanning and Dependabot security updates switched on; no release under the mistaken v1.11.9 tag |
 | 1.11.8 | 6 Dec 2026 | Credit line at the end of the README; tested status after installing 1.11.7 in five tools; Gemini app save limitation noted |
@@ -36,6 +37,12 @@
 Versions 1.0.0 to 1.10.13 (1 to 4 December 2026) are the development history before the first public edition. It is kept privately; its user-facing changes are summarised at the end of the changelog below.
 
 ## Changelog
+
+### 1.11.12 (6 December 2026)
+
+Wording only. No change to the method, the factors or what the scripts do.
+
+- **No "zero-token" claims:** the skill description, step 3 of the method, the file table, the scanner's help text and the source watch note now say the scripts call no AI model. An audit still uses AI tokens: the AI starts the scripts, reads their summary, reviews what scripts cannot check (the main cost) and writes the report.
 
 ### 1.11.11 (6 December 2026)
 

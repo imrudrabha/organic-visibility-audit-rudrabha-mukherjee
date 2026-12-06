@@ -1,7 +1,7 @@
 <!-- SPDX-FileCopyrightText: 2026 Rudrabha Mukherjee -->
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 <p align="center">
-  <a href="#see-it-in-action" title="Watch the three short demos"><img alt="Organic Visibility Audit by Rudrabha Mukherjee. Animated title picture: an audit of example.com is typed, real scanner results appear one by one (three PASS, two WARN), then the totals of a scripts-only pass: PASS 17, WARN 10, FAIL 0, INFO 32. Portrait of Rudrabha Mukherjee on the right." src="assets/hero.svg" width="960"></a>
+  <a href="#the-quick-guide-your-first-audit-in-three-levels" title="Start the quick guide"><img alt="Rudrabha Mukherjee's Organic Visibility Audit, version 1.11.12: an open skill for websites and YouTube. SEO, AEO, GEO and YouTube. Evidence, not guesses. Created by Rudrabha Mukherjee, with his portrait. For Claude, ChatGPT, Codex, Gemini and Antigravity. No ranking promises." src="assets/hero-cover.png" width="100%"></a>
 </p>
 
 <h1 align="center">Rudrabha Mukherjee's Organic Visibility Audit</h1>
@@ -12,14 +12,14 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md" title="See what changed in each version"><img alt="Version" src="https://img.shields.io/badge/version-1.11.11-E0A458?style=for-the-badge&labelColor=0D1424"></a>
+  <a href="CHANGELOG.md" title="See what changed in each version"><img alt="Version" src="https://img.shields.io/badge/version-1.11.12-E0A458?style=for-the-badge&labelColor=0D1424"></a>
   <a href="LICENSES/Apache-2.0.txt" title="Read the Apache-2.0 licence"><img alt="Code licence Apache-2.0" src="https://img.shields.io/badge/code-Apache--2.0-334155?style=for-the-badge&labelColor=0D1424"></a>
   <a href="LICENSES/CC-BY-4.0.txt" title="Read the CC BY 4.0 licence"><img alt="Documents licence CC BY 4.0" src="https://img.shields.io/badge/docs-CC%20BY%204.0-334155?style=for-the-badge&labelColor=0D1424"></a>
   <a href="#check-a-download" title="How to check a download"><img alt="Releases with SHA-256 lists and signed build records" src="https://img.shields.io/badge/releases-checksums%20%2B%20attestations-5BD08F?style=for-the-badge&labelColor=0D1424"></a>
   <a href="REUSE.toml" title="Licence information for every file"><img alt="REUSE 3.3 compliant" src="https://img.shields.io/badge/REUSE-3.3%20compliant-334155?style=for-the-badge&labelColor=0D1424"></a>
 </p>
 
-<p align="center"><a href="#what-it-does" title="What is checked"><img alt="At a glance, version 1.11.11: 433 website factors (SEO, AEO and GEO), 41 field checks in the same catalogue, 66 YouTube factors through the official Data API, 311 source records of which 279 are official, up to 82 website factor IDs checked by a plain script that calls no AI model, and four skill packages for Claude, ChatGPT and Gemini." src="assets/guide/card-glance.png" width="100%"></a></p>
+<p align="center"><a href="#what-it-does" title="What is checked"><img alt="At a glance, version 1.11.12: 433 website factors (SEO, AEO and GEO), 41 field checks in the same catalogue, 66 YouTube factors through the official Data API, 311 source records of which 279 are official, up to 82 website factor IDs checked by a plain script that calls no AI model, and four skill packages for Claude, ChatGPT and Gemini." src="assets/guide/card-glance.png" width="100%"></a></p>
 
 <table align="center">
 <tr>
@@ -274,7 +274,7 @@ Each release is built from its version tag by the [release workflow](.github/wor
 1. **Checksum.** Compute the SHA-256 of the zip and compare it with its line in `SHA256SUMS.txt` from the same release. They must be equal.
    - Windows (PowerShell): `Get-FileHash <zip> -Algorithm SHA256`
    - macOS: `shasum -a 256 <zip>`; Linux: `sha256sum <zip>`
-2. **Signed build record** (needs the [GitHub CLI](https://cli.github.com/)). Put the release's version in place of `<version>`, for example `v1.11.11`:
+2. **Signed build record** (needs the [GitHub CLI](https://cli.github.com/)). Put the release's version in place of `<version>`, for example `v1.11.12`:
 
 ```text
 gh attestation verify <zip> --repo imrudrabha/organic-visibility-audit-rudrabha-mukherjee --signer-workflow imrudrabha/organic-visibility-audit-rudrabha-mukherjee/.github/workflows/release.yml --source-ref refs/tags/<version> --deny-self-hosted-runners
@@ -347,7 +347,7 @@ The skill itself is in [`skills/`](skills/). There is one ready-to-use folder pe
 | Gemini (CLI, Antigravity) | [skills/gemini/.../SKILL.md](skills/gemini/organic-visibility-audit-rudrabha-mukherjee/SKILL.md) | [gemini zip (latest release)](https://github.com/imrudrabha/organic-visibility-audit-rudrabha-mukherjee/releases/latest) |
 | Gemini app | [skills/gemini-app/.../SKILL.md](skills/gemini-app/organic-visibility-audit-rudrabha-mukherjee/SKILL.md) | [gemini-app zip (latest release)](https://github.com/imrudrabha/organic-visibility-audit-rudrabha-mukherjee/releases/latest) |
 
-**Tested status (6 December 2026, package version 1.11.11):** the ChatGPT zip uploaded unchanged in the ChatGPT web app, and the Gemini app edition saved in the Gemini app; both answered a test question correctly. Installs from the one-line link passed in Claude Code, Codex, Antigravity (checksum only), Grok Build and Hermes Agent. No 1.11.x package has been uploaded to the Claude app yet.
+**Tested status (6 December 2026, package version 1.11.12):** package 1.11.12 changes only wording (the scripts are no longer called "zero-token": they call no AI model, but an audit still uses AI tokens). The app tests were run with 1.11.11, whose instructions differ only in that wording: the ChatGPT zip uploaded unchanged in the ChatGPT web app, and the Gemini app edition saved in the Gemini app; both answered a test question correctly. Installs from the one-line link passed in Claude Code, Codex, Antigravity (checksum only), Grok Build and Hermes Agent. No 1.11.x package has been uploaded to the Claude app yet.
 
 <details>
 <summary><b>Full test history</b></summary>
@@ -442,7 +442,7 @@ The single source for all three is [`shared/`](shared/) plus [`tools/SKILL.templ
 
 </details>
 
-## Scope (version 1.11.11)
+## Scope (version 1.11.12)
 
 Covered: **websites** in web search and AI answer engines, and **YouTube**. Not yet covered: Instagram, X, LinkedIn, Pinterest and app stores. These are reported as out of scope, never guessed. See the [roadmap](docs/roadmap.md).
 
@@ -467,7 +467,7 @@ Open, **not** public domain. SPDX: `Apache-2.0 AND CC-BY-4.0`. Short overview: [
 
 Use GitHub's **Cite this repository** button, or:
 
-> Mukherjee, Rudrabha (2026). *Rudrabha Mukherjee's Organic Visibility Audit*, version 1.11.11. Code: Apache-2.0. Documents: CC BY 4.0.
+> Mukherjee, Rudrabha (2026). *Rudrabha Mukherjee's Organic Visibility Audit*, version 1.11.12. Code: Apache-2.0. Documents: CC BY 4.0.
 
 ## Disclaimer
 

@@ -1,5 +1,5 @@
 Rudrabha Mukherjee's Organic Visibility Audit
-Version 1.11.11
+Version 1.11.12
 Copyright 2026 Rudrabha Mukherjee
 
 Conceived, designed, specified and owned by Rudrabha Mukherjee.
