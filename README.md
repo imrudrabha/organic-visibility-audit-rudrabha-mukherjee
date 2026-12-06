@@ -90,6 +90,8 @@ Audit the organic visibility of https://example.org. Report the verified count f
 
 Claude Code starts the skill by itself when you ask for an audit.
 
+The **Code** tab of the Claude desktop app is Claude Code: it uses the same `~/.claude/skills/` folder, so the same request works there.
+
 </details>
 
 <details>
@@ -115,6 +117,8 @@ Audit the organic visibility of https://example.org. Report the verified count f
 ```
 
 In Codex you can also type `$organic-visibility-audit-rudrabha-mukherjee` or pick the skill from `/skills`.
+
+**Codex app** (the ChatGPT desktop app for Windows and Mac): its **Customize > Skills > Add** button starts a "Skill Creator" chat and has no upload (checked 6 December 2026). The app uses the same `~/.agents/skills/` folder, so paste the install request above into a Codex chat instead.
 
 </details>
 
@@ -152,12 +156,12 @@ Gemini CLI asks you to approve activation the first time.
 The ChatGPT app cannot write files by itself, so you upload one zip. Check the zip first ([Check a download](#check-a-download)).
 
 1. Download the `-chatgpt-` zip from the [latest release](https://github.com/imrudrabha/organic-visibility-audit-rudrabha-mukherjee/releases/latest).
-2. Open **Plugins > Skills > Add > Upload from your computer** and choose the zip.
+2. Click the **Customize** icon in the left bar, open **Skills**, then **Add > Upload from your computer**, and choose the zip.
 3. Start a new chat and ask: "@organic-visibility-audit-rudrabha-mukherjee audit https://example.org"
 
-<p align="center"><a href="assets/install-chatgpt.gif" title="Open the ChatGPT install clip on its own"><img alt="ChatGPT install clip, re-created screen: download the -chatgpt- zip from the v1.11.11 release, open Plugins, Skills, Add, Upload from your computer, choose the zip, see the skill in the list, then start a new chat with @organic-visibility-audit-rudrabha-mukherjee audit https://example.org." src="assets/install-chatgpt.gif" width="880"></a></p>
+<p align="center"><a href="assets/install-chatgpt.gif" title="Open the ChatGPT install clip on its own"><img alt="ChatGPT install clip, real screens from 6 December 2026: click the Customize icon in the left bar, open Skills, then Add, Upload from your computer; the installed skill Organic Visibility Audit opens with its files, Edit and Try in chat. Other skills, plugins and account details are blurred." src="assets/install-chatgpt.gif" width="880"></a></p>
 
-<sub>Re-created screen, not a screen recording; the real menu path or the source of the results is shown at the bottom of the clip. Menus can change: [docs/install.md](docs/install.md) has the current steps.</sub>
+<sub>Real screens from 6 December 2026 of ChatGPT web; the app screens belong to OpenAI (other skills, plugins, notebooks and account details are blurred). Menus can change: [docs/install.md](docs/install.md) has the current steps.</sub>
 
 In Codex you can unzip the same zip into `~/.agents/skills/` instead (see Codex CLI above). Details and platform limits: [docs/install.md](docs/install.md).
 
@@ -186,13 +190,13 @@ In Claude Code, unzip it into `~/.claude/skills/` instead (see Claude Code above
 The Gemini app cannot write files by itself, so you upload one zip. Check the zip first ([Check a download](#check-a-download)).
 
 1. Download the `-gemini-app-` zip from the [latest release](https://github.com/imrudrabha/organic-visibility-audit-rudrabha-mukherjee/releases/latest) (the full Gemini zip is refused by the app).
-2. Open **Customize > Skills > Create > Upload** and choose the zip (or the unzipped folder).
+2. In the left bar click **More > Customise** (Customize in US English), open the **Skills** tab, then **Create > Upload**, and choose the zip (or the unzipped folder).
 3. Wait until every file has loaded, then click **Create** at the top to save. Leaving the page throws it away.
 4. Start a new chat and ask: "@organic-visibility-audit-rudrabha-mukherjee https://example.org"
 
-<p align="center"><a href="assets/install-gemini-app.gif" title="Open the Gemini app install clip on its own"><img alt="Gemini app install clip, re-created screen: download the -gemini-app- zip, open Customize, Skills, Create, Upload, choose the zip, wait for the files (SKILL.md, policies and references), click Create at the top to save, and see the skill marked Installed." src="assets/install-gemini-app.gif" width="880"></a></p>
+<p align="center"><a href="assets/install-gemini-app.gif" title="Open the Gemini app install clip on its own"><img alt="Gemini app install clip, real screens from 6 December 2026: in the left bar More, Customise; the Skills tab; Create, Upload; the installed skill organic-visibility-audit-rudrabha-mukherjee version 1.11.11. Notebooks, other skills and account details are blurred." src="assets/install-gemini-app.gif" width="880"></a></p>
 
-<sub>Re-created screen, not a screen recording; the real menu path or the source of the results is shown at the bottom of the clip. Menus can change: [docs/install.md](docs/install.md) has the current steps.</sub>
+<sub>Real screens from 6 December 2026 of Gemini web; the app screens belong to Google (other skills, plugins, notebooks and account details are blurred). Menus can change: [docs/install.md](docs/install.md) has the current steps.</sub>
 
 Details: [docs/install.md](docs/install.md#gemini).
 
@@ -316,7 +320,7 @@ The skill itself is in [`skills/`](skills/). There is one ready-to-use folder pe
 <details>
 <summary><b>Full test history</b></summary>
 
-Package 1.11.11 adds a fourth zip, the **Gemini app edition** (`-gemini-app-`), and a silent walkthrough picture; the other three packages and the skill instructions are the same as 1.11.10 apart from the version number and the ChatGPT and Gemini platform notes. On 6 December 2026, from the verified 1.11.10 release zips: the **ChatGPT** zip uploaded unchanged in the ChatGPT web app on a personal paid account (Plugins > Skills > Add > Upload) and answered a test question with the right version and first steps; in the **Gemini app** (web) a reduced package with the same files as the new Gemini app edition saved and answered the same test question, and the 1.11.11 Gemini app zip itself saved and reported its version and edition correctly. Gemini's answers varied: in 2 of 4 test chats it said it could not open the skill; asking again in a new chat worked. The Gemini app refused to save the full package: tests showed that the scripts, the JSON files and the long licence and policy texts each made the save fail, so the Gemini app edition leaves them out and points to them. Earlier that day the author installed package 1.11.7 from the verified release zips into the Claude Code, Codex (`.agents`), Hermes Agent, Antigravity and GitHub Copilot (`~/.copilot/skills`) skill folders; the built-in status check passed in each. Update and rollback between 1.11.5 and 1.11.6 passed for the Claude, ChatGPT and Gemini packages, and Hermes Agent ran a full audit with 1.11.6 by itself in 9 minutes 13 seconds. On 5 December 2026 the owner installed the skill from the one-line link and ran full audits: package **1.11.3** in **Codex** and **Claude Code**, and package **1.11.4** in **Antigravity** (a checksum-only install, because `gh` could not run there) and in **Grok Build** (every check passed, including the signed build record). On 6 December 2026 package **1.11.5** installed from the link in **Hermes Agent** with every check passed and ran an audit. The **Microsoft Copilot** app on a free personal plan has no skill upload (Microsoft 365 Copilot Chat skills need Microsoft Copilot Premium). The GitHub Copilot copy is installed but not yet run, because the Copilot CLI is not installed. No 1.11.x package has been uploaded to the Claude app yet; the last was **1.10.8** (4 December 2026). The fingerprint check that runs after an install shows only that the files are unchanged; it is not an app test. Details: [known limitations](docs/known-limitations.md).
+Package 1.11.11 adds a fourth zip, the **Gemini app edition** (`-gemini-app-`), and a silent walkthrough picture; the other three packages and the skill instructions are the same as 1.11.10 apart from the version number and the ChatGPT and Gemini platform notes. On 6 December 2026, from the verified 1.11.10 release zips: the **ChatGPT** zip uploaded unchanged in the ChatGPT web app on a personal paid account (Customize > Skills > Add > Upload from your computer) and answered a test question with the right version and first steps; in the **Gemini app** (web) a reduced package with the same files as the new Gemini app edition saved and answered the same test question, and the 1.11.11 Gemini app zip itself saved and reported its version and edition correctly. Gemini's answers varied: in 2 of 4 test chats it said it could not open the skill; asking again in a new chat worked. The Gemini app refused to save the full package: tests showed that the scripts, the JSON files and the long licence and policy texts each made the save fail, so the Gemini app edition leaves them out and points to them. Earlier that day the author installed package 1.11.7 from the verified release zips into the Claude Code, Codex (`.agents`), Hermes Agent, Antigravity and GitHub Copilot (`~/.copilot/skills`) skill folders; the built-in status check passed in each. Update and rollback between 1.11.5 and 1.11.6 passed for the Claude, ChatGPT and Gemini packages, and Hermes Agent ran a full audit with 1.11.6 by itself in 9 minutes 13 seconds. On 5 December 2026 the owner installed the skill from the one-line link and ran full audits: package **1.11.3** in **Codex** and **Claude Code**, and package **1.11.4** in **Antigravity** (a checksum-only install, because `gh` could not run there) and in **Grok Build** (every check passed, including the signed build record). On 6 December 2026 package **1.11.5** installed from the link in **Hermes Agent** with every check passed and ran an audit. The **Microsoft Copilot** app on a free personal plan has no skill upload (Microsoft 365 Copilot Chat skills need Microsoft Copilot Premium). The GitHub Copilot copy is installed but not yet run, because the Copilot CLI is not installed. No 1.11.x package has been uploaded to the Claude app yet; the last was **1.10.8** (4 December 2026). The fingerprint check that runs after an install shows only that the files are unchanged; it is not an app test. Details: [known limitations](docs/known-limitations.md).
 
 </details>
 

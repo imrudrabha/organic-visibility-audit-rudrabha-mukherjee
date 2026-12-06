@@ -43,7 +43,9 @@ precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Rudrabha Mukherjee"
 SPDX-License-Identifier = "LicenseRef-Portrait-All-Rights-Reserved"
 
-# Demo clips (made by tools/make_readme_media.py) and install clips (re-created screens made for this project, 6 December 2026)
+# Demo clips (made by tools/make_readme_media.py) and install clips (6 December 2026). Two install clips are
+# real app screenshots: the app screens belong to the makers of those apps, and the licence covers only the
+# captions, highlights, blurring and arrangement added here (see the notes under each clip in the README).
 [[annotations]]
 path = ["assets/demo-*.gif", "assets/install-*.gif"]
 precedence = "aggregate"
