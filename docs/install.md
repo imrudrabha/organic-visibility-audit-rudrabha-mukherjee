@@ -5,7 +5,7 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="../assets/docs-header-dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="../assets/docs-header-light.svg">
-      <img alt="Organic Visibility Audit: documentation" src="../assets/docs-header-light.svg" width="1200">
+      <img alt="Rudrabha Mukherjee's Organic Visibility Audit: documentation. Portrait of Rudrabha Mukherjee." src="../assets/docs-header-light.svg" width="1200">
     </picture>
   </a>
 </p>
@@ -24,15 +24,15 @@ The unpacked skills are in `skills/claude/`, `skills/chatgpt/` and `skills/gemin
 
 | File | Platform |
 |---|---|
-| `organic-visibility-audit-rudrabha-mukherjee-claude-v1.11.6.zip` | Claude |
-| `organic-visibility-audit-rudrabha-mukherjee-chatgpt-v1.11.6.zip` | ChatGPT and Codex (includes `agents/openai.yaml`) |
-| `organic-visibility-audit-rudrabha-mukherjee-gemini-v1.11.6.zip` | Gemini |
+| `organic-visibility-audit-rudrabha-mukherjee-claude-v1.11.7.zip` | Claude |
+| `organic-visibility-audit-rudrabha-mukherjee-chatgpt-v1.11.7.zip` | ChatGPT and Codex (includes `agents/openai.yaml`) |
+| `organic-visibility-audit-rudrabha-mukherjee-gemini-v1.11.7.zip` | Gemini |
 
 All three share the same core. Only the platform notes in `SKILL.md` differ.
 
 Platform facts below were checked on official pages on 1 December 2026; the Gemini app's `@`, Antigravity, Grok Build and Perplexity Computer on 3 December 2026; the Gemini app's upload steps on 6 December 2026. They change often, so check the platform's own help pages if something differs.
 
-**Tested status (5 December 2026, package version 1.11.6):** this exact version has not been tested yet. Installed from the one-line link and used for full audits on 5 December 2026: package 1.11.3 in Codex and Claude Code, package 1.11.4 in Antigravity (checksum-only, because `gh` could not run there). Package 1.11.4 also installed from the link in Grok Build, with every check passed (including the signed build record). Package 1.11.5 installed from the link in Hermes Agent on 6 December 2026, with every check passed, and ran an audit. The Gemini app cannot install from a link; an upload of 1.11.4 there loaded every file but was not saved (the final Create click was missed), so it is still untested. No 1.11.x package has been uploaded to a hosted chat app yet; the last was 1.10.8 in the Claude app (4 December 2026). The ChatGPT app refused 1.10.8 (fixed in 1.10.9; no later install recorded). Gemini CLI and Copilot have not been tested. See [known limitations](known-limitations.md).
+**Tested status (6 December 2026, package version 1.11.7):** package 1.11.7 changes only documents, pictures and policy text; its scripts and skill instructions are the same as 1.11.6 apart from the version number. On 6 December 2026 the author installed package 1.11.6 from the verified release zips into the Claude Code, Codex (`.agents`) and Hermes Agent skill folders, and tested update and rollback between 1.11.5 and 1.11.6 for all three packages (all passed). Hermes Agent ran a full audit with 1.11.6 in 9 minutes 13 seconds. Installed from the one-line link and used for full audits on 5 December 2026: package 1.11.3 in Codex and Claude Code, package 1.11.4 in Antigravity (checksum-only, because `gh` could not run there). Package 1.11.4 also installed from the link in Grok Build, with every check passed (including the signed build record). Package 1.11.5 installed from the link in Hermes Agent on 6 December 2026, with every check passed, and ran an audit. The Gemini app cannot install from a link; an upload of 1.11.4 there loaded every file but was not saved (the final Create click was missed), so it is still untested. No 1.11.x package has been uploaded to a hosted chat app yet; the last was 1.10.8 in the Claude app (4 December 2026). The ChatGPT app refused 1.10.8 (fixed in 1.10.9; no later install recorded). Gemini CLI and Copilot have not been tested. See [known limitations](known-limitations.md).
 
 ## Claude
 
@@ -62,7 +62,7 @@ Platform facts below were checked on official pages on 1 December 2026; the Gemi
   5. Check that the skill now appears under **Installed** on the Skills page.
   6. Invoke it with `@` and the skill name.
   7. Scripts in the Gemini app run **without internet**, so give saved HTML.
-- **Gemini CLI:** unzip into `.gemini/skills/` or `.agents/skills/` (workspace), or `~/.gemini/skills/` (user). Approve activation when asked.
+- **Gemini CLI:** unzip into `.gemini/skills/` or `.agents/skills/` (workspace), or `~/.gemini/skills/` (user). Approve activation when asked. Google says Gemini CLI is being replaced by Antigravity; for unpaid and Google One users it was replaced by Antigravity CLI on 18 June 2026 (geminicli.com, read 6 December 2026). Antigravity CLI also reads `~/.gemini/skills/`.
 - **Antigravity** (app, CLI and IDE): unzip into `.agents/skills/` (one workspace) or `~/.gemini/config/skills/` (all workspaces); not `.gemini/skills/`. Re-checked on Google's Antigravity skills page on 5 December 2026. Tried by the author with 1.11.3 on 5 December 2026: the install by link stopped at the signed-build-record check because `gh` could not log in from Antigravity; from 1.11.4 that case gives a checksum-only install with a clear note; 1.11.4 then installed and ran a full audit there (5 December 2026).
 
 ## Other tools that read the same format
@@ -82,7 +82,7 @@ The optional freshness check (it asks before using the network) can run in Claud
 
 ## Check it works
 
-Ask the assistant: *"Which skill audits organic visibility, and what is its version?"* It should name **organic-visibility-audit-rudrabha-mukherjee**, version **1.11.6**.
+Ask the assistant: *"Which skill audits organic visibility, and what is its version?"* It should name **organic-visibility-audit-rudrabha-mukherjee**, version **1.11.7**.
 
 ## Build the zips yourself
 

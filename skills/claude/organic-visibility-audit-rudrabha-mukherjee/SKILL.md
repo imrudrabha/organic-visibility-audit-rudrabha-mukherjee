@@ -3,19 +3,19 @@ name: organic-visibility-audit-rudrabha-mukherjee
 description: Rudrabha Mukherjee's Organic Visibility Audit. Runs an end-to-end, evidence-based audit of organic visibility for websites in web search (Google, Bing, Yahoo, DuckDuckGo, Brave, Yandex) and AI answer engines, covering SEO, AEO and GEO from a catalogue of 433 factors and 41 field checks (the verified count is reported separately) (catalogue RM-SEO-001 v4.5.2), plus YouTube channels and videos on 66 factors through the official YouTube Data API. Uses zero-token scripts first, with fallbacks, a blind-spot check, a coverage check, privacy masking and safe fetching. Other platforms (Instagram, X, LinkedIn, Pinterest, app stores) are not yet covered. Use it only when someone explicitly asks for an SEO, AEO, GEO or YouTube audit, an organic or AI search visibility review, a technical SEO check, or help with a crawl or indexing problem, or asks why a page or video is not ranking, recommended, indexed or cited in AI answers. A link shared without such a request is not a reason to start. Never promises rankings.
 license: Documents CC-BY-4.0; code Apache-2.0. See policies/NOTICE.md
 metadata:
-  version: "1.11.6"
+  version: "1.11.7"
   id: "organic-visibility-audit-rudrabha-mukherjee"
   author: "Rudrabha Mukherjee"
   catalogue: "RM-SEO-001 v4.5.2 (1 December 2026)"
   released: "2026-12-06"
 ---
 
-# Rudrabha Mukherjee's Organic Visibility Audit v1.11.6
+# Rudrabha Mukherjee's Organic Visibility Audit v1.11.7
 
 Conceived, designed and owned by Rudrabha Mukherjee. Documents: CC BY 4.0. Code: Apache-2.0. Keep `policies/NOTICE.md` with every copy.
 
 ## Scope of this version
-Version 1.11.6 audits (1) **websites** for organic visibility in **web search engines** (Google, Bing, Yahoo, DuckDuckGo, Brave, Yandex) and **AI answer engines** (SEO, AEO and GEO), and (2) **YouTube channels and videos** (search, recommendations, Shorts, channel pages, Google Search, Ask YouTube) through the video platform module. Instagram, X, LinkedIn, Pinterest and app stores are **not yet covered**: report them as out of scope, never guess. They are planned as separate modules, each built from that platform's own official documentation.
+Version 1.11.7 audits (1) **websites** for organic visibility in **web search engines** (Google, Bing, Yahoo, DuckDuckGo, Brave, Yandex) and **AI answer engines** (SEO, AEO and GEO), and (2) **YouTube channels and videos** (search, recommendations, Shorts, channel pages, Google Search, Ask YouTube) through the video platform module. Instagram, X, LinkedIn, Pinterest and app stores are **not yet covered**: report them as out of scope, never guess. They are planned as separate modules, each built from that platform's own official documentation.
 
 ## Non-negotiable rules
 1. Evidence first. Never invent findings, numbers, sources or test results.

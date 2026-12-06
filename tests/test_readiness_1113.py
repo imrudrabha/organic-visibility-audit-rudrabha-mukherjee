@@ -68,7 +68,7 @@ class ExactOrigin(unittest.TestCase):
         self.assertEqual(f107["status"], "NOT-VERIFIABLE")
 
     def test_host_variant_check_is_the_only_exception(self):
-        text = (REPO / "SECURITY.md").read_text(encoding="utf-8")
+        text = (REPO / "shared" / "policies" / "SECURITY.md").read_text(encoding="utf-8")
         self.assertIn("exact origin", text)
         self.assertIn("host-variant check", text)
 

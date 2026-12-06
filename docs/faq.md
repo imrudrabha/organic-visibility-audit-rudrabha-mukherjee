@@ -5,7 +5,7 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="../assets/docs-header-dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="../assets/docs-header-light.svg">
-      <img alt="Organic Visibility Audit: documentation" src="../assets/docs-header-light.svg" width="1200">
+      <img alt="Rudrabha Mukherjee's Organic Visibility Audit: documentation. Portrait of Rudrabha Mukherjee." src="../assets/docs-header-light.svg" width="1200">
     </picture>
   </a>
 </p>
@@ -47,7 +47,7 @@ Yes, under the licences: Apache-2.0 for code and CC BY 4.0 for documents. If you
 The catalogue reflects official sources as of 1 December 2026. The method requires checking the live official pages for the guidance an audit relies on, and writing down the dates. If you agree, the skill can also check whether pages in its source list changed (a freshness check).
 
 **Something is wrong. Where do I report it?**
-The project does not take bug reports, requests or support questions: it is provided as is. Security problems only: use the contact page, https://rudrabha.com/contact/ (see [SECURITY.md](../SECURITY.md)).
+The project takes no reports, requests or questions: it is provided as is. Use the latest release and check the download first. Security is maintained by automatic checks on every release (see [SECURITY.md](../SECURITY.md)).
 
 ## Does the installed skill need this repository or the author?
 

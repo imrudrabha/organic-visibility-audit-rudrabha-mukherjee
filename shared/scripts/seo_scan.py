@@ -32,7 +32,7 @@ import xml.parsers.expat as expat
 from html.parser import HTMLParser
 
 VERSION = "1.1.0"
-UA = "organic-visibility-audit-rudrabha-mukherjee/1.11.6 (polite; GET/HEAD only)"
+UA = "organic-visibility-audit-rudrabha-mukherjee/1.11.7 (polite; GET/HEAD only)"
 MAX_BYTES = 5 * 1024 * 1024
 TIMEOUT = 15          # seconds for each connect or read
 TOTAL_TIMEOUT = 30    # seconds for a whole request, including the body

@@ -1,10 +1,10 @@
 # SPDX-FileCopyrightText: 2026 Rudrabha Mukherjee
 # SPDX-License-Identifier: Apache-2.0
-"""Records never call an AI-assisted review an independent or human audit.
+"""Records never call a review an independent or human audit unless it was one.
 
 Added 4 December 2026 after an outside reputational review found "three outside audits" and
 "Second, independent review" in the shipped records. Widened in 1.11.0: "adversarial audit", "audit fixes" and
-"outside audit report" are refused too, unless the same line says the review was AI-assisted.
+"outside audit report" are refused too, unless the same line says the review was not independent.
 """
 import pathlib
 import re
@@ -13,7 +13,7 @@ import unittest
 REPO = pathlib.Path(__file__).resolve().parents[1]
 BAD = re.compile(r"outside audits?\b|independent (?:review|audit)|human audits?\b"
                  r"|adversarial(?: emulation)? audits?\b|audit fixes\b|(?:outside|external|security|adversarial) audit reports?\b", re.I)
-OK = re.compile(r"not (?:an? )?independent|not independent or human|not human|AI-assisted", re.I)
+OK = re.compile(r"not (?:an? )?independent|not independent or human|not human", re.I)
 
 
 class ReviewWording(unittest.TestCase):

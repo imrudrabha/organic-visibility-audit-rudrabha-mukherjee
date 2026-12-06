@@ -2,12 +2,14 @@ Portrait photograph of Rudrabha Mukherjee: all rights reserved.
 
 Copyright 2026 Rudrabha Mukherjee.
 
-The portrait photograph in this repository (assets/rudrabha-mukherjee.png) is NOT covered by the Apache-2.0 or
-CC BY 4.0 licences that apply to the rest of the project. It shows the project's owner and identifies him as its
+The portrait photographs in this repository (assets/rudrabha-mukherjee.png), the project card that shows one
+(assets/organic-visibility-audit-by-rudrabha-mukherjee.png) and the documentation headers that show one
+(assets/docs-header-dark.svg, assets/docs-header-light.svg) are NOT covered by the Apache-2.0 or
+CC BY 4.0 licences that apply to the rest of the project. They show the project's owner and identify him as its
 author.
 
-You may keep it, unchanged, where it appears inside an unmodified copy of this repository. You may not use, copy,
-change, crop, publish or share it in any other way, and you may not use it to suggest that the owner endorses any
+You may keep them, unchanged, where they appear inside an unmodified copy of this repository. You may not use, copy,
+change, crop, publish or share them in any other way, and you may not use them to suggest that the owner endorses any
 product, service, person or modified version of this project, without his written permission.
 
 Contact: https://rudrabha.com/contact/

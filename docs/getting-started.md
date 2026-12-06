@@ -5,7 +5,7 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="../assets/docs-header-dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="../assets/docs-header-light.svg">
-      <img alt="Organic Visibility Audit: documentation" src="../assets/docs-header-light.svg" width="1200">
+      <img alt="Rudrabha Mukherjee's Organic Visibility Audit: documentation. Portrait of Rudrabha Mukherjee." src="../assets/docs-header-light.svg" width="1200">
     </picture>
   </a>
 </p>
@@ -20,15 +20,7 @@
 
 This page takes you from nothing to your first audit in about 10 minutes.
 
-<p align="center">
-  <a href="../README.md#start-in-three-steps" title="Start in three steps">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="../assets/steps-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="../assets/steps-light.svg">
-      <img alt="Start in three steps: give your AI tool the link, it installs and checks itself, ask for an audit" src="../assets/steps-light.svg" width="1200">
-    </picture>
-  </a>
-</p>
+In short: give your AI tool the repository link; it installs and checks itself; then ask it for an audit.
 
 **Fastest way:** let your AI tool install the skill from the repository link. The prompts for each tool are in [Start in three steps](../README.md#start-in-three-steps).
 

@@ -42,4 +42,4 @@ Public channel data can relate to an identifiable person, such as an individual 
 
 ## 6. Contact
 
-Questions about this notice go to the owner, Rudrabha Mukherjee, through the contact page, https://rudrabha.com/contact/. The author does not run the module for you and holds no YouTube data from your use. Security reports: see `SECURITY.md`.
+The owner is Rudrabha Mukherjee. The project takes no messages or questions. The author does not run the module for you and holds no YouTube data from your use.

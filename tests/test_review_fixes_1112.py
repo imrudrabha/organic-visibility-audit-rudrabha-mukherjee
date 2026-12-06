@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Rudrabha Mukherjee
 # SPDX-License-Identifier: Apache-2.0
-"""Regression tests for the AI-assisted review (ChatGPT) of v1.11.1 (5 December 2026). Every test failed on 1.11.1.
+"""Regression tests for the review of v1.11.1 (5 December 2026). Every test failed on 1.11.1.
 
 The redirect tests count the addresses actually contacted, not only the results accepted. No network access.
 """
@@ -115,7 +115,7 @@ class DnsInsideTheTimeLimit(unittest.TestCase):
             self.assertLess(time.time() - t0, 2)
 
     def test_security_text_says_what_the_limit_covers(self):
-        self.assertIn("from the start of the DNS lookup through every connection attempt", (REPO / "SECURITY.md").read_text(encoding="utf-8"))
+        self.assertIn("DNS lookup, every connection attempt", (REPO / "shared" / "policies" / "SECURITY.md").read_text(encoding="utf-8"))
 
 
 class YoutubeSavedInput(unittest.TestCase):
