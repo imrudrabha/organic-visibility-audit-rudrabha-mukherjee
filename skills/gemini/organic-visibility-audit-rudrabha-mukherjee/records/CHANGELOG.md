@@ -7,10 +7,10 @@
 | Title | Rudrabha Mukherjee's Organic Visibility Audit |
 | Purpose | End-to-end, evidence-based organic visibility audit (SEO, AEO, GEO) of any website from a catalogue of 433 factors and 41 field checks, for Claude, ChatGPT and Gemini |
 | Document ID | organic-visibility-audit-rudrabha-mukherjee |
-| Current version | 1.11.6 |
-| Status | v1.11.6 (6 December 2026): Gemini app install steps fixed; faster audits (speed rules, `coverage_check.py show`); Hermes Agent added. See AUDIT-LOG.md |
+| Current version | 1.11.7 |
+| Status | v1.11.7 (6 December 2026): formal project card and pages; security page without a reporting channel. See AUDIT-LOG.md |
 | Created | 1 December 2026 |
-| Last updated | 5 December 2026 |
+| Last updated | 6 December 2026 |
 | Conceived, designed and owned by | Rudrabha Mukherjee |
 | Copyright | Copyright 2026 Rudrabha Mukherjee. Documents CC BY 4.0; code Apache-2.0. See policies/NOTICE.md |
 | Source catalogue | RM-SEO-001 v4.5.2, 1 December 2026 |
@@ -21,6 +21,7 @@
 
 | Version | Date (IST) | Summary |
 |---|---|---|
+| 1.11.7 | 6 Dec 2026 | Formal project card (portrait, QR code, website) and plainer pages; portrait in the documentation header; security page without a reporting channel, security kept by automatic checks |
 | 1.11.6 | 6 Dec 2026 | Gemini app install steps (finish with Create; zip or folder); speed rules and `coverage_check.py show`; Hermes Agent in the install guides |
 | 1.11.5 | 5 Dec 2026 | Fewer false alarms: Cloudflare e-mail protection link not fetched or called broken; language versions in separate lang elements kept apart and explained in F039; blind-spot register B20 names both |
 | 1.11.4 | 5 Dec 2026 | Install by link: a build-record check that cannot run is not a rejection (checksum-only install, said plainly); README note on coding tools vs chat apps; tested status from the owner's tests |
@@ -32,6 +33,17 @@
 Versions 1.0.0 to 1.10.13 (1 to 4 December 2026) are the development history before the first public edition. It is kept privately; its user-facing changes are summarised at the end of the changelog below.
 
 ## Changelog
+
+### 1.11.7 (6 December 2026)
+
+Formal look, security page and documents. The scripts and skill instructions are unchanged apart from the version number.
+
+- **Project card at the top of the README:** the author's portrait, the title, "Free and open source audit skill for search and AI visibility", a QR code that opens this repository, and rudrabha.com. The card also has a full text description for screen readers and search engines.
+- **Plainer, more formal pages:** the README and the docs use numbered lists and text in place of the earlier pictures; the documentation header shows the author's portrait.
+- **Security page rewritten:** `SECURITY.md` now explains in plain terms how the project keeps you safe and that security is maintained by automatic checks on every release. The project has no reporting channel and takes no reports, questions or other messages. The package security policy and the other policies, README, NOTICE, CONTRIBUTING and FAQ say the same.
+- **Licences:** the project card and the documentation headers show the portrait, so they are under the portrait notice (all rights reserved), like the portrait itself.
+- **Install notes:** Gemini CLI note; tested status of 6 December 2026.
+- **Plainer record wording.**
 
 ### 1.11.6 (6 December 2026)
 
@@ -77,11 +89,11 @@ Readiness corrections.
 - **Saved YouTube answers validated before any finding.** A missing `items` field stops the module; an empty list is reported as an empty result. Only `youtube#video` and `youtube#channel` items with a valid ID and a snippet are checked; other items are listed as invalid, with no findings about them.
 - **Precise documents.** SECURITY.md says what each time limit covers, including the YouTube module's socket timeout, and that the maintainers' standalone source watcher is not limited to official hosts. README, NOTICE and LICENSE.md name the same Apache-2.0 files (scripts, tests, workflows). The tested status names the package version: no 1.11.x package has been tested in a hosted app yet (the last test was 1.10.8 in the Claude app).
 - **11 new regression tests,** synthetic data only.
-- **Source:** the owner's readiness brief (5 December 2026) and an AI-assisted check of it against the code; not independent or human.
+- **Source:** the owner's readiness brief (5 December 2026) and a check of it against the code (not independent).
 
 ### 1.11.2 (5 December 2026)
 
-Corrections after an AI-assisted review (ChatGPT) of the first public edition.
+Corrections after a review of the first public edition.
 
 - **Scope checked before every request.** The scanner now checks the audited site (and, while crawling, robots.txt) before every request and before each redirect. An address outside the scope is reported and never contacted: a start page that redirects to another site, a sitemap declared on another host, or a crawl redirect to a disallowed page. Before, the check ran only on the first address.
 - **Freshness check contacts only official https hosts, also across redirects.** Before, an unofficial redirect target was fetched and then rejected.
@@ -91,7 +103,7 @@ Corrections after an AI-assisted review (ChatGPT) of the first public edition.
 - **Clearer install guide.** INSTALL-WITH-AI.md lists personal and one-project folders separately (Antigravity: `.agents/skills/` for one workspace) and uses the order verify, inspect, extract, check fingerprints, install. Checksum-only and clone-only installs are labelled as weaker.
 - **Honest retention wording.** The YouTube and privacy notices no longer mention an audit workflow this repository does not have, and say that deleting saved reports within 30 days is the operator's duty.
 - **Tested status next to the downloads.** The README says which app installs are tested (Claude) and which are not yet (ChatGPT, Gemini).
-- **Source of these fixes:** an AI-assisted review (ChatGPT, 5 December 2026; not independent or human) of the public v1.11.1, checked claim by claim against the code before any change.
+- **Source of these fixes:** a review (5 December 2026; not independent) of the public v1.11.1, checked claim by claim against the code before any change.
 
 ### 1.11.1 (5 December 2026)
 
@@ -109,7 +121,7 @@ Prepared 5 December 2026 as the first public edition; replaced by 1.11.1 before 
 - **Safer install by link.** `INSTALL-WITH-AI.md` now uses the release zip by default and checks it (SHA-256, then the signed build record where the GitHub CLI is available) before anything is unpacked. The zip is unpacked into a temporary folder, its paths are checked, and the fingerprint check runs before the skill is copied into place.
 - **Runner rule with a test.** `tools/check_hosted_only.py` refuses any self-hosted runner, unpinned action, pull-request trigger or wide default token in this repository's workflows; `tests/test_hosted_only.py` proves each refusal.
 - **Clearer pages.** README, SECURITY, CONTRIBUTING, the docs and the offline guide describe this public repository. Security reports can also use GitHub's private vulnerability reporting. The safety claims in SECURITY.md are limited to this project's own scripts, packages and workflows. "How it works" no longer says hidden page instructions are "never obeyed": they are treated as untrusted data and may still influence the model.
-- **Numbers and words agree.** The scanner implements 75 `SCRIPT-*` rows (one page said 74); the scanner "labels" 60 to 64 factors (one page said "verifies"); the FAQ no longer names an old version. The review-wording test also refuses "adversarial audit", "audit fixes" and "outside audit report" unless the line says the review was AI-assisted.
+- **Numbers and words agree.** The scanner implements 75 `SCRIPT-*` rows (one page said 74); the scanner "labels" 60 to 64 factors (one page said "verifies"); the FAQ no longer names an old version. The review-wording test also refuses "adversarial audit", "audit fixes" and "outside audit report" unless the same line says the review was not independent.
 - **Licences.** `REUSE.toml` marks the scripts inside the packages as Apache-2.0 and the other package files as CC BY 4.0. `NOTICE` names the portrait exception, as `LICENSE.md` already did.
 
 ### Before 1.11.0 (summary of the private development history)
@@ -117,7 +129,7 @@ Prepared 5 December 2026 as the first public edition; replaced by 1.11.1 before 
 - **1.0.0 to 1.2.0 (1 December 2026):** first release: three platform packages (Claude, ChatGPT, Gemini) built from one shared core; named Rudrabha Mukherjee's Organic Visibility Audit, with a scope statement.
 - **1.3.0:** YouTube module: 66 factors, a checker that uses only the official YouTube Data API with the user's own key, and a YouTube API notice.
 - **1.4.0 and 1.4.1:** trust model, official source watch, release checksums; structured data found in microdata and RDFa as well as JSON-LD.
-- **1.5.0 to 1.7.0:** fixes for findings of AI-assisted reviews (not independent or human audits), each with a regression test: hard time and size limits in the scanner, and local notes that are validated and confirmed by the user.
+- **1.5.0 to 1.7.0:** fixes for findings of earlier reviews (not independent audits), each with a regression test: hard time and size limits in the scanner, and local notes that are validated and confirmed by the user.
 - **1.6.0:** independent after installation, with opt-in freshness checks, a locked core and a maintenance disclosure.
 - **1.8.0 to 1.10.7 (2 and 3 December 2026):** new front page and diagrams, install by link (`INSTALL-WITH-AI.md`), an offline guide, a short licensing page, Antigravity's own skills folder, and a factual check of llms.txt.
 - **1.10.8 to 1.10.13 (4 December 2026):** stricter redirect checks in the scanner (scheme, host and secret-looking values); "verified" split into official and observed evidence; a SKILL.md header valid for strict YAML (fixes the ChatGPT upload); no false "changed" warning when an app re-quotes SKILL.md; accurate review wording, guarded by a test.

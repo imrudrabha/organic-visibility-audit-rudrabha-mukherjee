@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Security policy
 
-Version 1.4.0 (2 December 2026).
+Version 2.0.0 (6 December 2026).
 
 ## 0. Trust model in one paragraph
 
@@ -31,19 +31,12 @@ The operator who runs the skill is trusted. **The AI model is not**: text inside
 6. **Run only these scripts.** Run only the scripts in this package, after reading them. Never run code downloaded from an audited site.
 7. **Ask before network checks and before saving notes.** Run freshness checks only after the user agrees, and save a local note only after the user confirms it.
 
-## 3. Reporting a vulnerability
+## 3. Reports and updates
 
-Report security problems in this skill privately to the owner, Rudrabha Mukherjee, through the contact page: **https://rudrabha.com/contact/**. Do not publish details until a fix is released, or until 90 days have passed, whichever comes first. Fixes are recorded in `../records/CHANGELOG.md`.
+This skill has no reporting channel and takes no security reports, bug reports, questions or other messages. It is provided as is. Security is maintained by automatic tests and safety checks before every release; changes are recorded in `../records/CHANGELOG.md`.
 
-- **Aims, not guarantees** (this is a one-person project): acknowledgement within 7 days; a fix as a new version for a confirmed problem; credit in the changelog unless you prefer not to be named. There is **no bug bounty**.
-- **Supported versions:** only the latest release receives fixes. Installed copies are never updated automatically, so check for a newer version yourself (see `MAINTENANCE-AND-FRESHNESS.md`).
-- **In scope:** a way to make the scripts break a protection in section 1 (for example reach an internal address, send a non-GET/HEAD request, exceed the limits, leak a secret, write outside `local/`, or change a rule through a local note).
-- **Out of scope:**
-  - prompt injection that only changes the model's wording, with no protection in section 1 broken;
-  - problems in the AI platforms themselves;
-  - security problems of the websites being audited (tell their owners);
-  - the operator's own choices, such as pasting a key into a chat or changing the limits.
-- **Safe harbour:** if you research in good faith (you test only your own copy and sites you may test, stop as soon as you reach anyone else's data, cause no disruption, and give reasonable time to fix), Rudrabha Mukherjee will not start or support legal action against you for that research. This promise cannot bind other people, such as the owners of websites you test against.
+- **Supported versions:** only the latest release. Installed copies are never updated automatically, so check for a newer version yourself (see `MAINTENANCE-AND-FRESHNESS.md`).
+- **Websites you audit:** their security problems belong to their owners.
 
 ## 4. Self-test record
 

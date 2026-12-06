@@ -1,7 +1,7 @@
 <!-- SPDX-FileCopyrightText: 2026 Rudrabha Mukherjee -->
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 <p align="center">
-  <a href="https://rudrabha.com/" title="Rudrabha Mukherjee's website"><img alt="Rudrabha Mukherjee, the author, smiling" src="assets/rudrabha-mukherjee.png" width="132" height="132"></a>
+  <a href="https://rudrabha.com/" title="Rudrabha Mukherjee's website"><img alt="Organic Visibility Audit by Rudrabha Mukherjee: free and open source audit skill for search and AI visibility. Portrait of Rudrabha Mukherjee, a QR code that opens this repository, and his website rudrabha.com." src="assets/organic-visibility-audit-by-rudrabha-mukherjee.png" width="960"></a>
 </p>
 
 <h1 align="center">Rudrabha Mukherjee's Organic Visibility Audit</h1>
@@ -12,8 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md" title="See what changed in each version"><img alt="Version" src="https://img.shields.io/badge/version-1.11.6-0d9488?style=flat-square"></a>
-  <a href="#the-skill-files" title="The skill files for each platform"><img alt="Skills for Claude, ChatGPT and Gemini" src="https://img.shields.io/badge/skills-Claude%20%7C%20ChatGPT%20%7C%20Gemini-6d28d9?style=flat-square"></a>
+  <a href="CHANGELOG.md" title="See what changed in each version"><img alt="Version" src="https://img.shields.io/badge/version-1.11.7-334155?style=flat-square"></a>
   <a href="LICENSES/Apache-2.0.txt" title="Read the Apache-2.0 licence"><img alt="Code licence Apache-2.0" src="https://img.shields.io/badge/code-Apache--2.0-334155?style=flat-square"></a>
   <a href="LICENSES/CC-BY-4.0.txt" title="Read the CC BY 4.0 licence"><img alt="Documents licence CC BY 4.0" src="https://img.shields.io/badge/docs-CC%20BY%204.0-334155?style=flat-square"></a>
   <a href="#check-a-download" title="How to check a download"><img alt="Releases with SHA-256 lists and signed build records" src="https://img.shields.io/badge/releases-checksums%20%2B%20attestations-334155?style=flat-square"></a>
@@ -34,16 +33,6 @@
   <a href="CHANGELOG.md">Changelog</a>
 </p>
 
-<p align="center">
-  <a href="#start-in-three-steps" title="Start in three steps">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-      <img alt="Organic Visibility Audit: evidence-based SEO, AEO, GEO and YouTube audits for Claude, ChatGPT and Gemini, by Rudrabha Mukherjee" src="assets/hero-light.svg" width="1200">
-    </picture>
-  </a>
-</p>
-
 > [!NOTE]
 > **Download:** the three skill zips are attached to the **[latest release](https://github.com/imrudrabha/organic-visibility-audit-rudrabha-mukherjee/releases/latest)**, with a `SHA256SUMS.txt` list and signed build records. See [Check a download](#check-a-download).
 > Audit only sites you own or are allowed to audit. The skill never promises rankings.
@@ -58,15 +47,9 @@
 
 ## Start in three steps
 
-<p align="center">
-  <a href="INSTALL-WITH-AI.md" title="How install by link works">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/steps-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="assets/steps-light.svg">
-      <img alt="Start in three steps: give your AI tool the link, it installs and checks itself, ask for an audit" src="assets/steps-light.svg" width="1200">
-    </picture>
-  </a>
-</p>
+1. **Give your AI tool the link.** Paste the repository link and one sentence.
+2. **It installs and checks itself.** One folder is copied, any older copy is backed up, and every file is verified.
+3. **Ask for an audit.** For example: "Audit the organic visibility of https://example.org."
 
 **Choose your tool.** Click a line to open it. Every grey box has a copy button in its top-right corner.
 
@@ -116,6 +99,8 @@ In Codex you can also type `$organic-visibility-audit-rudrabha-mukherjee` or pic
 
 <details>
 <summary><b>Gemini CLI</b></summary>
+
+> **Note (checked 6 December 2026 on geminicli.com and Google's Antigravity skills page):** Google says Gemini CLI is being replaced by Antigravity. For unpaid and Google One users it was replaced by Antigravity CLI on 18 June 2026. Antigravity CLI reads the shared Antigravity folder `~/.gemini/config/skills/` and also `~/.gemini/skills/`, so a copy installed by these steps is found there too. If you use Antigravity, follow the Antigravity steps instead.
 
 **1. Install.** Paste this into Gemini CLI, with the repository link in place of `<link>`:
 
@@ -191,7 +176,7 @@ Each release is built from its version tag by the [release workflow](.github/wor
 1. **Checksum.** Compute the SHA-256 of the zip and compare it with its line in `SHA256SUMS.txt` from the same release. They must be equal.
    - Windows (PowerShell): `Get-FileHash <zip> -Algorithm SHA256`
    - macOS: `shasum -a 256 <zip>`; Linux: `sha256sum <zip>`
-2. **Signed build record** (needs the [GitHub CLI](https://cli.github.com/)). Put the release's version in place of `<version>`, for example `v1.11.6`:
+2. **Signed build record** (needs the [GitHub CLI](https://cli.github.com/)). Put the release's version in place of `<version>`, for example `v1.11.7`:
 
 ```text
 gh attestation verify <zip> --repo imrudrabha/organic-visibility-audit-rudrabha-mukherjee --signer-workflow imrudrabha/organic-visibility-audit-rudrabha-mukherjee/.github/workflows/release.yml --source-ref refs/tags/<version> --deny-self-hosted-runners
@@ -212,15 +197,13 @@ What this proves: the zip is the one this repository's release workflow built fr
 
 ## How an audit runs
 
-<p align="center">
-  <a href="docs/architecture.md" title="How it works">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/audit-flow-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="assets/audit-flow-light.svg">
-      <img alt="How an audit runs: you name a site or channel, scripts scan, the AI reviews what scripts cannot check, the coverage check gives every factor a status, and a report is written" src="assets/audit-flow-light.svg" width="900">
-    </picture>
-  </a>
-</p>
+1. **You name it:** a website address, saved HTML, or a YouTube channel.
+2. **Scripts scan:** read-only checks that use no AI tokens and have hard limits.
+3. **The AI reviews** only what scripts cannot check, one category at a time.
+4. **The coverage check** gives every factor a status, and counts verified, auto-checked and labelled factors separately.
+5. **The report** gives evidence, severity and fixes, grouped by root cause.
+
+Read-only requests. Private addresses are refused, personal data is masked, and rankings are never promised. Details: [how it works](docs/architecture.md).
 
 ## What you get
 
@@ -260,7 +243,7 @@ The skill itself is in [`skills/`](skills/). There is one ready-to-use folder pe
 | ChatGPT / Codex | [skills/chatgpt/.../SKILL.md](skills/chatgpt/organic-visibility-audit-rudrabha-mukherjee/SKILL.md) (+ [agents/openai.yaml](skills/chatgpt/organic-visibility-audit-rudrabha-mukherjee/agents/openai.yaml)) | [chatgpt zip (latest release)](https://github.com/imrudrabha/organic-visibility-audit-rudrabha-mukherjee/releases/latest) |
 | Gemini | [skills/gemini/.../SKILL.md](skills/gemini/organic-visibility-audit-rudrabha-mukherjee/SKILL.md) | [gemini zip (latest release)](https://github.com/imrudrabha/organic-visibility-audit-rudrabha-mukherjee/releases/latest) |
 
-**Tested status (5 December 2026, package version 1.11.6):** this exact version has not been tested yet. On 5 December 2026 the owner installed the skill from the one-line link and ran full audits: package **1.11.3** in **Codex** and **Claude Code**, and package **1.11.4** in **Antigravity** (a checksum-only install, because `gh` could not run there) and in **Grok Build** (every check passed, including the signed build record). On 6 December 2026 package **1.11.5** installed from the link in **Hermes Agent** with every check passed and ran an audit. The **Gemini app** cannot install from a link. On 5 December 2026 the owner uploaded package 1.11.4 as a folder in the Gemini app on Windows: every file loaded, but the skill was not saved because the final **Create** click was missed, so a Gemini app install is still untested. No 1.11.x package has been uploaded to a hosted chat app yet; the last was **1.10.8** in the Claude app (4 December 2026). The ChatGPT app refused 1.10.8 (a header problem, fixed in 1.10.9); no later ChatGPT install is recorded. The fingerprint check that runs after an install shows only that the files are unchanged; it is not an app test. Details: [known limitations](docs/known-limitations.md).
+**Tested status (6 December 2026, package version 1.11.7):** package 1.11.7 changes only documents, pictures and policy text; its scripts and skill instructions are the same as 1.11.6 apart from the version number. On 6 December 2026 the author installed package 1.11.6 from the verified release zips into the Claude Code, Codex (`.agents`) and Hermes Agent skill folders, and tested update and rollback between 1.11.5 and 1.11.6 for the Claude, ChatGPT and Gemini packages (all passed; the `local` folder was kept). Hermes Agent then ran a full audit with 1.11.6 by itself in 9 minutes 13 seconds. On 5 December 2026 the owner installed the skill from the one-line link and ran full audits: package **1.11.3** in **Codex** and **Claude Code**, and package **1.11.4** in **Antigravity** (a checksum-only install, because `gh` could not run there) and in **Grok Build** (every check passed, including the signed build record). On 6 December 2026 package **1.11.5** installed from the link in **Hermes Agent** with every check passed and ran an audit. The **Gemini app** cannot install from a link. On 5 December 2026 the owner uploaded package 1.11.4 as a folder in the Gemini app on Windows: every file loaded, but the skill was not saved because the final **Create** click was missed, so a Gemini app install is still untested. No 1.11.x package has been uploaded to a hosted chat app yet; the last was **1.10.8** in the Claude app (4 December 2026). The ChatGPT app refused 1.10.8 (a header problem, fixed in 1.10.9); no later ChatGPT install is recorded. The fingerprint check that runs after an install shows only that the files are unchanged; it is not an app test. Details: [known limitations](docs/known-limitations.md).
 
 <details>
 <summary><b>What is inside every skill</b> (24 components; links go to the Claude copy, and the three copies share the same files)</summary>
@@ -342,14 +325,14 @@ The single source for all three is [`shared/`](shared/) plus [`tools/SKILL.templ
 
 </details>
 
-## Scope (version 1.11.6)
+## Scope (version 1.11.7)
 
 Covered: **websites** in web search and AI answer engines, and **YouTube**. Not yet covered: Instagram, X, LinkedIn, Pinterest and app stores. These are reported as out of scope, never guessed. See the [roadmap](docs/roadmap.md).
 
 ## Contributions, support and security
 
 - **No contributions, issues or support requests are accepted.** The project is provided as is ([CONTRIBUTING.md](CONTRIBUTING.md)). Issues are switched off.
-- [SECURITY.md](SECURITY.md): how the skill protects you; scope, trust model and safe harbour. Security reports only, privately: GitHub's **Report a vulnerability** button on the Security tab, or https://rudrabha.com/contact/.
+- [SECURITY.md](SECURITY.md): how the skill keeps you safe, and how security is maintained.
 
 ## Licence
 
@@ -358,14 +341,14 @@ Open, **not** public domain. SPDX: `Apache-2.0 AND CC-BY-4.0`. Short overview: [
 - **Code**: [Apache-2.0](LICENSES/Apache-2.0.txt). That is the scripts in `shared/scripts/` and `tools/` (and their copies in each package's `scripts/` folder), the tests (`tests/*.py`) and the workflows (`.github/workflows/`).
 - **Documents, catalogues and pictures** (everything else): [CC BY 4.0](LICENSES/CC-BY-4.0.txt).
 - Each file's own SPDX header (or `REUSE.toml`) is the exact record; the REUSE tool resolves every script to Apache-2.0 only.
-- **The author's portrait** (`assets/rudrabha-mukherjee.png`): **not** under these licences. All rights reserved; see [the portrait notice](LICENSES/LicenseRef-Portrait-All-Rights-Reserved.txt).
+- **The author's portrait** (`assets/rudrabha-mukherjee.png`) the project card that shows it (`assets/organic-visibility-audit-by-rudrabha-mukherjee.png`) and the documentation headers that show it (`assets/docs-header-dark.svg`, `assets/docs-header-light.svg`): **not** under these licences. All rights reserved; see [the portrait notice](LICENSES/LicenseRef-Portrait-All-Rights-Reserved.txt).
 - When you share copies or adaptations, the licences require the attribution notices from [NOTICE](NOTICE), the licence (or a link to it) and a note on what you changed. Please also give a modified version a different name (a request, not a licence condition).
 
 ## How to cite
 
 Use GitHub's **Cite this repository** button, or:
 
-> Mukherjee, Rudrabha (2026). *Rudrabha Mukherjee's Organic Visibility Audit*, version 1.11.6. Code: Apache-2.0. Documents: CC BY 4.0.
+> Mukherjee, Rudrabha (2026). *Rudrabha Mukherjee's Organic Visibility Audit*, version 1.11.7. Code: Apache-2.0. Documents: CC BY 4.0.
 
 ## Disclaimer
 

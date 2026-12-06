@@ -14,7 +14,7 @@ if os.name == "nt" and not str(ROOT).startswith("\\\\?\\"):
     ROOT = Path("\\\\?\\" + str(ROOT))  # allow paths longer than 260 characters on Windows
 SHARED, OUT, ZIPS = ROOT / "shared", ROOT / "skills", ROOT / "dist"  # unpacked skills / release zips
 NAME = "organic-visibility-audit-rudrabha-mukherjee"
-VERSION = "1.11.6"
+VERSION = "1.11.7"
 
 import importlib.util  # noqa: E402  one fingerprint rule, shared with the installed copy's check
 _spec = importlib.util.spec_from_file_location("ova_fingerprint", SHARED / "scripts" / "self_update.py")

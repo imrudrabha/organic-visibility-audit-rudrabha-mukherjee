@@ -57,4 +57,4 @@ Each freshness check makes a small number of requests to official sites (about o
 - Copies may be passed on by other people. A modified copy can carry the same name. Prefer a copy whose checksum matches the one published with the release.
 
 ## 6. Contact
-Rudrabha Mukherjee, through the contact page https://rudrabha.com/contact/. No support is offered. Security reports: see `SECURITY.md`.
+The owner is Rudrabha Mukherjee. The project takes no messages, reports or support requests; it is provided as is.

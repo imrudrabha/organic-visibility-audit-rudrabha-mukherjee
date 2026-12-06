@@ -84,7 +84,7 @@ If a person asks what the skill holds about them: usually nothing, because it ke
 
 ## 6. Contact
 
-Questions about this policy: Rudrabha Mukherjee, through the contact page https://rudrabha.com/contact/. The author does not receive or hold any data from installed copies.
+The owner is Rudrabha Mukherjee. The project takes no messages or questions. The author does not receive or hold any data from installed copies.
 
 ## 7. Review
 

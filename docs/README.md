@@ -5,7 +5,7 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="../assets/docs-header-dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="../assets/docs-header-light.svg">
-      <img alt="Organic Visibility Audit: documentation" src="../assets/docs-header-light.svg" width="1200">
+      <img alt="Rudrabha Mukherjee's Organic Visibility Audit: documentation. Portrait of Rudrabha Mukherjee." src="../assets/docs-header-light.svg" width="1200">
     </picture>
   </a>
 </p>
@@ -30,14 +30,10 @@
 | See what is planned | [Roadmap](roadmap.md) |
 | Use the guide offline, with a progress bar | [guide.html](guide.html) (GitHub shows it as code: download it, then open it in a browser) |
 
-## The audit in one picture
+## The audit in brief
 
-<p align="center">
-  <a href="architecture.md" title="How it works">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="../assets/audit-flow-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="../assets/audit-flow-light.svg">
-      <img alt="How an audit runs: you name a site or channel, scripts scan, the AI reviews what scripts cannot check, the coverage check gives every factor a status, and a report is written" src="../assets/audit-flow-light.svg" width="900">
-    </picture>
-  </a>
-</p>
+1. You name a website, saved HTML or a YouTube channel.
+2. Scripts scan first, with no AI tokens.
+3. The AI reviews only what scripts cannot check.
+4. The coverage check gives every factor a status.
+5. A report is written, with evidence for every finding. See [how it works](architecture.md).

@@ -5,7 +5,7 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="../assets/docs-header-dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="../assets/docs-header-light.svg">
-      <img alt="Organic Visibility Audit: documentation" src="../assets/docs-header-light.svg" width="1200">
+      <img alt="Rudrabha Mukherjee's Organic Visibility Audit: documentation. Portrait of Rudrabha Mukherjee." src="../assets/docs-header-light.svg" width="1200">
     </picture>
   </a>
 </p>
@@ -33,9 +33,9 @@
 The same in plain text:
 
 ```
-shared/  ──►  tools/build_packages.py  ──►  skills/claude/   (SKILL.md + core)
+shared/  ──>  tools/build_packages.py  ──>  skills/claude/   (SKILL.md + core)
               + tools/SKILL.template.md      skills/chatgpt/  (SKILL.md + core + agents/openai.yaml)
-                                             skills/gemini/   (SKILL.md + core)   ──► dist/*.zip
+                                             skills/gemini/   (SKILL.md + core)   ──> dist/*.zip
 ```
 
 - `shared/` is the single source of truth.

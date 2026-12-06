@@ -58,4 +58,4 @@ The author may publish new versions of these terms with new versions of the skil
 
 ## 8. Contact
 
-Questions go to the owner, Rudrabha Mukherjee, through the contact page, https://rudrabha.com/contact/. The project gives no support and may not answer every message. Security reports: see `SECURITY.md`.
+The owner is Rudrabha Mukherjee. The project takes no messages, questions, reports or support requests; it is provided as is.
